@@ -25,8 +25,8 @@ interface Turn {
   content: string
 }
 
-const RED = '#E11D35'
-const RED_DEEP = '#B7102A'
+const RED = '#8C1C2B'
+const RED_DEEP = '#6B1220'
 
 /* Label colours — kept as constants so the whole panel stays on one system.
    These moved from iOS-light to bone-on-obsidian with the Obsidian & Ember

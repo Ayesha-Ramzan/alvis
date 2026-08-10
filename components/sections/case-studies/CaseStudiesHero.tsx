@@ -8,7 +8,7 @@ export function CaseStudiesHero() {
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
         <div className="lg:col-span-5 hero-anim">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#C0384C' }}>
             Case Studies
           </span>
 
@@ -17,7 +17,7 @@ export function CaseStudiesHero() {
             style={{ fontSize: 'clamp(2.4rem, 4.6vw, 3.7rem)', lineHeight: '1.08', letterSpacing: '-0.04em', color: '#F4F1EC' }}
           >
             Real Results.<br />
-            Real <span style={{ color: '#E11D35' }}>Impact.</span>
+            Real <span style={{ color: '#C0384C' }}>Impact.</span>
           </h1>
 
           <p className="mb-9 max-w-md" style={{ fontSize: '16px', lineHeight: '1.65', color: '#9AA5BD' }}>
@@ -28,7 +28,7 @@ export function CaseStudiesHero() {
             <Link
               href="/contact"
               className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-7 pr-2 py-2 transition-transform hover:scale-[1.02]"
-              style={{ background: '#E11D35', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
+              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
             >
               Get Free Consultation
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.22)' }}>

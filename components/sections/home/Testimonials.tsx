@@ -52,7 +52,7 @@ export function Testimonials() {
     <section
       id="clients"
       className="relative overflow-hidden py-24 md:py-32"
-      style={{ background: '#F4F1EC' }}
+      style={{ background: '#0F1E3D' }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -61,7 +61,7 @@ export function Testimonials() {
           <div>
             <span
               className="mb-5 block font-mono text-[10px] font-bold uppercase tracking-[0.24em]"
-              style={{ color: '#B7102A' }}
+              style={{ color: '#E88A99' }}
             >
               Client Words
             </span>
@@ -69,10 +69,10 @@ export function Testimonials() {
               as="h2"
               className="font-display text-display-lg font-extrabold uppercase"
               lines={[
-                <span key="a" style={{ color: '#0A1024' }}>
-                  Don&apos;t take <span style={{ color: '#B7102A' }}>our</span>
+                <span key="a" style={{ color: '#F5F8FD' }}>
+                  Don&apos;t take <span style={{ color: '#E88A99' }}>our</span>
                 </span>,
-                <span key="b" style={{ color: '#0A1024' }}>word for it.</span>,
+                <span key="b" style={{ color: '#F5F8FD' }}>word for it.</span>,
               ]}
             />
           </div>
@@ -83,9 +83,9 @@ export function Testimonials() {
               onClick={() => go(active - 1)}
               aria-label="Previous testimonial"
               className="flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-300"
-              style={{ border: '1px solid #DED7CC', color: '#0A1024' }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#B7102A')}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#DED7CC')}
+              style={{ border: '1px solid #2C3E68', color: '#F5F8FD' }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#6B1220')}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#2C3E68')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -96,9 +96,9 @@ export function Testimonials() {
               onClick={() => go(active + 1)}
               aria-label="Next testimonial"
               className="flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-300"
-              style={{ border: '1px solid #DED7CC', color: '#0A1024' }}
-              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#B7102A')}
-              onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#DED7CC')}
+              style={{ border: '1px solid #2C3E68', color: '#F5F8FD' }}
+              onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#6B1220')}
+              onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#2C3E68')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -109,7 +109,7 @@ export function Testimonials() {
 
         <figure
           className="relative rounded-3xl p-8 md:p-14"
-          style={{ background: '#FFFFFF', border: '1px solid #DED7CC' }}
+          style={{ background: '#FFFFFF', border: '1px solid #2C3E68' }}
         >
           <svg
             width="52"
@@ -118,7 +118,7 @@ export function Testimonials() {
             fill="currentColor"
             aria-hidden="true"
             className="mb-7 opacity-15"
-            style={{ color: '#B7102A' }}
+            style={{ color: '#E88A99' }}
           >
             <path d="M9.5 5C6.46 5 4 7.46 4 10.5S6.46 16 9.5 16c.17 0 .33-.01.5-.03C9.36 17.7 7.6 19 5.5 19v2c4.14 0 7.5-3.36 7.5-7.5v-3C13 7.46 10.54 5 9.5 5zm10 0C16.46 5 14 7.46 14 10.5S16.46 16 19.5 16c.17 0 .33-.01.5-.03-.64 1.73-2.4 3.03-4.5 3.03v2c4.14 0 7.5-3.36 7.5-7.5v-3C23 7.46 20.54 5 19.5 5z" />
           </svg>
@@ -131,26 +131,26 @@ export function Testimonials() {
                 fontSize: 'clamp(1.15rem, 2.2vw, 1.85rem)',
                 lineHeight: 1.42,
                 letterSpacing: '-0.02em',
-                color: '#0A1024',
+                color: '#F5F8FD',
               }}
             >
               {current.quote}
             </p>
           </blockquote>
 
-          <figcaption className="mt-8 flex items-center gap-4" style={{ borderTop: '1px solid #EAE5DD', paddingTop: '1.75rem' }}>
+          <figcaption className="mt-8 flex items-center gap-4" style={{ borderTop: '1px solid #1B2D55', paddingTop: '1.75rem' }}>
             <span
               className="flex h-13 w-13 shrink-0 items-center justify-center rounded-full font-display text-[15px] font-extrabold"
-              style={{ height: 52, width: 52, background: '#B7102A', color: '#FFF' }}
+              style={{ height: 52, width: 52, background: '#6B1220', color: '#FFF' }}
               aria-hidden="true"
             >
               {initials(current.name)}
             </span>
             <div>
-              <p className="font-display text-[15px] font-bold" style={{ color: '#0A1024' }}>
+              <p className="font-display text-[15px] font-bold" style={{ color: '#F5F8FD' }}>
                 {current.name}
               </p>
-              <p className="text-[13px]" style={{ color: '#4A5468' }}>
+              <p className="text-[13px]" style={{ color: '#A9B7D2' }}>
                 {current.title}, {current.company}
               </p>
             </div>
@@ -168,8 +168,8 @@ export function Testimonials() {
               aria-current={i === active}
               className="flex h-11 w-11 items-center justify-center rounded-full font-display text-[12px] font-bold transition-all duration-300"
               style={{
-                background: i === active ? '#B7102A' : '#EAE5DD',
-                color: i === active ? '#FFF' : '#4A5468',
+                background: i === active ? '#6B1220' : '#1B2D55',
+                color: i === active ? '#FFF' : '#A9B7D2',
                 transform: i === active ? 'scale(1.06)' : 'scale(1)',
               }}
             >

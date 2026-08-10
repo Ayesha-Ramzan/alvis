@@ -2,46 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design tokens — "Obsidian & Ember" ────────────────────────────
-   Midnight navy ground + a single crimson chroma, both taken straight
-   from the Alvis logo mark. Everything else is a warm neutral. The
-   restraint is the point: one accent colour is what separates a luxury
-   dark theme from a generic dark template.
+/* ── Design tokens — "Porcelain & Claret" ──────────────────────────
+   White ground, navy structure, one claret-maroon chroma. The navy and
+   the maroon both come from the Alvis logo mark; the ground is simply
+   paper. This replaces the previous dark "Obsidian & Ember" scheme.
 
-   These names are load-bearing. Every `text-accent` / `bg-accent` /
-   `border-border` consumer across all six pages reads them through
-   tailwind.config.ts, so retheming happens here and nowhere else. */
+   The role names are unchanged and load-bearing — every `text-accent`
+   / `bg-accent` / `border-border` consumer across all six pages reads
+   them through tailwind.config.ts, so retheming happens here and
+   nowhere else. What changed is only what each role points at.
+
+   Note `bone` in particular: it names *the contrasting band*, not a
+   colour. Under the dark theme the ground was navy and the bands were
+   bone-white; now the ground is white and the bands are navy. The
+   section rhythm and every consumer of `bg-bone` / `text-ink` keep
+   working untouched — the two values simply traded places. */
 :root {
-  /* Grounds — the dark stack */
-  --color-bg:          #070B18;  /* deep ground */
-  --color-bg-raised:   #0C1223;  /* section alternation */
-  --color-surface:     #121A2E;  /* cards, panels */
-  --color-surface-2:   #182138;  /* hover / raised surface */
-  --color-subtle:      #0F1626;  /* faint inset fill */
+  /* Grounds — the light stack */
+  --color-bg:          #FFFFFF;  /* paper ground */
+  --color-bg-raised:   #F4F6FA;  /* section alternation */
+  --color-surface:     #FFFFFF;  /* cards, panels */
+  --color-surface-2:   #EDF1F8;  /* hover / raised surface */
+  --color-subtle:      #F8FAFC;  /* faint inset fill */
 
-  /* Bone — the light editorial bands */
-  --color-bone:        #F4F1EC;
-  --color-bone-surface:#FFFFFF;
-  --color-bone-subtle: #EAE5DD;
-  --color-bone-border: #DED7CC;
-  --color-ink:         #0A1024;  /* text on bone */
-  --color-ink-muted:   #4A5468;
+  /* The contrasting bands — navy, carrying light type */
+  --color-bone:        #0F1E3D;
+  --color-bone-surface:#16264A;
+  --color-bone-subtle: #1B2D55;
+  --color-bone-border: #2C3E68;
+  --color-ink:         #F5F8FD;  /* text on the navy bands */
+  --color-ink-muted:   #A9B7D2;
 
-  /* Type on dark */
-  --color-text:        #F4F1EC;
-  --color-text-muted:  #9AA5BD;
-  --color-text-faint:  #5D6884;
+  /* Type on paper */
+  --color-text:        #0F1E3D;  /* navy, not black — softer and on-brand */
+  --color-text-muted:  #4A5878;
+  --color-text-faint:  #8494B0;
 
-  /* Ember — the only chroma */
-  --color-accent:      #E11D35;
-  --color-accent-dark: #B7102A;
-  --color-accent-bright:#FF3B4E;
-  --color-accent-soft: rgba(225, 29, 53, 0.12);
-  --color-accent-glow: rgba(225, 29, 53, 0.18);
+  /* Claret — the only chroma */
+  --color-accent:      #8C1C2B;
+  --color-accent-dark: #6B1220;
+  --color-accent-bright:#A8253A;
+  --color-accent-soft: rgba(140, 28, 43, 0.10);
+  --color-accent-glow: rgba(140, 28, 43, 0.16);
 
   /* Hairlines */
-  --color-border:      #1E2942;
-  --color-border-dark: #2A3654;
+  --color-border:      #E3E8F0;
+  --color-border-dark: #C7D1E0;
+
+  /* Type that sits on photography or on a claret fill. Pinned light
+     regardless of theme — a scrim over an image is dark in any scheme,
+     so this must never follow --color-text. */
+  --color-on-media:    #FFFFFF;
 
   --color-success:     #10B981;
   --color-error:       #EF4444;
@@ -145,8 +156,10 @@ img, video { max-width: 100%; display: block; }
   inset: -150%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  /* Halved for the light theme. Overlay noise that read as film grain over a
+     near-black ground reads as a dirty screen over paper. */
+  opacity: 0.025;
+  mix-blend-mode: multiply;
   background-image: var(--grain-src);
   background-repeat: repeat;
   background-size: 180px 180px;
@@ -172,12 +185,15 @@ img, video { max-width: 100%; display: block; }
   pointer-events: none;
   width: clamp(180px, 26vw, 420px);
   height: clamp(120px, 16vw, 260px);
-  background: linear-gradient(115deg, var(--color-accent) 0%, rgba(225, 29, 53, 0) 62%);
-  filter: blur(2px);
+  /* Far softer than under the dark theme. A hard claret wedge that read as a
+     light-leak against near-black reads as a printing error against paper, so
+     these are now a low-opacity tint rather than the accent at full strength. */
+  background: linear-gradient(115deg, rgba(140, 28, 43, 0.16) 0%, rgba(140, 28, 43, 0) 62%);
+  filter: blur(6px);
 }
 .ember-leak-l { left: 0;  clip-path: polygon(0 0, 100% 0, 0 100%); }
 .ember-leak-r { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%);
-                background: linear-gradient(295deg, var(--color-accent) 0%, rgba(225, 29, 53, 0) 62%); }
+                background: linear-gradient(295deg, rgba(140, 28, 43, 0.16) 0%, rgba(140, 28, 43, 0) 62%); }
 
 /* Soft radial ember bloom — for CTA panels and behind oversized numerals. */
 .ember-bloom {
@@ -252,9 +268,13 @@ img, video { max-width: 100%; display: block; }
 
 /* ── Cursor ─────────────────────────────────────────────────────────
    The arrow is white, which the OS cursor cannot be told to be — so it is
-   replaced with an SVG of the same familiar arrow shape. The thin ink outline
-   is what keeps it visible on the bone bands; pure white on #F4F1EC would
-   vanish. Hotspot sits on the tip at 4 2.
+   replaced with an SVG of the same familiar arrow shape.
+
+   Now that the ground is paper rather than near-black, the navy outline is
+   doing all the work: a white fill on a white page is only visible by its
+   edge. The stroke is therefore heavier than it needed to be under the dark
+   theme. This keeps the white arrow legible on paper, on the navy bands and
+   over photography alike. Hotspot sits on the tip at 4 2.
 
    Interactive elements deliberately keep this same arrow rather than the hand
    pointer, so the cursor never flips back to the OS black one mid-page. The
@@ -263,7 +283,7 @@ img, video { max-width: 100%; display: block; }
    Text fields keep the I-beam — knowing where the caret will land matters more
    than visual consistency there. */
 :root {
-  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 20 L8.6 15.4 L11.6 21.6 L14.6 20.2 L11.6 14.2 L17.4 14.2 Z' fill='%23FFFFFF' stroke='%230A1024' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 20 L8.6 15.4 L11.6 21.6 L14.6 20.2 L11.6 14.2 L17.4 14.2 Z' fill='%23FFFFFF' stroke='%230F1E3D' stroke-width='1.9' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
 }
 
 body,
@@ -385,7 +405,7 @@ img {
     0 2px 8px rgba(0, 0, 0, 0.4);
   transition: transform 0.34s var(--va-spring), box-shadow 0.34s var(--va-spring);
 }
-.va-launcher:hover  { transform: scale(1.045); box-shadow: 0 20px 48px -10px rgba(225, 29, 53, 0.5), 0 2px 8px rgba(0,0,0,0.4); }
+.va-launcher:hover  { transform: scale(1.045); box-shadow: 0 20px 48px -10px rgba(140, 28, 43, 0.5), 0 2px 8px rgba(0,0,0,0.4); }
 .va-launcher:active { transform: scale(0.96); }
 
 
@@ -438,7 +458,7 @@ img {
   background: rgba(18, 26, 46, 0.72);
   border: 0.5px solid rgba(244, 241, 236, 0.16);
   box-shadow:
-    0 12px 30px -10px rgba(225, 29, 53, 0.45),
+    0 12px 30px -10px rgba(140, 28, 43, 0.45),
     inset 0 1px 2px rgba(244, 241, 236, 0.12);
 }
 
@@ -450,9 +470,9 @@ img {
   filter: blur(17px);
   opacity: 0.75;
 }
-.va-blob-a { background: #ff2d45; animation: va-drift-a 9s ease-in-out infinite; }
-.va-blob-b { background: #b7102a; animation: va-drift-b 11s ease-in-out infinite; }
-.va-blob-c { background: #ff6b7a; animation: va-drift-c 13s ease-in-out infinite; }
+.va-blob-a { background: #A8253A; animation: va-drift-a 9s ease-in-out infinite; }
+.va-blob-b { background: #6B1220; animation: va-drift-b 11s ease-in-out infinite; }
+.va-blob-c { background: #A8253A; animation: va-drift-c 13s ease-in-out infinite; }
 
 @keyframes va-drift-a {
   0%, 100% { transform: translate(-19px, -15px) scale(1); }
@@ -491,11 +511,11 @@ img {
   border-radius: 999px;
   font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
   color: #fff;
-  background: linear-gradient(135deg, #E11D35, #B7102A);
-  box-shadow: 0 14px 30px -10px rgba(225, 29, 53, 0.7);
+  background: linear-gradient(135deg, #8C1C2B, #6B1220);
+  box-shadow: 0 14px 30px -10px rgba(140, 28, 43, 0.7);
   transition: transform 0.3s var(--va-spring), box-shadow 0.3s var(--va-spring);
 }
-.va-cta:hover  { transform: scale(1.035); box-shadow: 0 18px 38px -10px rgba(225, 29, 53, 0.8); }
+.va-cta:hover  { transform: scale(1.035); box-shadow: 0 18px 38px -10px rgba(140, 28, 43, 0.8); }
 .va-cta:active { transform: scale(0.96); }
 .va-cta-chip {
   display: flex; align-items: center; justify-content: center;
@@ -506,8 +526,8 @@ img {
 .va-alert {
   padding: 9px 14px;
   border-radius: 14px;
-  background: rgba(225, 29, 53, 0.14);
-  color: #FF6B7A;
+  background: rgba(140, 28, 43, 0.14);
+  color: #A8253A;
   line-height: 1.5;
 }
 
@@ -536,7 +556,7 @@ img {
   border-bottom-left-radius: 7px;
 }
 .va-bubble-user {
-  background: linear-gradient(135deg, #E11D35, #B7102A);
+  background: linear-gradient(135deg, #8C1C2B, #6B1220);
   color: #fff;
   border-bottom-right-radius: 7px;
 }
@@ -558,11 +578,11 @@ img {
 .va-ctrl:hover:not(:disabled)  { background: var(--va-fill-strong); }
 .va-ctrl:active:not(:disabled) { transform: scale(0.9); }
 .va-ctrl:disabled { opacity: 0.4; }
-.va-ctrl-on { background: rgba(225, 29, 53, 0.18); color: #FF6B7A; }
+.va-ctrl-on { background: rgba(140, 28, 43, 0.18); color: #A8253A; }
 .va-ctrl-end {
-  background: linear-gradient(135deg, #FF3B4E, #B7102A);
+  background: linear-gradient(135deg, #A8253A, #6B1220);
   color: #fff;
-  box-shadow: 0 10px 24px -8px rgba(225, 29, 53, 0.7);
+  box-shadow: 0 10px 24px -8px rgba(140, 28, 43, 0.7);
 }
 .va-ctrl-end:hover { background: linear-gradient(135deg, #FF2740, #A00D24); }
 
@@ -604,9 +624,9 @@ img {
 .va-caller-avatar {
   width: 88px; height: 88px;
   border-radius: 999px;
-  background: linear-gradient(150deg, #FF3B4E, #B7102A);
+  background: linear-gradient(150deg, #A8253A, #6B1220);
   box-shadow:
-    0 16px 36px -12px rgba(225, 29, 53, 0.7),
+    0 16px 36px -12px rgba(140, 28, 43, 0.7),
     inset 0 1px 2px rgba(255, 255, 255, 0.35);
   animation: va-caller-pulse 1.9s ease-in-out infinite;
 }

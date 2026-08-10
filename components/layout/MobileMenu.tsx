@@ -60,7 +60,7 @@ export function MobileMenu({ open, onClose, links, pathname }: MobileMenuProps) 
             <Dialog.Content asChild>
               <m.div
                 className="fixed inset-0 z-[70] flex flex-col overflow-hidden px-6 py-6"
-                style={{ background: '#070B18' }}
+                style={{ background: '#FFFFFF' }}
                 variants={contentVariants}
                 initial="hidden"
                 animate="visible"
@@ -79,7 +79,7 @@ export function MobileMenu({ open, onClose, links, pathname }: MobileMenuProps) 
                     onClick={onClose}
                     aria-label="Close menu"
                     className="flex h-11 w-11 items-center justify-center rounded-full text-text"
-                    style={{ border: '1px solid #1E2942' }}
+                    style={{ border: '1px solid #E3E8F0' }}
                   >
                     <X size={20} />
                   </button>

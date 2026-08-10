@@ -7,7 +7,7 @@ const reasons = [
     title: 'Experienced Team',
     desc: 'Skilled professionals with years of experience in digital marketing.',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -20,14 +20,14 @@ const reasons = [
     title: 'Data-Driven Approach',
     desc: 'We make decisions based on data to get real measurable results.',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: <path d="M18 20V10M12 20V4M6 20v-6" />,
   },
   {
     title: 'ROI Focused',
     desc: 'Our strategies are designed to deliver maximum return on investment.',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -40,7 +40,7 @@ const reasons = [
     title: '24/7 Support',
     desc: "We're here to help you at every step of your growth journey.",
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
@@ -55,17 +55,17 @@ export function WhyAlvis() {
   const reasonsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#FFFFFF' }}>
       <div className="max-w-[1280px] mx-auto">
         <div ref={headerRef} className="text-center mb-12">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#8C1C2B' }}>
             Why Choose Us
           </span>
           <h2
             className="font-display font-extrabold"
-            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#F4F1EC' }}
+            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#0F1E3D' }}
           >
-            Your Growth is <span style={{ color: '#E11D35' }}>Our Priority</span>
+            Your Growth is <span style={{ color: '#8C1C2B' }}>Our Priority</span>
           </h2>
         </div>
 
@@ -74,7 +74,7 @@ export function WhyAlvis() {
             <div
               key={r.title}
               className={`text-center px-6 py-4 ${i > 0 ? 'lg:border-l' : ''}`}
-              style={{ borderColor: '#1E2942' }}
+              style={{ borderColor: '#E3E8F0' }}
             >
               <span
                 className="w-14 h-14 rounded-2xl mx-auto mb-5 flex items-center justify-center"
@@ -84,8 +84,8 @@ export function WhyAlvis() {
                   {r.icon}
                 </svg>
               </span>
-              <h3 className="font-bold text-[14px] mb-2" style={{ color: '#F4F1EC' }}>{r.title}</h3>
-              <p className="text-[12.5px] mx-auto max-w-[220px]" style={{ lineHeight: '1.6', color: '#9AA5BD' }}>{r.desc}</p>
+              <h3 className="font-bold text-[14px] mb-2" style={{ color: '#0F1E3D' }}>{r.title}</h3>
+              <p className="text-[12.5px] mx-auto max-w-[220px]" style={{ lineHeight: '1.6', color: '#4A5878' }}>{r.desc}</p>
             </div>
           ))}
         </div>

@@ -17,7 +17,7 @@ export function HomeCTA() {
   const ctaRef = useMagnetic<HTMLAnchorElement>({ strength: 0.38, padding: 90 })
 
   return (
-    <section id="start" className="relative overflow-hidden py-28 md:py-40" style={{ background: '#0C1223' }}>
+    <section id="start" className="relative overflow-hidden py-28 md:py-40" style={{ background: '#F4F6FA' }}>
       <div
         className="ember-bloom left-1/2 top-1/2 h-[540px] w-[900px] -translate-x-1/2 -translate-y-1/2"
         aria-hidden="true"
@@ -31,12 +31,12 @@ export function HomeCTA() {
           style={{
             background: 'rgba(225,29,53,0.12)',
             border: '1px solid rgba(225,29,53,0.35)',
-            color: '#FF6B7A',
+            color: '#A8253A',
           }}
         >
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ background: '#E11D35', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+            style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
           />
           Taking on new clients
         </span>
@@ -46,14 +46,14 @@ export function HomeCTA() {
           className="font-display font-extrabold uppercase text-display-2xl"
           lineClassName="text-center"
           lines={[
-            <span key="a" style={{ color: '#F4F1EC' }}>Let&apos;s build</span>,
-            <span key="b" style={{ color: '#E11D35' }}>something big.</span>,
+            <span key="a" style={{ color: '#0F1E3D' }}>Let&apos;s build</span>,
+            <span key="b" style={{ color: '#8C1C2B' }}>something big.</span>,
           ]}
         />
 
         <p
           className="mx-auto mt-7 max-w-xl text-[16px] leading-relaxed md:text-[18px]"
-          style={{ color: '#9AA5BD' }}
+          style={{ color: '#4A5878' }}
         >
           Tell us the number you need to hit. We will tell you, honestly,
           whether we can get you there and what it takes.
@@ -66,7 +66,7 @@ export function HomeCTA() {
             data-cursor="link"
             className="group inline-flex items-center gap-3 rounded-full py-2.5 pl-9 pr-2.5 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
             style={{
-              background: 'linear-gradient(135deg, #E11D35, #B7102A)',
+              background: 'linear-gradient(135deg, #8C1C2B, #6B1220)',
               boxShadow: '0 22px 55px -16px rgba(225,29,53,0.8)',
             }}
           >
@@ -87,7 +87,7 @@ export function HomeCTA() {
               href={`tel:${contactPhoneHref}`}
               data-cursor="link"
               className="link-underline font-mono text-[12px] tracking-[0.1em]"
-              style={{ color: '#9AA5BD' }}
+              style={{ color: '#4A5878' }}
             >
               {contactPhone}
             </a>
@@ -95,7 +95,7 @@ export function HomeCTA() {
               href={`mailto:${contactEmail}`}
               data-cursor="link"
               className="link-underline font-mono text-[12px] tracking-[0.1em]"
-              style={{ color: '#9AA5BD' }}
+              style={{ color: '#4A5878' }}
             >
               {contactEmail}
             </a>

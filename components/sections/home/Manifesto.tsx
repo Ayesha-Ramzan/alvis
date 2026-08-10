@@ -74,12 +74,12 @@ export function Manifesto() {
       id="why"
       ref={sectionRef}
       className="relative overflow-hidden py-24 md:py-36"
-      style={{ background: '#F4F1EC' }}
+      style={{ background: '#0F1E3D' }}
     >
       <div className="relative mx-auto max-w-[1100px] px-5 md:px-8">
         <span
           className="mb-10 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
-          style={{ background: '#EAE5DD', color: '#B7102A' }}
+          style={{ background: '#1B2D55', color: '#E88A99' }}
         >
           Why Alvis
         </span>
@@ -90,7 +90,7 @@ export function Manifesto() {
             fontSize: 'clamp(1.5rem, 3.4vw, 2.9rem)',
             lineHeight: 1.28,
             letterSpacing: '-0.025em',
-            color: '#0A1024',
+            color: '#F5F8FD',
           }}
         >
           {STATEMENT.split(' ').map((word, i) => (
@@ -105,7 +105,7 @@ export function Manifesto() {
             immediately underneath it, which is where a reader hesitates. */}
         <div
           className="mt-16 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4"
-          style={{ borderTop: '1px solid #DED7CC', paddingTop: '3rem' }}
+          style={{ borderTop: '1px solid #2C3E68', paddingTop: '3rem' }}
         >
           {[
             { value: companyStats.yearsExperience, label: 'Years in market' },
@@ -116,13 +116,13 @@ export function Manifesto() {
             <div key={stat.label}>
               <p
                 className="font-display font-extrabold leading-none"
-                style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#B7102A', letterSpacing: '-0.04em' }}
+                style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#E88A99', letterSpacing: '-0.04em' }}
               >
                 {stat.value}
               </p>
               <p
                 className="mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em]"
-                style={{ color: '#4A5468' }}
+                style={{ color: '#A9B7D2' }}
               >
                 {stat.label}
               </p>

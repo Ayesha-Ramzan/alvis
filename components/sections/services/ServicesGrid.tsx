@@ -22,22 +22,22 @@ const iconMap: { [key: string]: React.ReactNode } = {
 }
 
 const colorMap: { [key: string]: { chip: string; color: string } } = {
-  'seo': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'social-media-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'orm': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'digital-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'web-development': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'app-development': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'ai-automation': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'graphic-design': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
-  'video-production': { chip: 'rgba(225,29,53,0.12)', color: '#E11D35' },
+  'seo': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'social-media-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'orm': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'digital-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'web-development': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'app-development': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'ai-automation': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'graphic-design': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'video-production': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
 }
 
 const services = servicesData.map(s => ({
   title: s.title,
   desc: s.shortDesc,
   chip: colorMap[s.slug]?.chip || 'rgba(225,29,53,0.12)',
-  color: colorMap[s.slug]?.color || '#E11D35',
+  color: colorMap[s.slug]?.color || '#8C1C2B',
   icon: iconMap[s.slug] || <circle cx="12" cy="12" r="1" />,
 }))
 
@@ -46,20 +46,20 @@ export function ServicesGrid() {
   const gridRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#FFFFFF' }}>
       <div
         className="max-w-[1280px] mx-auto bg-surface rounded-3xl px-6 md:px-10 py-14"
         style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.10)' }}
       >
         <div ref={headerRef} className="text-center mb-12">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#8C1C2B' }}>
             What We Do
           </span>
           <h2
             className="font-display font-extrabold"
-            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#F4F1EC' }}
+            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#0F1E3D' }}
           >
-            Our Digital Marketing <span style={{ color: '#E11D35' }}>Services</span>
+            Our Digital Marketing <span style={{ color: '#8C1C2B' }}>Services</span>
           </h2>
         </div>
 
@@ -68,7 +68,7 @@ export function ServicesGrid() {
             <div
               key={s.title}
               className="rounded-2xl p-6 text-center transition-all hover:-translate-y-1"
-              style={{ background: '#121A2E', border: '1px solid #1E2942' }}
+              style={{ background: '#FFFFFF', border: '1px solid #E3E8F0' }}
             >
               <span
                 className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center"
@@ -78,9 +78,9 @@ export function ServicesGrid() {
                   {s.icon}
                 </svg>
               </span>
-              <h3 className="font-bold text-[14px] mb-3" style={{ color: '#F4F1EC' }}>{s.title}</h3>
-              <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#9AA5BD' }}>{s.desc}</p>
-              <Link href="/contact" className="inline-flex items-center gap-2 text-[12px] font-bold" style={{ color: '#E11D35' }}>
+              <h3 className="font-bold text-[14px] mb-3" style={{ color: '#0F1E3D' }}>{s.title}</h3>
+              <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#4A5878' }}>{s.desc}</p>
+              <Link href="/contact" className="inline-flex items-center gap-2 text-[12px] font-bold" style={{ color: '#8C1C2B' }}>
                 Learn More
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14m-7-7 7 7-7 7" />

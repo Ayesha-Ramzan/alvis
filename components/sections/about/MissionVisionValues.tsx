@@ -36,13 +36,13 @@ function TargetArt() {
   return (
     <svg width="92" height="92" viewBox="0 0 64 64" fill="none" className="shrink-0">
       <circle cx="32" cy="34" r="27" fill="#000" opacity="0.06" />
-      <circle cx="32" cy="32" r="26" fill="#E11D35" />
+      <circle cx="32" cy="32" r="26" fill="#8C1C2B" />
       <circle cx="32" cy="32" r="19" fill="#fff" />
-      <circle cx="32" cy="32" r="12" fill="#E11D35" />
+      <circle cx="32" cy="32" r="12" fill="#8C1C2B" />
       <circle cx="32" cy="32" r="5.5" fill="#fff" />
-      <circle cx="32" cy="32" r="2.5" fill="#E11D35" />
-      <path d="M32 32 54 12" stroke="#9AA5BD" strokeWidth="3.4" strokeLinecap="round" />
-      <path d="m50 8 7 1-1 7-6-8z" fill="#E11D35" />
+      <circle cx="32" cy="32" r="2.5" fill="#8C1C2B" />
+      <path d="M32 32 54 12" stroke="#4A5878" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="m50 8 7 1-1 7-6-8z" fill="#8C1C2B" />
     </svg>
   )
 }
@@ -53,9 +53,9 @@ function EyeArt() {
     <svg width="92" height="92" viewBox="0 0 64 64" fill="none" className="shrink-0">
       <circle cx="32" cy="34" r="27" fill="#000" opacity="0.06" />
       <circle cx="32" cy="32" r="26" fill="rgba(225,29,53,0.12)" />
-      <path d="M9 32s9-13 23-13 23 13 23 13-9 13-23 13S9 32 9 32z" fill="#fff" stroke="#E11D35" strokeWidth="2.6" />
-      <circle cx="32" cy="32" r="9" fill="#E11D35" />
-      <circle cx="32" cy="32" r="4" fill="#0C1223" />
+      <path d="M9 32s9-13 23-13 23 13 23 13-9 13-23 13S9 32 9 32z" fill="#fff" stroke="#8C1C2B" strokeWidth="2.6" />
+      <circle cx="32" cy="32" r="9" fill="#8C1C2B" />
+      <circle cx="32" cy="32" r="4" fill="#F4F6FA" />
       <circle cx="29" cy="29" r="1.8" fill="#fff" />
     </svg>
   )
@@ -69,11 +69,11 @@ function Card({ art, word, body }: { art: React.ReactNode; word: string; body: s
     >
       {art}
       <div>
-        <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#F4F1EC' }}>
-          Our <span style={{ color: '#E11D35' }}>{word}</span>
+        <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0F1E3D' }}>
+          Our <span style={{ color: '#8C1C2B' }}>{word}</span>
         </h3>
-        <p className="mb-4" style={{ fontSize: '14px', lineHeight: '1.6', color: '#9AA5BD' }}>{body}</p>
-        <span className="block w-12 h-[3px] rounded-full" style={{ background: '#E11D35' }} />
+        <p className="mb-4" style={{ fontSize: '14px', lineHeight: '1.6', color: '#4A5878' }}>{body}</p>
+        <span className="block w-12 h-[3px] rounded-full" style={{ background: '#8C1C2B' }} />
       </div>
     </div>
   )
@@ -83,7 +83,7 @@ export function MissionVisionValues() {
   const gridRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.1 })
 
   return (
-    <section className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-24" style={{ background: '#FFFFFF' }}>
       <div ref={gridRef} className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card
           art={<TargetArt />}
@@ -97,11 +97,11 @@ export function MissionVisionValues() {
         />
 
         <div className="flex flex-col justify-center">
-          <h3 className="font-display font-extrabold text-[22px] mb-6" style={{ color: '#F4F1EC' }}>
+          <h3 className="font-display font-extrabold text-[22px] mb-6" style={{ color: '#0F1E3D' }}>
             Our C
             <span className="relative inline-block">
               ore Values
-              <span className="absolute left-0 -bottom-1 w-full h-[3px] rounded-full" style={{ background: '#E11D35' }} />
+              <span className="absolute left-0 -bottom-1 w-full h-[3px] rounded-full" style={{ background: '#8C1C2B' }} />
             </span>
           </h3>
 
@@ -110,15 +110,15 @@ export function MissionVisionValues() {
               <div key={v.title} className="flex items-center gap-4">
                 <span
                   className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(225,29,53,0.12)', color: '#E11D35' }}
+                  style={{ background: 'rgba(225,29,53,0.12)', color: '#8C1C2B' }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {v.icon}
                   </svg>
                 </span>
                 <span>
-                  <span className="block font-bold text-[14px]" style={{ color: '#F4F1EC' }}>{v.title}</span>
-                  <span className="block text-[13px]" style={{ color: '#9AA5BD' }}>{v.desc}</span>
+                  <span className="block font-bold text-[14px]" style={{ color: '#0F1E3D' }}>{v.title}</span>
+                  <span className="block text-[13px]" style={{ color: '#4A5878' }}>{v.desc}</span>
                 </span>
               </div>
             ))}

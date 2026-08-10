@@ -50,19 +50,19 @@ function StatFigure({ stat }: { stat: Stat }) {
         style={{
           fontSize: 'clamp(2.75rem, 6vw, 4.75rem)',
           letterSpacing: '-0.05em',
-          color: '#E11D35',
+          color: '#8C1C2B',
         }}
       >
         {count}
-        <span style={{ color: '#FF6B7A' }}>{stat.suffix}</span>
+        <span style={{ color: '#A8253A' }}>{stat.suffix}</span>
       </p>
       <p
         className="mt-4 font-display text-[13px] font-bold uppercase tracking-[0.14em]"
-        style={{ color: '#F4F1EC' }}
+        style={{ color: '#0F1E3D' }}
       >
         {stat.label}
       </p>
-      <p className="mt-2 text-[13px] leading-snug" style={{ color: '#5D6884' }}>
+      <p className="mt-2 text-[13px] leading-snug" style={{ color: '#8494B0' }}>
         {stat.detail}
       </p>
     </div>
@@ -71,7 +71,7 @@ function StatFigure({ stat }: { stat: Stat }) {
 
 export function StatsCounter() {
   return (
-    <section id="numbers" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#070B18' }}>
+    <section id="numbers" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#FFFFFF' }}>
       <div
         className="ember-bloom left-1/2 top-1/2 h-[460px] w-[760px] -translate-x-1/2 -translate-y-1/2"
         aria-hidden="true"
@@ -81,7 +81,7 @@ export function StatsCounter() {
         <div className="mb-16 max-w-2xl">
           <span
             className="mb-5 block font-mono text-[10px] font-bold uppercase tracking-[0.24em]"
-            style={{ color: '#E11D35' }}
+            style={{ color: '#8C1C2B' }}
           >
             By The Numbers
           </span>
@@ -89,9 +89,9 @@ export function StatsCounter() {
             as="h2"
             className="font-display text-display-lg font-extrabold uppercase"
             lines={[
-              <span key="a" style={{ color: '#F4F1EC' }}>Why businesses</span>,
-              <span key="b" style={{ color: '#F4F1EC' }}>
-                choose <span style={{ color: '#E11D35' }}>Alvis</span>
+              <span key="a" style={{ color: '#0F1E3D' }}>Why businesses</span>,
+              <span key="b" style={{ color: '#0F1E3D' }}>
+                choose <span style={{ color: '#8C1C2B' }}>Alvis</span>
               </span>,
             ]}
           />
@@ -99,16 +99,16 @@ export function StatsCounter() {
 
         <div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
-          style={{ borderTop: '1px solid #1E2942' }}
+          style={{ borderTop: '1px solid #E3E8F0' }}
         >
           {STATS.map((stat, i) => (
             <div
               key={stat.label}
               style={{
-                borderBottom: '1px solid #1E2942',
+                borderBottom: '1px solid #E3E8F0',
                 // Vertical rules between columns only where a column actually
                 // sits beside another one.
-                borderLeft: i > 0 ? '1px solid #1E2942' : undefined,
+                borderLeft: i > 0 ? '1px solid #E3E8F0' : undefined,
               }}
               className={i > 0 ? 'lg:border-l' : ''}
             >

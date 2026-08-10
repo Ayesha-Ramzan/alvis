@@ -11,7 +11,7 @@ export function CaseStudyResults({ study }: Props) {
   const resultsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="py-20 md:py-28" style={{ background: '#0C1223' }}>
+    <section className="py-20 md:py-28" style={{ background: '#F4F6FA' }}>
       <Container>
         <SectionLabel className="mb-8 [&>span:first-child]:bg-white/30 [&>span:last-child]:text-white/50">
           By the Numbers

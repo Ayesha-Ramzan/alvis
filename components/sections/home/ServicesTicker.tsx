@@ -28,14 +28,14 @@ export function ServicesTicker() {
     <section
       aria-label="What we do"
       className="relative overflow-hidden py-5"
-      style={{ background: 'linear-gradient(90deg, #B7102A, #E11D35 45%, #B7102A)' }}
+      style={{ background: 'linear-gradient(90deg, #6B1220, #8C1C2B 45%, #6B1220)' }}
     >
       <Marquee duration={44} fade={false} pauseOnHover={false}>
         {WORDS.map((word) => (
           <span key={word} className="flex items-center">
             <span
               className="whitespace-nowrap font-display text-[15px] font-extrabold uppercase tracking-[0.16em] md:text-[17px]"
-              style={{ color: '#FFF1F2' }}
+              style={{ color: '#FFF5F6' }}
             >
               {word}
             </span>

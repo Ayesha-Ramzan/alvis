@@ -126,14 +126,14 @@ export function ProcessTimeline() {
   }, [])
 
   return (
-    <section id="process" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#0C1223' }}>
+    <section id="process" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#F4F6FA' }}>
       <div className="ember-leak-r top-0 h-[24%] opacity-35" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="mb-16 max-w-2xl">
           <span
             className="mb-5 block font-mono text-[10px] font-bold uppercase tracking-[0.24em]"
-            style={{ color: '#E11D35' }}
+            style={{ color: '#8C1C2B' }}
           >
             How We Work
           </span>
@@ -141,13 +141,13 @@ export function ProcessTimeline() {
             as="h2"
             className="font-display text-display-lg font-extrabold uppercase"
             lines={[
-              <span key="a" style={{ color: '#F4F1EC' }}>Four steps.</span>,
-              <span key="b" style={{ color: '#F4F1EC' }}>
-                No <span style={{ color: '#E11D35' }}>mystery</span>.
+              <span key="a" style={{ color: '#0F1E3D' }}>Four steps.</span>,
+              <span key="b" style={{ color: '#0F1E3D' }}>
+                No <span style={{ color: '#8C1C2B' }}>mystery</span>.
               </span>,
             ]}
           />
-          <p className="mt-6 max-w-lg text-[16px] leading-relaxed" style={{ color: '#9AA5BD' }}>
+          <p className="mt-6 max-w-lg text-[16px] leading-relaxed" style={{ color: '#4A5878' }}>
             You will always know what we are doing, what it costs, and what it
             is supposed to produce.
           </p>
@@ -158,13 +158,13 @@ export function ProcessTimeline() {
         <div className="relative hidden md:block">
           <div
             className="absolute left-0 right-0 top-[26px] h-px"
-            style={{ background: '#1E2942' }}
+            style={{ background: '#E3E8F0' }}
             aria-hidden="true"
           />
           <div
             ref={railRef}
             className="absolute left-0 right-0 top-[26px] h-px"
-            style={{ background: 'linear-gradient(90deg, #B7102A, #E11D35)' }}
+            style={{ background: 'linear-gradient(90deg, #6B1220, #8C1C2B)' }}
             aria-hidden="true"
           />
         </div>
@@ -176,9 +176,9 @@ export function ProcessTimeline() {
               <div
                 className="mb-7 flex h-[52px] w-[52px] items-center justify-center rounded-full"
                 style={{
-                  background: '#0C1223',
-                  border: '1px solid #1E2942',
-                  color: '#E11D35',
+                  background: '#F4F6FA',
+                  border: '1px solid #E3E8F0',
+                  color: '#8C1C2B',
                 }}
               >
                 {step.icon}
@@ -187,13 +187,13 @@ export function ProcessTimeline() {
               <div className="mb-4 flex items-center gap-3">
                 <span
                   className="font-mono text-[11px] font-bold tracking-[0.16em]"
-                  style={{ color: '#E11D35' }}
+                  style={{ color: '#8C1C2B' }}
                 >
                   {step.num}
                 </span>
                 <span
                   className="rounded-full px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em]"
-                  style={{ background: '#121A2E', color: '#9AA5BD' }}
+                  style={{ background: '#FFFFFF', color: '#4A5878' }}
                 >
                   {step.duration}
                 </span>
@@ -201,11 +201,11 @@ export function ProcessTimeline() {
 
               <h3
                 className="mb-3 font-display text-[22px] font-extrabold uppercase tracking-tight"
-                style={{ color: '#F4F1EC' }}
+                style={{ color: '#0F1E3D' }}
               >
                 {step.title}
               </h3>
-              <p className="text-[14px] leading-relaxed" style={{ color: '#9AA5BD' }}>
+              <p className="text-[14px] leading-relaxed" style={{ color: '#4A5878' }}>
                 {step.desc}
               </p>
             </div>

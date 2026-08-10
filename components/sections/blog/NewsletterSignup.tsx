@@ -9,19 +9,19 @@ function EnvelopeArt() {
     <svg width="200" height="170" viewBox="0 0 200 170" fill="none" className="w-full max-w-[200px]">
       <path d="M40 66h110v76H40z" fill="#fff" />
       <path d="M52 80h86v8H52zM52 96h70v6H52zM52 110h56v6H52z" fill="rgba(225,29,53,0.12)" />
-      <path d="M30 78l65 44 65-44v82H30V78z" fill="#121A2E" />
+      <path d="M30 78l65 44 65-44v82H30V78z" fill="#FFFFFF" />
       <path d="M30 78l65 44 65-44-65-30-65 30z" fill="#fff" />
-      <path d="M30 160l65-46 65 46H30z" fill="#1E2942" />
-      <circle cx="46" cy="118" r="20" fill="#E11D35" />
+      <path d="M30 160l65-46 65 46H30z" fill="#E3E8F0" />
+      <circle cx="46" cy="118" r="20" fill="#8C1C2B" />
       <text x="46" y="126" textAnchor="middle" fontSize="22" fontWeight="700" fill="#fff" fontFamily="Inter, sans-serif">@</text>
-      <path d="M148 22l38 14-30 12-8-26z" fill="#E11D35" />
-      <path d="M148 22l8 26 8-12-16-14z" fill="#b7102a" />
-      <g fill="#E11D35">
+      <path d="M148 22l38 14-30 12-8-26z" fill="#8C1C2B" />
+      <path d="M148 22l8 26 8-12-16-14z" fill="#6B1220" />
+      <g fill="#8C1C2B">
         <circle cx="18" cy="44" r="3.5" />
         <circle cx="188" cy="96" r="3" />
         <circle cx="26" cy="152" r="2.5" />
       </g>
-      <g fill="#E11D35">
+      <g fill="#8C1C2B">
         <circle cx="176" cy="140" r="2.5" />
         <circle cx="12" cy="92" r="2" />
       </g>
@@ -35,8 +35,8 @@ export function NewsletterSignup() {
   const done = state === 'done'
 
   return (
-    <section id="newsletter" className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
-      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-10" style={{ background: '#0C1223' }}>
+    <section id="newsletter" className="px-5 md:px-8 pb-24" style={{ background: '#FFFFFF' }}>
+      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-10" style={{ background: '#F4F6FA' }}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <div className="md:col-span-3 flex justify-center">
@@ -44,7 +44,7 @@ export function NewsletterSignup() {
           </div>
 
           <div className="md:col-span-5 text-center md:text-left">
-            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
+            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#8C1C2B' }}>
               Don&apos;t Miss Out
             </span>
             <h2
@@ -52,7 +52,7 @@ export function NewsletterSignup() {
               style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', lineHeight: '1.2', letterSpacing: '-0.03em' }}
             >
               Get Exclusive Insights<br />
-              Straight to Your <span style={{ color: '#E11D35' }}>Inbox</span>
+              Straight to Your <span style={{ color: '#8C1C2B' }}>Inbox</span>
             </h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'rgba(255,255,255,0.72)' }}>
               Join 5,000+ marketers who receive our best content on growth, marketing and more.
@@ -75,13 +75,13 @@ export function NewsletterSignup() {
                   onChange={e => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   className="w-full rounded-full bg-surface px-5 py-3.5 text-[13px] outline-none"
-                  style={{ color: '#F4F1EC' }}
+                  style={{ color: '#0F1E3D' }}
                 />
                 <button
                   type="submit"
                   disabled={state === 'sending'}
                   className="flex items-center justify-center gap-2 rounded-full text-white text-[13px] font-bold px-7 py-3.5 transition-transform hover:scale-[1.02] disabled:opacity-60"
-                  style={{ background: '#E11D35' }}
+                  style={{ background: '#8C1C2B' }}
                 >
                   {state === 'sending' ? 'Subscribing…' : 'Subscribe Now'}
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -89,7 +89,7 @@ export function NewsletterSignup() {
                   </svg>
                 </button>
                 {state === 'error' && (
-                  <p className="text-[12px] text-center" style={{ color: '#FF6B7A' }} role="alert">{error}</p>
+                  <p className="text-[12px] text-center" style={{ color: '#A8253A' }} role="alert">{error}</p>
                 )}
               </form>
             )}

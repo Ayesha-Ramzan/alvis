@@ -42,11 +42,11 @@ const config: Config = {
         // ── Obsidian & Ember, literal ────────────────────────────────────
         // Section files that pin exact hex inline (the design is fixed per
         // section) can also reach these by name.
-        obsidian:       '#070B18',
-        'obsidian-2':   '#0C1223',
-        ember:          '#E11D35',
-        'ember-deep':   '#B7102A',
-        'ember-bright': '#FF3B4E',
+        obsidian:       '#FFFFFF',
+        'obsidian-2':   '#F4F6FA',
+        ember:          '#8C1C2B',
+        'ember-deep':   '#6B1220',
+        'ember-bright': '#A8253A',
 
         // ── Material-style aliases kept alive for already-ported sections ─
         'primary':                   'var(--color-accent)',
@@ -57,13 +57,13 @@ const config: Config = {
         'tertiary':                  'var(--color-accent-dark)',
         'background':                'var(--color-bg)',
         'on-background':             'var(--color-text)',
-        'surface-dim':               '#0A0F1C',
+        'surface-dim':               '#F8FAFC',
         'surface-bright':            'var(--color-surface-2)',
-        'surface-container-lowest':  '#05080F',
+        'surface-container-lowest':  '#FFFFFF',
         'surface-container-low':     'var(--color-subtle)',
         'surface-container':         'var(--color-surface)',
         'surface-container-high':    'var(--color-surface-2)',
-        'surface-container-highest': '#1E2942',
+        'surface-container-highest': '#E3E8F0',
         'surface-variant':           'var(--color-surface)',
         'on-surface':                'var(--color-text)',
         'on-surface-variant':        'var(--color-text-muted)',

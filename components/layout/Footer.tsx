@@ -73,7 +73,7 @@ function NewsletterForm() {
 
   if (state === 'done') {
     return (
-      <p className="text-[13px] font-bold" style={{ color: '#FF6B7A' }} role="status">
+      <p className="text-[13px] font-bold" style={{ color: '#A8253A' }} role="status">
         You&apos;re subscribed. Watch your inbox.
       </p>
     )
@@ -89,22 +89,22 @@ function NewsletterForm() {
         value={email}
         onChange={e => setEmail(e.target.value)}
         placeholder="Enter your email"
-        className="w-full rounded-full pl-5 pr-14 py-3 text-[13px] outline-none transition-colors focus:ring-2 focus:ring-[#E11D35]/40"
-        style={{ background: '#121A2E', border: '1px solid #1E2942', color: '#F4F1EC' }}
+        className="w-full rounded-full pl-5 pr-14 py-3 text-[13px] outline-none transition-colors focus:ring-2 focus:ring-[#8C1C2B]/40"
+        style={{ background: '#FFFFFF', border: '1px solid #E3E8F0', color: '#0F1E3D' }}
       />
       <button
         type="submit"
         aria-label="Subscribe"
         disabled={state === 'sending'}
         className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center transition-opacity disabled:opacity-60"
-        style={{ background: '#E11D35' }}
+        style={{ background: '#8C1C2B' }}
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff">
           <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
         </svg>
       </button>
       {state === 'error' && (
-        <p className="mt-2 text-[12px]" style={{ color: '#FF6B7A' }} role="alert">{error}</p>
+        <p className="mt-2 text-[12px]" style={{ color: '#A8253A' }} role="alert">{error}</p>
       )}
     </form>
   )
@@ -126,7 +126,7 @@ export function Footer() {
   return (
     <footer
       className="relative overflow-hidden px-5 pb-8 pt-20 md:px-8"
-      style={{ background: '#070B18', borderTop: '1px solid #1E2942' }}
+      style={{ background: '#FFFFFF', borderTop: '1px solid #E3E8F0' }}
     >
       <div className="ember-leak-l top-0 h-[30%] opacity-30" aria-hidden="true" />
       <div className="relative">
@@ -136,7 +136,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <LogoMark />
-            <p className="mt-5 mb-5 text-[13px]" style={{ lineHeight: '1.6', color: '#9AA5BD' }}>
+            <p className="mt-5 mb-5 text-[13px]" style={{ lineHeight: '1.6', color: '#4A5878' }}>
               We help brands grow with creative strategies, smart marketing and measurable results.
             </p>
             <div className="flex items-center gap-4">
@@ -147,8 +147,8 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:border-[#E11D35] hover:text-[#E11D35]"
-                  style={{ border: '1px solid #1E2942', color: '#9AA5BD' }}
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:border-[#8C1C2B] hover:text-[#8C1C2B]"
+                  style={{ border: '1px solid #E3E8F0', color: '#4A5878' }}
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                     <path d={s.path} />
@@ -159,12 +159,12 @@ export function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#1E2942' }}>
-            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#E11D35' }}>Quick Links</h4>
+          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#E3E8F0' }}>
+            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C1C2B' }}>Quick Links</h4>
             <ul className="space-y-3">
               {quickLinks.map(l => (
                 <li key={l.label}>
-                  <Link href={l.href} className="link-underline text-[13px] transition-colors hover:text-[#F4F1EC]" style={{ color: '#9AA5BD' }}>
+                  <Link href={l.href} className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#4A5878' }}>
                     {l.label}
                   </Link>
                 </li>
@@ -173,12 +173,12 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#1E2942' }}>
-            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#E11D35' }}>Services</h4>
+          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#E3E8F0' }}>
+            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C1C2B' }}>Services</h4>
             <ul className="space-y-3">
               {serviceLinks.map(s => (
                 <li key={s}>
-                  <Link href="/services" className="link-underline text-[13px] transition-colors hover:text-[#F4F1EC]" style={{ color: '#9AA5BD' }}>
+                  <Link href="/services" className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#4A5878' }}>
                     {s}
                   </Link>
                 </li>
@@ -187,13 +187,13 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#1E2942' }}>
-            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#E11D35' }}>Contact Us</h4>
+          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#E3E8F0' }}>
+            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C1C2B' }}>Contact Us</h4>
             <ul className="space-y-4">
               {contact.map(c => (
                 <li key={c.lines[0]} className="flex items-start gap-3">
                   <svg
-                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D35"
+                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8C1C2B"
                     strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
                     className="mt-[2px] shrink-0"
                   >
@@ -202,8 +202,8 @@ export function Footer() {
                   <a
                     href={c.href}
                     {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="text-[13px] transition-colors hover:text-[#F4F1EC]"
-                    style={{ lineHeight: '1.5', color: '#9AA5BD' }}
+                    className="text-[13px] transition-colors hover:text-[#0F1E3D]"
+                    style={{ lineHeight: '1.5', color: '#4A5878' }}
                   >
                     {c.lines.map(line => <span key={line} className="block">{line}</span>)}
                   </a>
@@ -213,9 +213,9 @@ export function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#1E2942' }}>
-            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#E11D35' }}>Newsletter</h4>
-            <p className="text-[13px] mb-5" style={{ lineHeight: '1.6', color: '#9AA5BD' }}>
+          <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#E3E8F0' }}>
+            <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C1C2B' }}>Newsletter</h4>
+            <p className="text-[13px] mb-5" style={{ lineHeight: '1.6', color: '#4A5878' }}>
               Subscribe to get the latest updates and marketing tips.
             </p>
             <NewsletterForm />
@@ -225,16 +225,16 @@ export function Footer() {
         {/* Bottom bar */}
         <div
           className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3"
-          style={{ borderTop: '1px solid #1E2942' }}
+          style={{ borderTop: '1px solid #E3E8F0' }}
         >
-          <p className="font-mono text-[11px] tracking-[0.06em]" style={{ color: '#5D6884' }}>
+          <p className="font-mono text-[11px] tracking-[0.06em]" style={{ color: '#8494B0' }}>
             © {new Date().getFullYear()} ALVIS Marketing Agency. All Rights Reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#F4F1EC]" style={{ color: '#5D6884' }}>
+            <Link href="/privacy" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#8494B0' }}>
               Privacy Policy
             </Link>
-            <Link href="/terms" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#F4F1EC]" style={{ color: '#5D6884' }}>
+            <Link href="/terms" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#8494B0' }}>
               Terms &amp; Conditions
             </Link>
           </div>

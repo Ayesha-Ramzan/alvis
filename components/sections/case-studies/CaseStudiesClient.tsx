@@ -46,15 +46,15 @@ const iconPaths = {
 }
 
 const colorMap: Record<string, { accent: string; chip: string; colors: string[] }> = {
-  'Local SEO + Social Media Marketing': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'Influencer Marketing + Social Media': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'E-Commerce + Digital Marketing': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'SEO + Performance Marketing': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'B2B Marketing + Paid Advertising': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'Niche SEO + Community Marketing': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'Local SEO + Reputation Marketing': { accent: '#10b981', chip: 'rgba(225,29,53,0.12)', colors: ['#10b981', '#E11D35'] },
-  'Launch Marketing + Social Media': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
-  'Omnichannel + E-Commerce': { accent: '#E11D35', chip: 'rgba(225,29,53,0.12)', colors: ['#E11D35', '#E11D35'] },
+  'Local SEO + Social Media Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Influencer Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'E-Commerce + Digital Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'SEO + Performance Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'B2B Marketing + Paid Advertising': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Niche SEO + Community Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Local SEO + Reputation Marketing': { accent: '#10b981', chip: 'rgba(225,29,53,0.12)', colors: ['#10b981', '#8C1C2B'] },
+  'Launch Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Omnichannel + E-Commerce': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
 }
 
 const studies = caseStudies.map(cs => ({
@@ -63,13 +63,13 @@ const studies = caseStudies.map(cs => ({
   image: cs.coverImage,
   titleLead: cs.client,
   titleAccent: cs.title,
-  accentColor: colorMap[cs.category]?.accent || '#E11D35',
+  accentColor: colorMap[cs.category]?.accent || '#8C1C2B',
   desc: cs.summary,
   href: `/case-studies/${cs.slug}`,
   metrics: cs.results.slice(0, 3).map((r, i) => {
-    const colors = colorMap[cs.category]?.colors || ['#E11D35', '#E11D35']
+    const colors = colorMap[cs.category]?.colors || ['#8C1C2B', '#8C1C2B']
     const color = colors[i % colors.length]
-    const chipColor = color === '#E11D35' ? 'rgba(225,29,53,0.12)' : color === '#E11D35' ? 'rgba(225,29,53,0.12)' : 'rgba(225,29,53,0.12)'
+    const chipColor = color === '#8C1C2B' ? 'rgba(225,29,53,0.12)' : color === '#8C1C2B' ? 'rgba(225,29,53,0.12)' : 'rgba(225,29,53,0.12)'
     const iconPath = [iconPaths.revenue, iconPaths.traffic, iconPaths.chart][i % 3]
     return { value: r.value, label: r.metric, color, chip: chipColor, icon: iconPath }
   }),
@@ -81,7 +81,7 @@ export function CaseStudiesClient() {
   const cardsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-16" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-16" style={{ background: '#FFFFFF' }}>
       <div className="max-w-[1280px] mx-auto">
 
         {/* Filter pills */}
@@ -96,8 +96,8 @@ export function CaseStudiesClient() {
                 className="rounded-full px-6 py-2.5 text-[13px] font-bold transition-colors"
                 style={
                   on
-                    ? { background: '#E11D35', color: '#fff' }
-                    : { background: '#121A2E', color: '#9AA5BD', border: '1px solid #1E2942' }
+                    ? { background: '#8C1C2B', color: '#fff' }
+                    : { background: '#FFFFFF', color: '#4A5878', border: '1px solid #E3E8F0' }
                 }
               >
                 {f}
@@ -119,7 +119,7 @@ export function CaseStudiesClient() {
                 <img src={s.image} alt={`${s.titleAccent} case study`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <span
                   className="absolute top-4 left-4 rounded-full bg-surface px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.08em]"
-                  style={{ color: '#F4F1EC', boxShadow: '0 6px 18px -8px rgba(0,0,0,0.4)' }}
+                  style={{ color: '#0F1E3D', boxShadow: '0 6px 18px -8px rgba(0,0,0,0.4)' }}
                 >
                   {s.badge}
                 </span>
@@ -128,12 +128,12 @@ export function CaseStudiesClient() {
               <div className="lg:col-span-5 p-8">
                 <h2
                   className="font-display font-extrabold mb-4"
-                  style={{ fontSize: '22px', lineHeight: '1.25', letterSpacing: '-0.02em', color: '#F4F1EC' }}
+                  style={{ fontSize: '22px', lineHeight: '1.25', letterSpacing: '-0.02em', color: '#0F1E3D' }}
                 >
                   {s.titleLead}<br />
                   <span style={{ color: s.accentColor }}>{s.titleAccent}</span>
                 </h2>
-                <p style={{ fontSize: '14px', lineHeight: '1.65', color: '#9AA5BD' }}>{s.desc}</p>
+                <p style={{ fontSize: '14px', lineHeight: '1.65', color: '#4A5878' }}>{s.desc}</p>
               </div>
 
               <div className="lg:col-span-3 p-8 lg:pl-0 flex flex-col justify-center gap-5">
@@ -146,7 +146,7 @@ export function CaseStudiesClient() {
                     </span>
                     <span>
                       <span className="block font-display font-extrabold text-[17px]" style={{ color: m.color }}>{m.value}</span>
-                      <span className="block text-[11px]" style={{ color: '#5D6884' }}>{m.label}</span>
+                      <span className="block text-[11px]" style={{ color: '#8494B0' }}>{m.label}</span>
                     </span>
                   </div>
                 ))}
@@ -154,7 +154,7 @@ export function CaseStudiesClient() {
                 <Link
                   href={s.href}
                   className="inline-flex items-center justify-center gap-2 rounded-full text-white text-[12px] font-bold px-5 py-3 mt-1 transition-transform hover:scale-[1.02]"
-                  style={{ background: '#0C1223' }}
+                  style={{ background: '#F4F6FA' }}
                 >
                   View Case Study
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -167,7 +167,7 @@ export function CaseStudiesClient() {
         </div>
 
         {visible.length === 0 && (
-          <p className="text-center py-16 text-[14px]" style={{ color: '#5D6884' }}>
+          <p className="text-center py-16 text-[14px]" style={{ color: '#8494B0' }}>
             No case studies in this category yet.
           </p>
         )}

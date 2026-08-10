@@ -6,7 +6,7 @@ export function CaseStudiesTestimonial() {
   const cardRef = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="px-5 md:px-8 pb-16" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-16" style={{ background: '#FFFFFF' }}>
       <div
         ref={cardRef}
         className="max-w-[1280px] mx-auto bg-surface rounded-3xl px-8 py-10"
@@ -14,10 +14,10 @@ export function CaseStudiesTestimonial() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-8 flex items-start gap-5">
-            <span className="font-display font-extrabold shrink-0" style={{ fontSize: '64px', lineHeight: '0.8', color: '#E11D35' }}>
+            <span className="font-display font-extrabold shrink-0" style={{ fontSize: '64px', lineHeight: '0.8', color: '#8C1C2B' }}>
               &ldquo;
             </span>
-            <p style={{ fontSize: '17px', lineHeight: '1.65', color: '#F4F1EC' }}>
+            <p style={{ fontSize: '17px', lineHeight: '1.65', color: '#0F1E3D' }}>
               Alvis Marketing Agency transformed our online presence and delivered outstanding results.
               Their strategies are innovative, data-driven and incredibly effective.
             </p>
@@ -26,16 +26,16 @@ export function CaseStudiesTestimonial() {
           <div className="lg:col-span-4 flex items-center gap-4 lg:justify-end">
             <span
               className="w-16 h-16 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0"
-              style={{ background: '#0C1223' }}
+              style={{ background: '#F4F6FA' }}
             >
               TechNova
             </span>
             <span>
-              <span className="block font-bold text-[15px]" style={{ color: '#F4F1EC' }}>David Johnson</span>
-              <span className="block text-[13px] mb-2" style={{ color: '#5D6884' }}>CEO, TechNova</span>
+              <span className="block font-bold text-[15px]" style={{ color: '#0F1E3D' }}>David Johnson</span>
+              <span className="block text-[13px] mb-2" style={{ color: '#8494B0' }}>CEO, TechNova</span>
               <span className="flex gap-1">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#E11D35">
+                  <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#8C1C2B">
                     <path d="M12 2l3 7 7 .6-5.3 4.6L18.3 21 12 17.3 5.7 21l1.6-6.8L2 9.6 9 9l3-7z" />
                   </svg>
                 ))}
@@ -49,7 +49,7 @@ export function CaseStudiesTestimonial() {
             <span
               key={i}
               className="w-2 h-2 rounded-full"
-              style={{ background: i === 0 ? '#E11D35' : '#1E2942' }}
+              style={{ background: i === 0 ? '#8C1C2B' : '#E3E8F0' }}
             />
           ))}
         </div>

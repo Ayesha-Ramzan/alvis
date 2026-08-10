@@ -19,9 +19,9 @@ export function TrustedBrands() {
   const headerRef = useScrollReveal<HTMLParagraphElement>()
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#FFFFFF' }}>
       <div className="max-w-[1280px] mx-auto">
-        <p ref={headerRef} className="text-center text-[12px] font-bold uppercase tracking-[0.1em] mb-12" style={{ color: '#E11D35' }}>
+        <p ref={headerRef} className="text-center text-[12px] font-bold uppercase tracking-[0.1em] mb-12" style={{ color: '#8C1C2B' }}>
           Trusted by leading brands
         </p>
 

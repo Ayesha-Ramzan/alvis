@@ -40,7 +40,7 @@ export function ContactMap() {
           >
             <div className="flex items-start gap-3 mb-3">
               <svg
-                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E11D35"
+                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C1C2B"
                 strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
                 className="mt-[2px] shrink-0"
               >
@@ -57,8 +57,8 @@ export function ContactMap() {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.06em] uppercase transition-colors hover:text-[#b7102a]"
-              style={{ color: '#E11D35' }}
+              className="inline-flex items-center gap-2 text-[12px] font-bold tracking-[0.06em] uppercase transition-colors hover:text-[#6B1220]"
+              style={{ color: '#8C1C2B' }}
             >
               Get Directions
               <svg

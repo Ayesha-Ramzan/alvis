@@ -37,13 +37,13 @@ export function PortfolioPreview() {
   const shown = (picked.length === 4 ? picked : caseStudies.slice(0, 4))
 
   return (
-    <section id="work" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#070B18' }}>
+    <section id="work" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#0F1E3D' }}>
       <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <span
               className="mb-5 block font-mono text-[10px] font-bold uppercase tracking-[0.24em]"
-              style={{ color: '#E11D35' }}
+              style={{ color: '#C24054' }}
             >
               Selected Work
             </span>
@@ -52,7 +52,7 @@ export function PortfolioPreview() {
               className="font-display text-display-lg font-extrabold uppercase"
               lines={[
                 <span key="a" style={{ color: '#F4F1EC' }}>Proof, not</span>,
-                <span key="b" style={{ color: '#E11D35' }}>promises.</span>,
+                <span key="b" style={{ color: '#C24054' }}>promises.</span>,
               ]}
             />
           </div>
@@ -61,14 +61,14 @@ export function PortfolioPreview() {
             href="/case-studies"
             data-cursor="link"
             className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full py-2 pl-7 pr-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors duration-300"
-            style={{ border: '1px solid #1E2942', color: '#F4F1EC' }}
-            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#E11D35')}
+            style={{ border: '1px solid #2C3E68', color: '#F4F1EC' }}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#C24054')}
             onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#1E2942')}
           >
             All Case Studies
             <span
               className="flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
-              style={{ background: '#E11D35', color: '#fff' }}
+              style={{ background: '#8C1C2B', color: '#fff' }}
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M7 17 17 7M9 7h8v8" />
@@ -92,35 +92,41 @@ export function PortfolioPreview() {
                 className={`group relative flex flex-col overflow-hidden rounded-2xl ${
                   wide ? 'md:col-span-7' : 'md:col-span-5'
                 }`}
-                style={{ border: '1px solid #1E2942', background: '#0C1223' }}
+                style={{ border: '1px solid #2C3E68', background: '#16264A' }}
               >
                 {/* Fills the grid row rather than holding a fixed aspect: the
                     wide and narrow cards share a row, so a fixed ratio left the
                     narrow one short and opened a dead gap beneath its image. */}
                 <div className="relative min-h-[300px] flex-1 overflow-hidden md:min-h-[380px]">
-                  {/* These covers are dense infographic sheets, not portfolio
-                      photography. Shown at full strength four of them together
-                      read as noise and fight the typography, so at rest they
-                      sit back as texture and resolve on hover — which also
-                      gives the card something to reward interaction with. */}
+                  {/* These covers are dense infographic sheets. They were
+                      previously held at 45% opacity under a flat 55% navy wash
+                      on the theory that four of them at full strength would
+                      read as noise — but stacking a wash on a dimmed image just
+                      made all four illegible, and a case study you cannot read
+                      is not doing any work. They now sit close to full strength
+                      and go completely clear on hover. */}
                   <img
                     src={study.coverImage}
                     alt={`${study.client} — ${study.title}`}
-                    className="h-full w-full object-cover object-top opacity-45 transition-all duration-[900ms] group-hover:scale-[1.05] group-hover:opacity-100"
+                    className="h-full w-full object-cover object-top opacity-90 transition-all duration-[900ms] group-hover:scale-[1.04] group-hover:opacity-100"
                     style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
                     loading="lazy"
                     decoding="async"
                   />
-                  {/* Navy wash, lifted on hover so the work comes forward. */}
+                  {/* A whisper of navy to seat the card in the palette, gone
+                      entirely on hover. */}
                   <div
-                    className="absolute inset-0 transition-opacity duration-[900ms] group-hover:opacity-40"
-                    style={{ background: 'rgba(7,11,24,0.55)' }}
+                    className="absolute inset-0 transition-opacity duration-[900ms] group-hover:opacity-0"
+                    style={{ background: 'rgba(15,30,61,0.20)' }}
                   />
+                  {/* Scrims for the badge and the caption only. The middle band
+                      is left fully transparent so the sheet itself is readable
+                      rather than veiled top to bottom. */}
                   <div
                     className="absolute inset-0"
                     style={{
                       background:
-                        'linear-gradient(180deg, rgba(7,11,24,0.35) 0%, rgba(7,11,24,0.05) 38%, rgba(7,11,24,0.78) 76%, rgba(7,11,24,0.97) 100%)',
+                        'linear-gradient(180deg, rgba(15,30,61,0.55) 0%, rgba(15,30,61,0) 26%, rgba(15,30,61,0) 50%, rgba(15,30,61,0.82) 84%, rgba(15,30,61,0.96) 100%)',
                     }}
                   />
 
@@ -135,7 +141,7 @@ export function PortfolioPreview() {
                   <span
                     className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-500 group-hover:rotate-45"
                     style={{
-                      background: 'rgba(7,11,24,0.6)',
+                      background: 'rgba(15,30,61,0.6)',
                       border: '1px solid rgba(244,241,236,0.25)',
                       color: '#F4F1EC',
                       backdropFilter: 'blur(8px)',
@@ -149,7 +155,7 @@ export function PortfolioPreview() {
                   <div className="absolute inset-x-0 bottom-0 p-6">
                     <p
                       className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em]"
-                      style={{ color: '#FF6B7A' }}
+                      style={{ color: '#E88A99' }}
                     >
                       {study.category}
                     </p>

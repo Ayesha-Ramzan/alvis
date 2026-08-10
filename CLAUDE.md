@@ -86,31 +86,50 @@ The `deploy.py` script automates the entire production workflow:
 
 ## Design system
 
-> **"Obsidian & Ember".** Midnight-navy ground, one crimson accent, warm-bone type — both
-> colours taken straight from the Alvis logo mark. The whole site runs this; there is no
-> other theme in source. The homepage is the reference implementation.
+> **"Porcelain & Claret".** White ground, navy structure and type, one claret-maroon
+> accent. Navy and maroon both come from the Alvis logo mark; the ground is paper. The
+> whole site runs this; there is no other theme in source. The homepage is the reference
+> implementation.
+>
+> This replaced the previous dark **"Obsidian & Ember"** scheme (near-black ground,
+> `#E11D35` crimson). Nothing in source should still be on those values.
 
 The full rationale, milestones and asset notes live in **`UI-REV-PLAN.md`** at the repo root.
 
 ### Palette
 | Role | Token | Hex |
 |---|---|---|
-| Ground (deep) | `bg` | `#070B18` |
-| Ground (raised) | `bg-raised` | `#0C1223` |
-| Surface / card | `surface` | `#121A2E` |
-| Surface hover | `surface-2` | `#182138` |
-| Hairline | `border` | `#1E2942` |
-| Hairline (strong) | `border-dark` | `#2A3654` |
-| **Ember (primary)** | `accent` | `#E11D35` |
-| Ember deep | `accent-dark` | `#B7102A` |
-| Ember bright | `accent-bright` | `#FF3B4E` |
-| Bone (light bands) | `bone` | `#F4F1EC` |
-| Bone surface | `bone-surface` | `#FFFFFF` |
-| Bone hairline | `bone-border` | `#DED7CC` |
-| Ink (text on bone) | `ink` | `#0A1024` |
-| Text on dark | `text` | `#F4F1EC` |
-| Text muted | `text-muted` | `#9AA5BD` |
-| Text faint | `text-faint` | `#5D6884` |
+| Ground (paper) | `bg` | `#FFFFFF` |
+| Ground (raised) | `bg-raised` | `#F4F6FA` |
+| Surface / card | `surface` | `#FFFFFF` |
+| Surface hover | `surface-2` | `#EDF1F8` |
+| Hairline | `border` | `#E3E8F0` |
+| Hairline (strong) | `border-dark` | `#C7D1E0` |
+| **Claret (primary)** | `accent` | `#8C1C2B` |
+| Claret deep | `accent-dark` | `#6B1220` |
+| Claret bright | `accent-bright` | `#A8253A` |
+| Navy band | `bone` | `#0F1E3D` |
+| Navy band surface | `bone-surface` | `#16264A` |
+| Navy band hairline | `bone-border` | `#2C3E68` |
+| Text on navy band | `ink` | `#F5F8FD` |
+| Text on paper | `text` | `#0F1E3D` |
+| Text muted | `text-muted` | `#4A5878` |
+| Text faint | `text-faint` | `#8494B0` |
+
+**`bone` names a role, not a colour** — it is *the contrasting band*. Under the dark theme
+the ground was navy and the bands were bone-white; now the ground is white and the bands
+are navy. Every `bg-bone` / `text-ink` consumer kept working through the flip untouched,
+because the two values simply traded places. Do not rename it to "navy" on the assumption
+it is a colour; the next reskin may trade them back.
+
+**Two claret values exist off-table, and both are deliberate:**
+- `#C0384C` — claret **over photography**. Base claret is 2.2:1 against a hero scrim and
+  reads as a smudge. Heroes use this for type; solid claret fills keep the base value,
+  since white type carries those on its own.
+- `#E88A99` — claret **on the navy bands**, for the same reason in the other direction.
+
+Never use `accent-dark` as a text colour on a navy band. It is four points off the ground
+and effectively invisible; this shipped once and had to be corrected.
 
 Tokens are defined once in `styles/globals.css` `:root` and exposed through
 `tailwind.config.ts`. **Retheme there, not in components.** Prefer `bg-surface` /
@@ -122,24 +141,35 @@ The Material-style aliases (`primary`, `on-surface`, `surface-container-*`,
 their own hex.
 
 ### Section rhythm
-`dark → ember → dark → bone → dark → dark → bone → dark → dark`
+`photo hero → claret ticker → paper → navy → paper → paper → navy → paper → paper`
 
-The bone bands are load-bearing: an unbroken dark slab is exhausting to scroll and reads
-cheap however good the palette is. Bone carries the manifesto and the testimonials — the
-two sections meant to be read rather than scanned.
+The navy bands are load-bearing: an unbroken white slab is as monotonous to scroll as an
+unbroken dark one. Navy carries the manifesto, the testimonials and the selected work —
+the sections meant to be read or dwelt on rather than scanned.
+
+**The heroes stay dark.** A photographic hero under a dark scrim is correct in a light
+theme — it is what gives the page its opening contrast. Do not "fix" them to white.
 
 ### Texture
 - **Film grain** — `components/ui/GrainOverlay.tsx`, mounted once in `app/layout.tsx`.
-  A fixed `feTurbulence` data-URI at 5% `mix-blend-overlay`. It is what stops the dark
-  ground reading as unpainted CSS; do not remove it.
-- **Ember light-leaks** — `.ember-leak-l` / `.ember-leak-r` in `globals.css`. Crimson
-  wedges at section seams. Needs a `position: relative; overflow: hidden` parent.
-- **Ember bloom** — `.ember-bloom`, a soft radial glow for CTA panels and big numerals.
+  A fixed `feTurbulence` data-URI at 2.5% `mix-blend-multiply`. Under the dark theme this
+  was 5% `overlay`; on paper those values read as a dirty screen rather than film grain.
+- **Claret light-leaks** — `.ember-leak-l` / `.ember-leak-r` in `globals.css`. Now a
+  16%-opacity tint, not the accent at full strength: a hard wedge that read as a light
+  leak against near-black reads as a printing error against paper. Needs a
+  `position: relative; overflow: hidden` parent.
+- **Claret bloom** — `.ember-bloom`, a soft radial glow for CTA panels and big numerals.
 
 ### Palette guard
-A grep for the legacy blue `#004ac6|#0b1c30|#434655|#c3c6d7|#eff4ff|#e5eeff|#2563eb|#1d4ed8`
-**or** the old light-red `#fff8f7|#fdeeed|#f8e0df|#e63946|#271717|#5b403f|#8f6f6e|#e4bebc|#0a1b3d`
-over `app components lib styles data` must return nothing. Keep it that way.
+A grep for the legacy blue `#004ac6|#0b1c30|#434655|#c3c6d7|#eff4ff|#e5eeff|#2563eb|#1d4ed8`,
+the old light-red `#fff8f7|#fdeeed|#f8e0df|#e63946|#271717|#5b403f|#8f6f6e|#e4bebc|#0a1b3d`,
+**or** the Obsidian & Ember set `#070B18|#0C1223|#121A2E|#1E2942|#E11D35|#B7102A|#FF3B4E|#F4F1EC|#9AA5BD`
+over `app components lib styles data` must return nothing **outside the media allow-list**.
+
+The allow-list is the photographic sections, which keep dark scrims by design:
+`HeroCinematic`, `PortfolioPreview`, the five page heroes, `CaseStudyHero`, `ContactMap`,
+`Preloader`, `VoiceAgent`. Those legitimately still contain dark `rgba()` scrims — but
+their *chroma* was moved to claret along with everything else.
 
 ### Fonts
 - `font-display` → Plus Jakarta Sans (headlines)

@@ -22,7 +22,7 @@ export function AboutHero() {
 
         {/* Left copy */}
         <div className="lg:col-span-6 hero-anim">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#C0384C' }}>
             About Alvis
           </span>
 
@@ -31,7 +31,7 @@ export function AboutHero() {
             style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)', lineHeight: '1.08', letterSpacing: '-0.04em', color: '#F4F1EC' }}
           >
             We Help Businesses<br />
-            <span style={{ color: '#E11D35' }}>Grow Faster.</span>
+            <span style={{ color: '#C0384C' }}>Grow Faster.</span>
           </h1>
 
           <p className="mb-9" style={{ fontSize: '18px', lineHeight: '1.6', color: '#9AA5BD' }}>
@@ -43,7 +43,7 @@ export function AboutHero() {
             <Link
               href="/contact"
               className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-7 pr-2 py-2 transition-transform hover:scale-[1.02]"
-              style={{ background: '#E11D35', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
+              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
             >
               Get Free Consultation
               <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.22)' }}>

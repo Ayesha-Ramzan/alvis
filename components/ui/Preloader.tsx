@@ -151,7 +151,7 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
           className="h-full"
           style={{
             transformOrigin: 'left',
-            background: '#E11D35',
+            background: '#8C1C2B',
             boxShadow: '0 0 16px rgba(225,29,53,0.75)',
           }}
           initial={{ scaleX: 0 }}

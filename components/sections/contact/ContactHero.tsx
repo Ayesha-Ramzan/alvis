@@ -8,7 +8,7 @@ export function ContactHero() {
       <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
         <div className="lg:col-span-5 hero-anim">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-5" style={{ color: '#C0384C' }}>
             Contact Us
           </span>
 
@@ -17,7 +17,7 @@ export function ContactHero() {
             style={{ fontSize: 'clamp(2.4rem, 4.6vw, 3.8rem)', lineHeight: '1.08', letterSpacing: '-0.04em', color: '#F4F1EC' }}
           >
             Have Questions?<br />
-            <span style={{ color: '#E11D35' }}>Let&apos;s Talk.</span>
+            <span style={{ color: '#C0384C' }}>Let&apos;s Talk.</span>
           </h1>
 
           <p className="mb-8 max-w-sm" style={{ fontSize: '16px', lineHeight: '1.7', color: '#9AA5BD' }}>
@@ -28,7 +28,7 @@ export function ContactHero() {
             {perks.map(p => (
               <li key={p} className="flex items-center gap-3">
                 <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: 'rgba(225,29,53,0.12)' }}>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E11D35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8C1C2B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>
                 </span>

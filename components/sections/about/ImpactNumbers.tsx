@@ -8,14 +8,14 @@ const stats = [
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" />,
   },
   {
     value: companyStats.clientSatisfaction,
     label: 'Client Satisfaction',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -27,7 +27,7 @@ const stats = [
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -39,7 +39,7 @@ const stats = [
     value: companyStats.teamExperts,
     label: 'Experts in Team',
     chip: 'rgba(225,29,53,0.12)',
-    color: '#E11D35',
+    color: '#8C1C2B',
     icon: (
       <>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -55,17 +55,17 @@ export function ImpactNumbers() {
   const statsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
-      <div className="max-w-[1280px] mx-auto rounded-3xl py-16 px-6 md:px-12" style={{ background: '#0C1223' }}>
+    <section className="px-5 md:px-8 pb-24" style={{ background: '#FFFFFF' }}>
+      <div className="max-w-[1280px] mx-auto rounded-3xl py-16 px-6 md:px-12" style={{ background: '#F4F6FA' }}>
         <div ref={headerRef} className="text-center mb-14">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#8C1C2B' }}>
             Our Impact
           </span>
           <h2
             className="font-display font-extrabold text-white"
             style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}
           >
-            Our Impact in <span style={{ color: '#E11D35' }}>Numbers</span>
+            Our Impact in <span style={{ color: '#8C1C2B' }}>Numbers</span>
           </h2>
         </div>
 
@@ -80,10 +80,10 @@ export function ImpactNumbers() {
                   {s.icon}
                 </svg>
               </span>
-              <div className="font-display font-extrabold mb-1" style={{ fontSize: '38px', letterSpacing: '-0.03em', color: '#F4F1EC' }}>
+              <div className="font-display font-extrabold mb-1" style={{ fontSize: '38px', letterSpacing: '-0.03em', color: '#0F1E3D' }}>
                 {s.value}
               </div>
-              <div className="text-[13px]" style={{ color: '#5D6884' }}>{s.label}</div>
+              <div className="text-[13px]" style={{ color: '#8494B0' }}>{s.label}</div>
             </div>
           ))}
         </div>

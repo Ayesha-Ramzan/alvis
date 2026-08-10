@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { SplitReveal } from '@/components/animations/SplitReveal'
-import { useMagnetic } from '@/components/animations/useMagnetic'
 import { Marquee } from '@/components/animations/Marquee'
 
 /**
@@ -89,8 +88,12 @@ export function HeroCinematic() {
   const [reduced, setReduced] = useState(false)
   const fillRefs = useRef<(HTMLDivElement | null)[]>([])
 
-  const primaryRef = useMagnetic<HTMLAnchorElement>({ strength: 0.32 })
-  const secondaryRef = useMagnetic<HTMLAnchorElement>({ strength: 0.24 })
+  // The two CTAs used to be magnetic — they translated toward the pointer on
+  // hover. Sitting side by side in a flex row with a 16px gap, a 0.32-strength
+  // pull was more than enough to slide one button underneath the other, and the
+  // pair visibly drifted whenever the pointer crossed the hero. A primary call
+  // to action is the last thing on a page that should move away from the
+  // cursor, so the effect is gone rather than merely weakened.
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -216,12 +219,12 @@ export function HeroCinematic() {
               style={{
                 background: 'rgba(225,29,53,0.12)',
                 border: '1px solid rgba(225,29,53,0.35)',
-                color: '#FF6B7A',
+                color: '#A8253A',
               }}
             >
               <span
                 className="h-1.5 w-1.5 rounded-full"
-                style={{ background: '#E11D35', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+                style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
               />
               Digital Marketing That Delivers
             </span>
@@ -235,7 +238,7 @@ export function HeroCinematic() {
               lines={[
                 <span key="a" style={{ color: '#F4F1EC' }}>We Don&apos;t Just</span>,
                 <span key="b" style={{ color: '#F4F1EC' }}>Market Brands.</span>,
-                <span key="c" style={{ color: '#E11D35' }}>We Grow Them.</span>,
+                <span key="c" style={{ color: '#C0384C' }}>We Grow Them.</span>,
               ]}
             />
 
@@ -249,18 +252,16 @@ export function HeroCinematic() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                ref={primaryRef}
                 href="/contact"
                 data-cursor="link"
-                className="group inline-flex items-center gap-3 rounded-full py-2 pl-8 pr-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
+                className="group inline-flex h-14 items-center gap-3 rounded-full py-2 pl-8 pr-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
                 style={{
-                  background: 'linear-gradient(135deg, #E11D35, #B7102A)',
+                  background: 'linear-gradient(135deg, #8C1C2B, #6B1220)',
                   boxShadow: '0 18px 44px -14px rgba(225,29,53,0.7)',
                 }}
               >
                 Get Free Consultation
                 <span
-                  data-magnetic-child
                   className="flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
                   style={{ background: 'rgba(255,255,255,0.18)' }}
                 >
@@ -271,17 +272,16 @@ export function HeroCinematic() {
               </Link>
 
               <Link
-                ref={secondaryRef}
                 href="/case-studies"
                 data-cursor="link"
-                className="inline-flex items-center gap-3 rounded-full px-8 py-4 font-display text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300"
+                className="inline-flex h-14 items-center gap-3 rounded-full px-8 font-display text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300"
                 style={{
                   border: '1px solid rgba(244,241,236,0.28)',
                   color: '#F4F1EC',
                   backdropFilter: 'blur(6px)',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#E11D35'
+                  e.currentTarget.style.borderColor = '#8C1C2B'
                   e.currentTarget.style.background = 'rgba(225,29,53,0.1)'
                 }}
                 onMouseLeave={(e) => {
@@ -308,7 +308,7 @@ export function HeroCinematic() {
             <div className="flex items-end gap-3">
               <span
                 className="font-mono text-[11px] font-bold tracking-[0.16em]"
-                style={{ color: '#E11D35' }}
+                style={{ color: '#C0384C' }}
               >
                 {String(active + 1).padStart(2, '0')}
               </span>

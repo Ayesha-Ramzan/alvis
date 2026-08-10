@@ -34,7 +34,7 @@ const TAIL_SIZE = 3
 
 // Ember deep — the darkest crimson in the palette, which is what reads as
 // maroon against both the navy ground and the bone bands.
-const TRAIL_COLOR = '#B7102A'
+const TRAIL_COLOR = '#6B1220'
 
 // Per-frame catch-up. 1 would pin every dot to the pointer; below ~0.2 the tail
 // lags far enough to feel detached from the hand.
