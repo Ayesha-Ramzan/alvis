@@ -210,7 +210,13 @@ export function HeroCinematic() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(90deg, rgba(7,11,24,0.96) 0%, rgba(7,11,24,0.78) 38%, rgba(7,11,24,0.18) 72%, rgba(7,11,24,0.35) 100%)',
+              // Held darker and further right than before. The copy column runs
+              // to roughly 46% of the viewport, and the plates range from a
+              // near-black boardroom to a bright analytics dashboard — on the
+              // bright one the old ramp had already fallen to 0.18 under the
+              // last third of the headline, and the type started competing
+              // with the screen behind it.
+              'linear-gradient(90deg, rgba(7,11,24,0.95) 0%, rgba(7,11,24,0.88) 30%, rgba(7,11,24,0.66) 52%, rgba(7,11,24,0.24) 78%, rgba(7,11,24,0.4) 100%)',
           }}
         />
         <div
@@ -224,6 +230,45 @@ export function HeroCinematic() {
 
       {/* Ember leak bleeding in from the right, echoing the section seams. */}
       <div className="ember-leak-r bottom-0 h-[34%] opacity-70" aria-hidden="true" />
+
+      {/* ── Prev / next ──────────────────────────────────────────────
+          Edge arrows, vertically centred. The progress bars at the foot are
+          already operable, but they are small targets that read as an
+          indicator rather than a control; these say plainly that the hero can
+          be driven by hand. Hidden below md, where they would sit on top of
+          the headline. */}
+      {[
+        { dir: -1, label: 'Previous slide', side: 'left-3 md:left-6', path: 'M15 18l-6-6 6-6' },
+        { dir: 1, label: 'Next slide', side: 'right-3 md:right-6', path: 'M9 18l6-6-6-6' },
+      ].map(({ dir, label, side, path }) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => go(active + dir)}
+          aria-label={label}
+          data-cursor="link"
+          className={`absolute ${side} top-1/2 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full transition-all duration-300 md:flex`}
+          style={{
+            background: 'rgba(7,11,24,0.5)',
+            border: '1px solid rgba(244,241,236,0.2)',
+            color: '#F4F1EC',
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = 'rgba(140,28,43,0.75)'
+            e.currentTarget.style.borderColor = '#C0384C'
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = 'rgba(7,11,24,0.5)'
+            e.currentTarget.style.borderColor = 'rgba(244,241,236,0.2)'
+          }}
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d={path} />
+          </svg>
+        </button>
+      ))}
 
       {/* ── Copy ─────────────────────────────────────────────────── */}
       <div className="relative z-10 flex flex-1 items-center px-5 pb-8 pt-28 md:px-8 md:pt-32">
