@@ -7,14 +7,14 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" />,
   },
   {
     value: companyStats.clientSatisfaction,
     label: 'Client Satisfaction',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -26,7 +26,7 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -38,7 +38,7 @@ const stats = [
   {
     value: companyStats.teamExperts,
     label: 'Experts in Team',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>

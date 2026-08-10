@@ -122,7 +122,7 @@ export function ContactMain() {
           <ul className="space-y-6 mb-8">
             {details.map(d => (
               <li key={d.title} className="flex items-start gap-4">
-                <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(225,29,53,0.12)', color: '#8C1C2B' }}>
+                <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(140,28,43,0.12)', color: '#8C1C2B' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {d.icon}
                   </svg>
@@ -174,7 +174,7 @@ export function ContactMain() {
 
           {submitted ? (
             <div className="text-center py-16">
-              <span className="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style={{ background: 'rgba(225,29,53,0.12)' }}>
+              <span className="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style={{ background: 'rgba(140,28,43,0.12)' }}>
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C1C2B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
@@ -213,7 +213,7 @@ export function ContactMain() {
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" {...register('_gotcha')} />
 
               {apiError && (
-                <p className="rounded-xl p-4 text-[13px]" style={{ background: 'rgba(225,29,53,0.12)', color: '#6B1220' }}>
+                <p className="rounded-xl p-4 text-[13px]" style={{ background: 'rgba(140,28,43,0.12)', color: '#6B1220' }}>
                   Something went wrong. Please try again or email us at{' '}
                   <a href={`mailto:${contactEmail}`} className="font-bold underline">{contactEmail}</a>.
                 </p>
@@ -223,7 +223,7 @@ export function ContactMain() {
                 type="submit"
                 disabled={isSubmitting}
                 className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-8 pr-2 py-2 transition-transform hover:scale-[1.02] disabled:opacity-60"
-                style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
+                style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(140,28,43,0.45)' }}
               >
                 {isSubmitting ? 'Sending…' : 'Send Message'}
                 <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.22)' }}>

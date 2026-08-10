@@ -27,7 +27,7 @@ export function ContactHero() {
           <ul className="space-y-3">
             {perks.map(p => (
               <li key={p} className="flex items-center gap-3">
-                <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: 'rgba(225,29,53,0.12)' }}>
+                <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0" style={{ background: 'rgba(140,28,43,0.12)' }}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8C1C2B" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M20 6 9 17l-5-5" />
                   </svg>

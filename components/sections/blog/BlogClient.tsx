@@ -180,7 +180,7 @@ export function BlogClient() {
                 <p className="text-[13px] mb-6" style={{ lineHeight: '1.6', color: '#33456B' }}>{featured.excerpt}</p>
                 <div className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style={{ background: '#F4F6FA' }}>A</span>
+                    <span className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style={{ background: '#0F1E3D' }}>A</span>
                     <span>
                       <span className="block text-[12px] font-bold" style={{ color: '#0F1E3D' }}>{featured.author}</span>
                       <span className="block text-[11px]" style={{ color: '#5C6E93' }}>{fmtDate(featured.date)}</span>
@@ -324,7 +324,7 @@ export function BlogClient() {
             </div>
 
             {/* Newsletter card */}
-            <div className="rounded-2xl p-6" style={{ background: '#F4F6FA' }}>
+            <div className="rounded-2xl p-6" style={{ background: '#0F1E3D' }}>
               <span className="w-11 h-11 rounded-xl mb-4 flex items-center justify-center" style={{ background: '#8C1C2B' }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
                   <path d="M2 21l21-9L2 3v7l15 2-15 2z" />

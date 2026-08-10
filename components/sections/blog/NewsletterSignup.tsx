@@ -8,7 +8,7 @@ function EnvelopeArt() {
   return (
     <svg width="200" height="170" viewBox="0 0 200 170" fill="none" className="w-full max-w-[200px]">
       <path d="M40 66h110v76H40z" fill="#fff" />
-      <path d="M52 80h86v8H52zM52 96h70v6H52zM52 110h56v6H52z" fill="rgba(225,29,53,0.12)" />
+      <path d="M52 80h86v8H52zM52 96h70v6H52zM52 110h56v6H52z" fill="rgba(140,28,43,0.12)" />
       <path d="M30 78l65 44 65-44v82H30V78z" fill="#FFFFFF" />
       <path d="M30 78l65 44 65-44-65-30-65 30z" fill="#fff" />
       <path d="M30 160l65-46 65 46H30z" fill="#E3E8F0" />
@@ -36,7 +36,7 @@ export function NewsletterSignup() {
 
   return (
     <section id="newsletter" className="px-5 md:px-8 pb-24" style={{ background: '#FFFFFF' }}>
-      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-10" style={{ background: '#F4F6FA' }}>
+      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-10" style={{ background: '#0F1E3D' }}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
 
           <div className="md:col-span-3 flex justify-center">
@@ -44,7 +44,7 @@ export function NewsletterSignup() {
           </div>
 
           <div className="md:col-span-5 text-center md:text-left">
-            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#8C1C2B' }}>
+            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E88A99' }}>
               Don&apos;t Miss Out
             </span>
             <h2
@@ -52,7 +52,7 @@ export function NewsletterSignup() {
               style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', lineHeight: '1.2', letterSpacing: '-0.03em' }}
             >
               Get Exclusive Insights<br />
-              Straight to Your <span style={{ color: '#8C1C2B' }}>Inbox</span>
+              Straight to Your <span style={{ color: '#E88A99' }}>Inbox</span>
             </h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'rgba(255,255,255,0.72)' }}>
               Join 5,000+ marketers who receive our best content on growth, marketing and more.

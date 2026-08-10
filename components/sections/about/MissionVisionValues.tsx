@@ -52,7 +52,7 @@ function EyeArt() {
   return (
     <svg width="92" height="92" viewBox="0 0 64 64" fill="none" className="shrink-0">
       <circle cx="32" cy="34" r="27" fill="#000" opacity="0.06" />
-      <circle cx="32" cy="32" r="26" fill="rgba(225,29,53,0.12)" />
+      <circle cx="32" cy="32" r="26" fill="rgba(140,28,43,0.12)" />
       <path d="M9 32s9-13 23-13 23 13 23 13-9 13-23 13S9 32 9 32z" fill="#fff" stroke="#8C1C2B" strokeWidth="2.6" />
       <circle cx="32" cy="32" r="9" fill="#8C1C2B" />
       <circle cx="32" cy="32" r="4" fill="#F4F6FA" />
@@ -110,7 +110,7 @@ export function MissionVisionValues() {
               <div key={v.title} className="flex items-center gap-4">
                 <span
                   className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                  style={{ background: 'rgba(225,29,53,0.12)', color: '#8C1C2B' }}
+                  style={{ background: 'rgba(140,28,43,0.12)', color: '#8C1C2B' }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {v.icon}

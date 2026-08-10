@@ -22,21 +22,21 @@ const iconMap: { [key: string]: React.ReactNode } = {
 }
 
 const colorMap: { [key: string]: { chip: string; color: string } } = {
-  'seo': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'social-media-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'orm': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'digital-marketing': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'web-development': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'app-development': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'ai-automation': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'graphic-design': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
-  'video-production': { chip: 'rgba(225,29,53,0.12)', color: '#8C1C2B' },
+  'seo': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'social-media-marketing': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'orm': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'digital-marketing': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'web-development': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'app-development': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'ai-automation': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'graphic-design': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
+  'video-production': { chip: 'rgba(140,28,43,0.12)', color: '#8C1C2B' },
 }
 
 const services = servicesData.map(s => ({
   title: s.title,
   desc: s.shortDesc,
-  chip: colorMap[s.slug]?.chip || 'rgba(225,29,53,0.12)',
+  chip: colorMap[s.slug]?.chip || 'rgba(140,28,43,0.12)',
   color: colorMap[s.slug]?.color || '#8C1C2B',
   icon: iconMap[s.slug] || <circle cx="12" cy="12" r="1" />,
 }))

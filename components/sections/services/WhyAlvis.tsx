@@ -6,7 +6,7 @@ const reasons = [
   {
     title: 'Experienced Team',
     desc: 'Skilled professionals with years of experience in digital marketing.',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -19,14 +19,14 @@ const reasons = [
   {
     title: 'Data-Driven Approach',
     desc: 'We make decisions based on data to get real measurable results.',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: <path d="M18 20V10M12 20V4M6 20v-6" />,
   },
   {
     title: 'ROI Focused',
     desc: 'Our strategies are designed to deliver maximum return on investment.',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -39,7 +39,7 @@ const reasons = [
   {
     title: '24/7 Support',
     desc: "We're here to help you at every step of your growth journey.",
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>

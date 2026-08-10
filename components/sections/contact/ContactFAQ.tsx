@@ -33,7 +33,7 @@ function QuestionArt() {
         fill="#fff"
       />
       <circle cx="100" cy="112" r="7" fill="#fff" />
-      <circle cx="182" cy="150" r="24" fill="#fff" stroke="rgba(225,29,53,0.12)" strokeWidth="2" />
+      <circle cx="182" cy="150" r="24" fill="#fff" stroke="rgba(140,28,43,0.12)" strokeWidth="2" />
       <g fill="#A8253A">
         <circle cx="173" cy="150" r="3" />
         <circle cx="182" cy="150" r="3" />

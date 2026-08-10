@@ -8,7 +8,7 @@ const steps = [
     title: 'Discover',
     desc: 'We analyze your business, audience and competitors.',
     color: '#8C1C2B',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     icon: (
       <>
         <circle cx="11" cy="11" r="7" />
@@ -21,7 +21,7 @@ const steps = [
     title: 'Strategize',
     desc: 'We create a customized strategy tailored to your goals.',
     color: '#8C1C2B',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     icon: (
       <>
         <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -34,7 +34,7 @@ const steps = [
     title: 'Execute',
     desc: 'Our team implements the plan with precision and creativity.',
     color: '#8C1C2B',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     icon: <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />,
   },
   {
@@ -42,7 +42,7 @@ const steps = [
     title: 'Optimize',
     desc: 'We continuously monitor and optimize for better performance.',
     color: '#8C1C2B',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
   },
   {
@@ -50,7 +50,7 @@ const steps = [
     title: 'Grow',
     desc: 'We scale successful campaigns for maximum impact and growth.',
     color: '#8C1C2B',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />

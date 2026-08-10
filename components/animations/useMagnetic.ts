@@ -25,7 +25,10 @@ interface MagneticOptions {
 export function useMagnetic<T extends HTMLElement>({
   strength = 0.35,
   padding = 70,
-  childStrength = 0.6,
+  // Was 0.6, which sent the arrow travelling far enough to leave its own
+  // button and read as a glitch rather than as depth. The differential over
+  // the parent is what creates the parallax, and a small one is plenty.
+  childStrength = 0.44,
 }: MagneticOptions = {}) {
   const ref = useRef<T>(null)
 
@@ -46,8 +49,11 @@ export function useMagnetic<T extends HTMLElement>({
 
       const xTo = gsap.quickTo(node, 'x', { duration: 0.5, ease: 'power3.out' })
       const yTo = gsap.quickTo(node, 'y', { duration: 0.5, ease: 'power3.out' })
-      const cxTo = child && gsap.quickTo(child, 'x', { duration: 0.55, ease: 'power3.out' })
-      const cyTo = child && gsap.quickTo(child, 'y', { duration: 0.55, ease: 'power3.out' })
+      // The child is deliberately slower than the parent. It trails rather than
+      // races, which is what makes the offset read as depth instead of as the
+      // icon coming loose.
+      const cxTo = child && gsap.quickTo(child, 'x', { duration: 0.9, ease: 'power3.out' })
+      const cyTo = child && gsap.quickTo(child, 'y', { duration: 0.9, ease: 'power3.out' })
 
       const onMove = (e: MouseEvent) => {
         const rect = node.getBoundingClientRect()
@@ -63,8 +69,14 @@ export function useMagnetic<T extends HTMLElement>({
         if (inside) {
           xTo(dx * strength)
           yTo(dy * strength)
-          cxTo?.(dx * (childStrength - strength))
-          cyTo?.(dy * (childStrength - strength))
+          // Hard-capped so the child physically cannot leave its parent, no
+          // matter how far outside the box the pointer is when the pull starts.
+          // Without this the arrow slid out of its circle and off the button.
+          const capX = rect.width / 4
+          const capY = rect.height / 4
+          const clamp = (v: number, cap: number) => Math.max(-cap, Math.min(cap, v))
+          cxTo?.(clamp(dx * (childStrength - strength), capX))
+          cyTo?.(clamp(dy * (childStrength - strength), capY))
         } else {
           xTo(0)
           yTo(0)

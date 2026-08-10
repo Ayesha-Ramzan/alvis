@@ -131,7 +131,7 @@ export function PortfolioPreview() {
                   />
 
                   {headline && (
-                    <div className="absolute left-5 top-5 rounded-full px-3.5 py-1.5" style={{ background: 'rgba(225,29,53,0.92)' }}>
+                    <div className="absolute left-5 top-5 rounded-full px-3.5 py-1.5" style={{ background: 'rgba(140,28,43,0.92)' }}>
                       <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                         {headline.value} {headline.metric}
                       </span>

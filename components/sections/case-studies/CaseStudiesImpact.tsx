@@ -7,7 +7,7 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    color: '#8C1C2B',
+    color: '#E88A99',
     icon: (
       <>
         <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
@@ -29,7 +29,7 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    color: '#8C1C2B',
+    color: '#E88A99',
     icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
   },
   {
@@ -64,13 +64,13 @@ export function CaseStudiesImpact() {
 
   return (
     <section className="px-5 md:px-8 pb-16" style={{ background: '#FFFFFF' }}>
-      <div className="max-w-[1280px] mx-auto rounded-3xl py-14 px-6 md:px-10" style={{ background: '#F4F6FA' }}>
+      <div className="max-w-[1280px] mx-auto rounded-3xl py-14 px-6 md:px-10" style={{ background: '#0F1E3D' }}>
         <div ref={headerRef} className="text-center mb-12">
           <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3 text-white">
-            Our Impact <span style={{ color: '#8C1C2B' }}>in Numbers</span>
+            Our Impact <span style={{ color: '#E88A99' }}>in Numbers</span>
           </span>
           <h2 className="font-display font-extrabold text-white" style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}>
-            Delivering <span style={{ color: '#8C1C2B' }}>Impact</span> That Matters
+            Delivering <span style={{ color: '#E88A99' }}>Impact</span> That Matters
           </h2>
         </div>
 

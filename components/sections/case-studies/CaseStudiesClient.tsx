@@ -46,15 +46,15 @@ const iconPaths = {
 }
 
 const colorMap: Record<string, { accent: string; chip: string; colors: string[] }> = {
-  'Local SEO + Social Media Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'Influencer Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'E-Commerce + Digital Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'SEO + Performance Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'B2B Marketing + Paid Advertising': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'Niche SEO + Community Marketing': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'Local SEO + Reputation Marketing': { accent: '#10b981', chip: 'rgba(225,29,53,0.12)', colors: ['#10b981', '#8C1C2B'] },
-  'Launch Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
-  'Omnichannel + E-Commerce': { accent: '#8C1C2B', chip: 'rgba(225,29,53,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Local SEO + Social Media Marketing': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Influencer Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'E-Commerce + Digital Marketing': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'SEO + Performance Marketing': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'B2B Marketing + Paid Advertising': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Niche SEO + Community Marketing': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Local SEO + Reputation Marketing': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Launch Marketing + Social Media': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
+  'Omnichannel + E-Commerce': { accent: '#8C1C2B', chip: 'rgba(140,28,43,0.12)', colors: ['#8C1C2B', '#8C1C2B'] },
 }
 
 const studies = caseStudies.map(cs => ({
@@ -69,7 +69,7 @@ const studies = caseStudies.map(cs => ({
   metrics: cs.results.slice(0, 3).map((r, i) => {
     const colors = colorMap[cs.category]?.colors || ['#8C1C2B', '#8C1C2B']
     const color = colors[i % colors.length]
-    const chipColor = color === '#8C1C2B' ? 'rgba(225,29,53,0.12)' : color === '#8C1C2B' ? 'rgba(225,29,53,0.12)' : 'rgba(225,29,53,0.12)'
+    const chipColor = color === '#8C1C2B' ? 'rgba(140,28,43,0.12)' : color === '#8C1C2B' ? 'rgba(140,28,43,0.12)' : 'rgba(140,28,43,0.12)'
     const iconPath = [iconPaths.revenue, iconPaths.traffic, iconPaths.chart][i % 3]
     return { value: r.value, label: r.metric, color, chip: chipColor, icon: iconPath }
   }),

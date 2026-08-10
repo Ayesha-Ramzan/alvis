@@ -217,14 +217,14 @@ export function HeroCinematic() {
             <span
               className="mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
               style={{
-                background: 'rgba(225,29,53,0.12)',
-                border: '1px solid rgba(225,29,53,0.35)',
+                background: 'rgba(140,28,43,0.12)',
+                border: '1px solid rgba(140,28,43,0.35)',
                 color: '#A8253A',
               }}
             >
               <span
                 className="h-1.5 w-1.5 rounded-full"
-                style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+                style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(140,28,43,0.8)' }}
               />
               Digital Marketing That Delivers
             </span>
@@ -257,7 +257,7 @@ export function HeroCinematic() {
                 className="group inline-flex h-14 items-center gap-3 rounded-full py-2 pl-8 pr-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
                 style={{
                   background: 'linear-gradient(135deg, #8C1C2B, #6B1220)',
-                  boxShadow: '0 18px 44px -14px rgba(225,29,53,0.7)',
+                  boxShadow: '0 18px 44px -14px rgba(140,28,43,0.7)',
                 }}
               >
                 Get Free Consultation
@@ -282,7 +282,7 @@ export function HeroCinematic() {
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.borderColor = '#8C1C2B'
-                  e.currentTarget.style.background = 'rgba(225,29,53,0.1)'
+                  e.currentTarget.style.background = 'rgba(140,28,43,0.1)'
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = 'rgba(244,241,236,0.28)'

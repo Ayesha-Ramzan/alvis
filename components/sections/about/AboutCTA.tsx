@@ -79,7 +79,7 @@ export function AboutCTA() {
             <Link
               href="/contact"
               className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-7 pr-2 py-2 transition-transform hover:scale-[1.02]"
-              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.5)' }}
+              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(140,28,43,0.5)' }}
             >
               Get Free Consultation
               <span className="w-8 h-8 rounded-full bg-surface flex items-center justify-center">

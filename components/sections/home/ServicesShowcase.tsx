@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { services as servicesData } from '@/data/services'
 import { SplitReveal } from '@/components/animations/SplitReveal'
 
@@ -43,12 +43,32 @@ const IMAGES: Record<string, string> = {
   'video-production': '/images/hero/hero-3-production@sm.jpg',
 }
 
+// 360px column at a 4:3 ratio.
+const PANEL_H = 270
+
 export function ServicesShowcase() {
   const [hovered, setHovered] = useState<number | null>(null)
 
   // The panel is hidden at rest and only appears under an actual hover. Its
   // grid track stays reserved regardless, so it fades in place rather than
   // pushing the rows sideways.
+  const rowsRef = useRef<HTMLDivElement>(null)
+  const rowRefs = useRef<(HTMLAnchorElement | null)[]>([])
+  const [panelY, setPanelY] = useState(0)
+
+  // The panel used to be `sticky top-28`, which pinned it to the top of the
+  // viewport: hovering row seven put its image up beside row one. It now
+  // travels to sit level with whichever row is under the pointer, clamped so it
+  // can never escape the rows it belongs to.
+  const onEnter = useCallback((idx: number) => {
+    setHovered(idx)
+    const row = rowRefs.current[idx]
+    const rows = rowsRef.current
+    if (!row || !rows) return
+    const centred = row.offsetTop + row.offsetHeight / 2 - PANEL_H / 2
+    const maxY = Math.max(0, rows.offsetHeight - PANEL_H)
+    setPanelY(Math.min(Math.max(0, centred), maxY))
+  }, [])
 
   return (
     <section
@@ -106,7 +126,12 @@ export function ServicesShowcase() {
             nothing reflows as it fades in and the rows can never run under it. */}
         <div className="lg:grid lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12">
           {/* Rows */}
-          <div style={{ borderTop: '1px solid #E3E8F0' }}>
+          {/* `relative` is load-bearing: offsetTop is measured from the nearest
+              positioned ancestor. Without it the rows resolved against the
+              <section>, so every row's offset carried the section padding and
+              the whole header block, and the panel sat a few hundred pixels
+              below the row it belonged to. */}
+          <div ref={rowsRef} className="relative" style={{ borderTop: '1px solid #E3E8F0' }}>
           {servicesData.map((service, idx) => {
             const active = hovered === idx
             return (
@@ -114,7 +139,8 @@ export function ServicesShowcase() {
                 key={service.slug}
                 href="/services"
                 data-cursor="view"
-                onMouseEnter={() => setHovered(idx)}
+                ref={(el) => { rowRefs.current[idx] = el }}
+                onMouseEnter={() => onEnter(idx)}
                 className="group relative block overflow-hidden"
                 style={{ borderBottom: '1px solid #E3E8F0' }}
               >
@@ -184,18 +210,16 @@ export function ServicesShowcase() {
           {/* Preview panel — right column, sticky, and only visible while a row
               is actually hovered. Its space is reserved either way, so fading
               it in cannot shift the rows beside it. */}
-          <aside
-            aria-hidden="true"
-            className="hidden lg:block lg:sticky lg:top-28"
-          >
+          <aside aria-hidden="true" className="relative hidden lg:block">
             <div
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl transition-all duration-500"
+              className="absolute inset-x-0 top-0 aspect-[4/3] w-full overflow-hidden rounded-2xl"
               style={{
                 border: '1px solid #E3E8F0',
                 boxShadow: '0 30px 60px -30px rgba(15,30,61,0.28)',
                 opacity: hovered === null ? 0 : 1,
-                transform: hovered === null ? 'translateY(10px)' : 'translateY(0)',
-                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                transform: `translateY(${panelY}px)`,
+                transition:
+                  'transform 620ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms cubic-bezier(0.16, 1, 0.3, 1)',
               }}
             >
               {servicesData.map((service, idx) => (

@@ -29,14 +29,14 @@ export function HomeCTA() {
         <span
           className="mb-8 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
           style={{
-            background: 'rgba(225,29,53,0.12)',
-            border: '1px solid rgba(225,29,53,0.35)',
+            background: 'rgba(140,28,43,0.12)',
+            border: '1px solid rgba(140,28,43,0.35)',
             color: '#A8253A',
           }}
         >
           <span
             className="h-1.5 w-1.5 rounded-full"
-            style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+            style={{ background: '#8C1C2B', boxShadow: '0 0 10px 2px rgba(140,28,43,0.8)' }}
           />
           Taking on new clients
         </span>
@@ -67,7 +67,7 @@ export function HomeCTA() {
             className="group inline-flex items-center gap-3 rounded-full py-2.5 pl-9 pr-2.5 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
             style={{
               background: 'linear-gradient(135deg, #8C1C2B, #6B1220)',
-              boxShadow: '0 22px 55px -16px rgba(225,29,53,0.8)',
+              boxShadow: '0 22px 55px -16px rgba(140,28,43,0.8)',
             }}
           >
             Book a Free Consultation

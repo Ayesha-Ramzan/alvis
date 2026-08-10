@@ -7,7 +7,7 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -19,7 +19,7 @@ const stats = [
   {
     value: companyStats.happyClients,
     label: 'Happy Clients',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>
@@ -31,7 +31,7 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    chip: 'rgba(225,29,53,0.12)',
+    chip: 'rgba(140,28,43,0.12)',
     color: '#8C1C2B',
     icon: (
       <>

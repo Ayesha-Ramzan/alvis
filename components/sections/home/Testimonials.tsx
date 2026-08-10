@@ -109,7 +109,10 @@ export function Testimonials() {
 
         <figure
           className="relative rounded-3xl p-8 md:p-14"
-          style={{ background: '#FFFFFF', border: '1px solid #2C3E68' }}
+          // The card sits inside the navy band and carries light type. Mapping
+          // its surface to paper left white quote text on a white card — the
+          // testimonial was completely invisible.
+          style={{ background: '#16264A', border: '1px solid #2C3E68' }}
         >
           <svg
             width="52"

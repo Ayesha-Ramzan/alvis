@@ -16,12 +16,16 @@ interface CTABannerProps {
 export function CTABanner({ label, heading, body, primaryCTA, secondaryCTA }: CTABannerProps) {
   const headingRef = useScrollReveal<HTMLHeadingElement>()
 
+  // A navy band, not paper. This is a closing call to action carrying white
+  // type; the light-theme pass turned the ground white underneath that type and
+  // made the whole banner disappear. It belongs to the same navy contrast
+  // rhythm as the manifesto and the selected work.
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: '#F4F6FA' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: '#0F1E3D' }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at 50% 50%, rgba(230,57,70,0.16) 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse at 50% 50%, rgba(140,28,43,0.30) 0%, transparent 70%)',
         }}
       />
       <Container className="relative z-10 text-center">

@@ -71,7 +71,7 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
       <div
         className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px]"
         style={{
-          background: 'radial-gradient(circle, rgba(225,29,53,0.26) 0%, transparent 66%)',
+          background: 'radial-gradient(circle, rgba(140,28,43,0.26) 0%, transparent 66%)',
           filter: 'blur(70px)',
         }}
       />
@@ -152,7 +152,7 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
           style={{
             transformOrigin: 'left',
             background: '#8C1C2B',
-            boxShadow: '0 0 16px rgba(225,29,53,0.75)',
+            boxShadow: '0 0 16px rgba(140,28,43,0.75)',
           }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: count / 100 }}

@@ -7,7 +7,7 @@ function MegaphoneArt() {
   return (
     <svg width="190" height="150" viewBox="0 0 190 150" fill="none" className="w-full max-w-[190px]">
       <path d="M118 28 58 62v26l60 34V28z" fill="#fff" />
-      <path d="M118 28 88 45v60l30 17V28z" fill="rgba(225,29,53,0.12)" />
+      <path d="M118 28 88 45v60l30 17V28z" fill="rgba(140,28,43,0.12)" />
       <ellipse cx="118" cy="75" rx="13" ry="47" fill="#8C1C2B" />
       <ellipse cx="118" cy="75" rx="8" ry="38" fill="#8C1C2B" />
       <path d="M58 62H40a10 10 0 0 0-10 10v6a10 10 0 0 0 10 10h18V62z" fill="#8C1C2B" />
@@ -30,7 +30,7 @@ export function ContactCTA() {
 
   return (
     <section className="px-5 md:px-8 pb-24" style={{ background: '#FFFFFF' }}>
-      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-8" style={{ background: '#F4F6FA' }}>
+      <div ref={cardRef} className="max-w-[1280px] mx-auto rounded-3xl px-6 md:px-12 py-8" style={{ background: '#0F1E3D' }}>
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-3 flex justify-center">
             <MegaphoneArt />
@@ -52,7 +52,7 @@ export function ContactCTA() {
             <a
               href="#top"
               className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-7 pr-2 py-2 transition-transform hover:scale-[1.02]"
-              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.5)' }}
+              style={{ background: '#8C1C2B', boxShadow: '0 20px 40px -14px rgba(140,28,43,0.5)' }}
             >
               Get Free Consultation
               <span className="w-8 h-8 rounded-full bg-surface flex items-center justify-center">

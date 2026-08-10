@@ -103,7 +103,7 @@ export function Header() {
                   <span
                     aria-hidden="true"
                     className="absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full"
-                    style={{ background: '#8C1C2B', boxShadow: '0 0 8px 1px rgba(225,29,53,0.9)' }}
+                    style={{ background: '#8C1C2B', boxShadow: '0 0 8px 1px rgba(140,28,43,0.9)' }}
                   />
                 )}
               </Link>
@@ -119,7 +119,7 @@ export function Header() {
             className="hidden items-center gap-2.5 rounded-full py-2.5 pl-6 pr-2.5 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300 lg:flex"
             style={{
               background: 'linear-gradient(135deg, #8C1C2B, #6B1220)',
-              boxShadow: '0 12px 30px -12px rgba(225,29,53,0.8)',
+              boxShadow: '0 12px 30px -12px rgba(140,28,43,0.8)',
             }}
           >
             Get Free Consultation

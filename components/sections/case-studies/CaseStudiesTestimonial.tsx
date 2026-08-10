@@ -25,8 +25,11 @@ export function CaseStudiesTestimonial() {
 
           <div className="lg:col-span-4 flex items-center gap-4 lg:justify-end">
             <span
+              // Avatar disc: it carries white initials, so the disc itself has
+              // to stay dark. Mapping it to the raised paper tone left white
+              // text on a near-white circle.
               className="w-16 h-16 rounded-full flex items-center justify-center text-white text-[10px] font-bold shrink-0"
-              style={{ background: '#F4F6FA' }}
+              style={{ background: '#0F1E3D' }}
             >
               TechNova
             </span>
