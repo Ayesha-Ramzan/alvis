@@ -39,10 +39,10 @@ export function BlogHero() {
             <a
               href="#newsletter"
               className="flex items-center gap-3 rounded-full bg-surface text-[13px] font-bold px-7 py-3.5 border transition-transform hover:scale-[1.02]"
-              style={{ borderColor: '#1E2942', color: '#F4F1EC', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
+              style={{ borderColor: '#E3E8F0', color: '#0F1E3D', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
             >
               Join Our Newsletter
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F4F1EC" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F1E3D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
                 <path d="m22 6-10 7L2 6" />
               </svg>

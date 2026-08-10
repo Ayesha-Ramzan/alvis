@@ -62,8 +62,8 @@ export function ImpactNumbers() {
             Our Impact
           </span>
           <h2
-            className="font-display font-extrabold text-white"
-            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}
+            className="font-display font-extrabold"
+            style={{ color: '#0F1E3D', fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}
           >
             Our Impact in <span style={{ color: '#8C1C2B' }}>Numbers</span>
           </h2>

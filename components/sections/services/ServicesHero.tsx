@@ -41,11 +41,11 @@ export function ServicesHero() {
             <Link
               href="/case-studies"
               className="flex items-center gap-3 rounded-full bg-surface text-[13px] font-bold pl-7 pr-2 py-2 border transition-transform hover:scale-[1.02]"
-              style={{ borderColor: '#1E2942', color: '#F4F1EC', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
+              style={{ borderColor: '#E3E8F0', color: '#0F1E3D', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
             >
               View Our Work
-              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#F4F1EC' }}>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="#070B18">
+              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#0F1E3D' }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF">
                   <path d="M6 4l14 8-14 8V4z" />
                 </svg>
               </span>

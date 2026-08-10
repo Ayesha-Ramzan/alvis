@@ -54,8 +54,8 @@ export function CaseStudiesCTA() {
               Ready to be our next success story?
             </span>
             <h2
-              className="font-display font-extrabold text-white"
-              style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', lineHeight: '1.2', letterSpacing: '-0.03em' }}
+              className="font-display font-extrabold"
+              style={{ color: '#0F1E3D', fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', lineHeight: '1.2', letterSpacing: '-0.03em' }}
             >
               Let&apos;s Build Something<br />
               Amazing <span style={{ color: '#8C1C2B' }}>Together</span>!
@@ -63,7 +63,7 @@ export function CaseStudiesCTA() {
           </div>
 
           <div className="md:col-span-4 flex flex-col items-center md:items-end gap-5">
-            <p className="text-center md:text-right" style={{ fontSize: '14px', lineHeight: '1.6', color: 'rgba(255,255,255,0.72)' }}>
+            <p className="text-center md:text-right" style={{ fontSize: '14px', lineHeight: '1.6', color: '#33456B' }}>
               Book a free consultation call with our<br className="hidden md:block" /> experts and let&apos;s grow your business.
             </p>
             <Link

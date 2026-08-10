@@ -113,7 +113,7 @@ function NewsletterForm() {
 function LogoMark() {
   return (
     <img
-      src="/images/alvis-lockup-light.png"
+      src="/images/alvis-lockup-dark.png"
       alt="Alvis Marketing Agency"
       className="h-10 w-auto"
       loading="lazy"

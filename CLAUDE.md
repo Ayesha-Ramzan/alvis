@@ -131,6 +131,25 @@ it is a colour; the next reskin may trade them back.
 Never use `accent-dark` as a text colour on a navy band. It is four points off the ground
 and effectively invisible; this shipped once and had to be corrected.
 
+### Retheming: what a hex pass cannot see
+A find-and-replace over hex values misses three things, and all three shipped as invisible
+text during the Porcelain & Claret migration. Check them by hand on any future reskin:
+
+1. **Tailwind colour *classes*** — `text-white`, `text-white/60`, `bg-surface`, `bg-subtle`.
+   A section written as a dark slab keeps its white type while its ground turns to paper.
+   Eight surfaces broke this way. Note `bg-surface` is the nastier case: the class itself
+   repoints correctly, so a pill silently becomes white while its inline label stays bone.
+2. **`rgba()` values** — glows, scrims and tints carrying the old chroma as raw channels.
+3. **Image assets** — `alvis-lockup-light.png` is a *bone* wordmark. It is correct over the
+   hero photo and invisible on white; the header swaps it on scroll and the footer uses the
+   dark one.
+
+The check that actually finds these is a browser sweep: walk every text node, resolve its
+painted ancestor, compute the contrast ratio. Two false-positive classes are expected and
+should be confirmed by eye rather than "fixed" — alpha fills like `bg-accent-soft` are not
+composited against what is behind them, and a scrim on an absolutely-positioned *sibling*
+is not an ancestor, which is why `CaseStudyHero` reads as white-on-white and is fine.
+
 Tokens are defined once in `styles/globals.css` `:root` and exposed through
 `tailwind.config.ts`. **Retheme there, not in components.** Prefer `bg-surface` /
 `text-muted` / `border-border` over hex; inline hex is acceptable where a section's values

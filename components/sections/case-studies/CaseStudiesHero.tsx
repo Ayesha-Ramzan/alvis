@@ -41,10 +41,10 @@ export function CaseStudiesHero() {
             <Link
               href="/services"
               className="flex items-center gap-3 rounded-full bg-surface text-[13px] font-bold pl-7 pr-2 py-2 border transition-transform hover:scale-[1.02]"
-              style={{ borderColor: '#1E2942', color: '#F4F1EC', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
+              style={{ borderColor: '#E3E8F0', color: '#0F1E3D', boxShadow: '0 10px 30px -18px rgba(0,0,0,0.35)' }}
             >
               View Our Services
-              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#F4F1EC' }}>
+              <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: '#0F1E3D' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#070B18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14m-7-7 7 7-7 7" />
                 </svg>
