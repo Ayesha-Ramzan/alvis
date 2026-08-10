@@ -30,7 +30,10 @@ next-env.d.ts
 
 # Local tooling artifacts
 .playwright-mcp/
-AGENTS
+# AGENTS/ is tracked, except the production SSH credentials.
+# This repo is public — cpanel-ssh.md holds the plaintext host, user and password
+# for the live server, and git history is permanent. Never commit it.
+AGENTS/cpanel-ssh.md
 state.json
 alvis-deploy.zip
 specs/
