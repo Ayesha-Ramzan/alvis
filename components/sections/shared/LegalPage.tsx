@@ -35,9 +35,9 @@ export function LegalPage({ label, title, updated, intro, sections }: LegalPageP
           {title}
         </h1>
 
-        <p className="text-[13px] mb-10" style={{ color: '#8494B0' }}>Last updated {updated}</p>
+        <p className="text-[13px] mb-10" style={{ color: '#5C6E93' }}>Last updated {updated}</p>
 
-        <p className="mb-12" style={{ fontSize: '17px', lineHeight: '1.7', color: '#4A5878' }}>{intro}</p>
+        <p className="mb-12" style={{ fontSize: '17px', lineHeight: '1.7', color: '#33456B' }}>{intro}</p>
 
         <div
           ref={sectionsRef}
@@ -50,7 +50,7 @@ export function LegalPage({ label, title, updated, intro, sections }: LegalPageP
                 {s.heading}
               </h2>
               {s.body.map(p => (
-                <p key={p} className="mb-3 last:mb-0" style={{ fontSize: '15px', lineHeight: '1.7', color: '#4A5878' }}>
+                <p key={p} className="mb-3 last:mb-0" style={{ fontSize: '15px', lineHeight: '1.7', color: '#33456B' }}>
                   {p}
                 </p>
               ))}
@@ -59,7 +59,7 @@ export function LegalPage({ label, title, updated, intro, sections }: LegalPageP
         </div>
 
         <div ref={contactRef} className="mt-10 rounded-2xl p-6" style={{ background: '#F4F6FA', border: '1px solid #E3E8F0' }}>
-          <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#4A5878' }}>
+          <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#33456B' }}>
             Questions about this page? Email us at{' '}
             <a href={`mailto:${contactEmail}`} className="font-bold" style={{ color: '#8C1C2B' }}>
               {contactEmail}

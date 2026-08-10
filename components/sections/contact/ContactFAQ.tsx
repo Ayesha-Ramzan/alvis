@@ -82,13 +82,13 @@ export function ContactFAQ() {
                   <span className="font-bold text-[14px]" style={{ color: '#0F1E3D' }}>{f.q}</span>
                   <span
                     className="text-[20px] leading-none shrink-0 transition-transform"
-                    style={{ color: '#8494B0', transform: open === i ? 'rotate(45deg)' : 'none' }}
+                    style={{ color: '#5C6E93', transform: open === i ? 'rotate(45deg)' : 'none' }}
                   >
                     +
                   </span>
                 </button>
                 {open === i && (
-                  <p className="px-5 pb-5 text-[13px]" style={{ lineHeight: '1.65', color: '#4A5878' }}>{f.a}</p>
+                  <p className="px-5 pb-5 text-[13px]" style={{ lineHeight: '1.65', color: '#33456B' }}>{f.a}</p>
                 )}
               </div>
             ))}

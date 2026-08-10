@@ -32,7 +32,7 @@ export function CaseStudiesTestimonial() {
             </span>
             <span>
               <span className="block font-bold text-[15px]" style={{ color: '#0F1E3D' }}>David Johnson</span>
-              <span className="block text-[13px] mb-2" style={{ color: '#8494B0' }}>CEO, TechNova</span>
+              <span className="block text-[13px] mb-2" style={{ color: '#5C6E93' }}>CEO, TechNova</span>
               <span className="flex gap-1">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#8C1C2B">

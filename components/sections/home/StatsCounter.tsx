@@ -62,7 +62,7 @@ function StatFigure({ stat }: { stat: Stat }) {
       >
         {stat.label}
       </p>
-      <p className="mt-2 text-[13px] leading-snug" style={{ color: '#8494B0' }}>
+      <p className="mt-2 text-[13px] leading-snug" style={{ color: '#5C6E93' }}>
         {stat.detail}
       </p>
     </div>

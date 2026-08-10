@@ -53,7 +53,7 @@ export function HomeCTA() {
 
         <p
           className="mx-auto mt-7 max-w-xl text-[16px] leading-relaxed md:text-[18px]"
-          style={{ color: '#4A5878' }}
+          style={{ color: '#33456B' }}
         >
           Tell us the number you need to hit. We will tell you, honestly,
           whether we can get you there and what it takes.
@@ -87,7 +87,7 @@ export function HomeCTA() {
               href={`tel:${contactPhoneHref}`}
               data-cursor="link"
               className="link-underline font-mono text-[12px] tracking-[0.1em]"
-              style={{ color: '#4A5878' }}
+              style={{ color: '#33456B' }}
             >
               {contactPhone}
             </a>
@@ -95,7 +95,7 @@ export function HomeCTA() {
               href={`mailto:${contactEmail}`}
               data-cursor="link"
               className="link-underline font-mono text-[12px] tracking-[0.1em]"
-              style={{ color: '#4A5878' }}
+              style={{ color: '#33456B' }}
             >
               {contactEmail}
             </a>

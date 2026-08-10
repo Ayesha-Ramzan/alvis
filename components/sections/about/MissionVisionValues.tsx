@@ -41,7 +41,7 @@ function TargetArt() {
       <circle cx="32" cy="32" r="12" fill="#8C1C2B" />
       <circle cx="32" cy="32" r="5.5" fill="#fff" />
       <circle cx="32" cy="32" r="2.5" fill="#8C1C2B" />
-      <path d="M32 32 54 12" stroke="#4A5878" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M32 32 54 12" stroke="#33456B" strokeWidth="3.4" strokeLinecap="round" />
       <path d="m50 8 7 1-1 7-6-8z" fill="#8C1C2B" />
     </svg>
   )
@@ -72,7 +72,7 @@ function Card({ art, word, body }: { art: React.ReactNode; word: string; body: s
         <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0F1E3D' }}>
           Our <span style={{ color: '#8C1C2B' }}>{word}</span>
         </h3>
-        <p className="mb-4" style={{ fontSize: '14px', lineHeight: '1.6', color: '#4A5878' }}>{body}</p>
+        <p className="mb-4" style={{ fontSize: '14px', lineHeight: '1.6', color: '#33456B' }}>{body}</p>
         <span className="block w-12 h-[3px] rounded-full" style={{ background: '#8C1C2B' }} />
       </div>
     </div>
@@ -118,7 +118,7 @@ export function MissionVisionValues() {
                 </span>
                 <span>
                   <span className="block font-bold text-[14px]" style={{ color: '#0F1E3D' }}>{v.title}</span>
-                  <span className="block text-[13px]" style={{ color: '#4A5878' }}>{v.desc}</span>
+                  <span className="block text-[13px]" style={{ color: '#33456B' }}>{v.desc}</span>
                 </span>
               </div>
             ))}

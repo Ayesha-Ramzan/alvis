@@ -90,12 +90,12 @@ export function Header() {
                 // The bar crosses from photography to paper as the page
                 // scrolls, so the type has to cross with it. Claret reads on
                 // both, which is why the active state needs no variant.
-                style={{ color: active ? '#8C1C2B' : scrolled ? '#4A5878' : '#C6CEDF' }}
+                style={{ color: active ? '#8C1C2B' : scrolled ? '#33456B' : '#C6CEDF' }}
                 onMouseEnter={(e) => {
                   if (!active) e.currentTarget.style.color = scrolled ? '#0F1E3D' : '#FFFFFF'
                 }}
                 onMouseLeave={(e) => {
-                  if (!active) e.currentTarget.style.color = scrolled ? '#4A5878' : '#C6CEDF'
+                  if (!active) e.currentTarget.style.color = scrolled ? '#33456B' : '#C6CEDF'
                 }}
               >
                 {link.label}

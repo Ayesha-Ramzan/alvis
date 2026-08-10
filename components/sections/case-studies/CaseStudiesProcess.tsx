@@ -101,7 +101,7 @@ export function CaseStudiesProcess() {
               </span>
               <div className="font-display font-extrabold text-[15px] mb-1" style={{ color: '#8C1C2B' }}>{s.num}</div>
               <h3 className="font-bold text-[13.5px] mb-1.5" style={{ color: '#0F1E3D' }}>{s.title}</h3>
-              <p className="text-[11.5px]" style={{ lineHeight: '1.55', color: '#4A5878' }}>{s.desc}</p>
+              <p className="text-[11.5px]" style={{ lineHeight: '1.55', color: '#33456B' }}>{s.desc}</p>
             </div>
           ))}
         </div>

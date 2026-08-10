@@ -73,7 +73,7 @@ export function WhoWeAre() {
               Who <span style={{ color: '#8C1C2B' }}>We Are</span>
             </h2>
 
-            <p className="mb-8" style={{ fontSize: '16px', lineHeight: '1.65', color: '#4A5878' }}>
+            <p className="mb-8" style={{ fontSize: '16px', lineHeight: '1.65', color: '#33456B' }}>
               Alvis is a results-driven digital marketing agency committed to helping businesses grow online.
               We combine creativity, data and technology to build strategies that deliver real, measurable results.
             </p>
@@ -95,7 +95,7 @@ export function WhoWeAre() {
                   </span>
                   <span>
                     <span className="block font-display font-extrabold text-[18px]" style={{ color: '#0F1E3D' }}>{s.value}</span>
-                    <span className="block text-[12px]" style={{ color: '#8494B0' }}>{s.label}</span>
+                    <span className="block text-[12px]" style={{ color: '#5C6E93' }}>{s.label}</span>
                   </span>
                 </div>
               ))}

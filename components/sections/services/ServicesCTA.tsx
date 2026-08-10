@@ -51,7 +51,7 @@ export function ServicesCTA() {
             >
               Ready to <span style={{ color: '#8C1C2B' }}>Grow</span> Your Business?
             </h2>
-            <p style={{ fontSize: '14px', lineHeight: '1.6', color: '#4A5878' }}>
+            <p style={{ fontSize: '14px', lineHeight: '1.6', color: '#33456B' }}>
               Let&apos;s work together to build effective strategies that<br className="hidden md:block" /> drive traffic, generate leads and increase revenue.
             </p>
           </div>

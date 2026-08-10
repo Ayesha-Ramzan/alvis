@@ -82,7 +82,7 @@ export function MeetExperts() {
                 </svg>
               </span>
               <h3 className="font-bold text-[15px] mb-2" style={{ color: '#0F1E3D' }}>{e.title}</h3>
-              <p className="text-[13px]" style={{ lineHeight: '1.6', color: '#4A5878' }}>{e.desc}</p>
+              <p className="text-[13px]" style={{ lineHeight: '1.6', color: '#33456B' }}>{e.desc}</p>
             </div>
           ))}
         </div>

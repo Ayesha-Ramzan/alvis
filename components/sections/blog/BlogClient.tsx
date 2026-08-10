@@ -145,7 +145,7 @@ export function BlogClient() {
                 type="button"
                 onClick={() => setActive(p.label)}
                 className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-bold transition-colors"
-                style={on ? { background: '#8C1C2B', color: '#fff' } : { background: '#FFFFFF', color: '#4A5878', border: '1px solid #E3E8F0' }}
+                style={on ? { background: '#8C1C2B', color: '#fff' } : { background: '#FFFFFF', color: '#33456B', border: '1px solid #E3E8F0' }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   {p.icon}
@@ -177,13 +177,13 @@ export function BlogClient() {
                 <h2 className="font-display font-extrabold text-[20px] mb-3" style={{ lineHeight: '1.3', letterSpacing: '-0.02em', color: '#0F1E3D' }}>
                   {featured.title}
                 </h2>
-                <p className="text-[13px] mb-6" style={{ lineHeight: '1.6', color: '#4A5878' }}>{featured.excerpt}</p>
+                <p className="text-[13px] mb-6" style={{ lineHeight: '1.6', color: '#33456B' }}>{featured.excerpt}</p>
                 <div className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-2">
                     <span className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white" style={{ background: '#F4F6FA' }}>A</span>
                     <span>
                       <span className="block text-[12px] font-bold" style={{ color: '#0F1E3D' }}>{featured.author}</span>
-                      <span className="block text-[11px]" style={{ color: '#8494B0' }}>{fmtDate(featured.date)}</span>
+                      <span className="block text-[11px]" style={{ color: '#5C6E93' }}>{fmtDate(featured.date)}</span>
                     </span>
                   </span>
                   <ReadMore />
@@ -201,7 +201,7 @@ export function BlogClient() {
                 <p className="font-display font-bold text-[17px] mb-2" style={{ color: '#0F1E3D' }}>
                   No posts found
                 </p>
-                <p className="text-[13px] mb-5" style={{ color: '#4A5878' }}>
+                <p className="text-[13px] mb-5" style={{ color: '#33456B' }}>
                   Nothing matches that filter yet. Try another category or clear your search.
                 </p>
                 <button
@@ -231,9 +231,9 @@ export function BlogClient() {
                     <h3 className="font-display font-extrabold text-[15px] mb-2" style={{ lineHeight: '1.35', color: '#0F1E3D' }}>
                       {p.title}
                     </h3>
-                    <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#4A5878' }}>{p.excerpt}</p>
+                    <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#33456B' }}>{p.excerpt}</p>
                     <div className="flex items-center justify-between mt-auto pt-2">
-                      <span className="text-[11px]" style={{ color: '#8494B0' }}>{fmtDate(p.date)}</span>
+                      <span className="text-[11px]" style={{ color: '#5C6E93' }}>{fmtDate(p.date)}</span>
                       <ReadMore />
                     </div>
                   </div>
@@ -287,7 +287,7 @@ export function BlogClient() {
                         <span className="block text-[12.5px] font-bold mb-1 group-hover:text-[#8C1C2B] transition-colors" style={{ lineHeight: '1.35', color: '#0F1E3D' }}>
                           {p.title}
                         </span>
-                        <span className="block text-[11px]" style={{ color: '#8494B0' }}>{fmtDate(p.date)}</span>
+                        <span className="block text-[11px]" style={{ color: '#5C6E93' }}>{fmtDate(p.date)}</span>
                       </span>
                     </Link>
                   </li>
@@ -316,7 +316,7 @@ export function BlogClient() {
                           {c.name}
                         </span>
                       </span>
-                      <span className="text-[12px]" style={{ color: '#8494B0' }}>({c.count})</span>
+                      <span className="text-[12px]" style={{ color: '#5C6E93' }}>({c.count})</span>
                     </button>
                   </li>
                 ))}

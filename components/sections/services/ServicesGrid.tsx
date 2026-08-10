@@ -79,7 +79,7 @@ export function ServicesGrid() {
                 </svg>
               </span>
               <h3 className="font-bold text-[14px] mb-3" style={{ color: '#0F1E3D' }}>{s.title}</h3>
-              <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#4A5878' }}>{s.desc}</p>
+              <p className="text-[12.5px] mb-5" style={{ lineHeight: '1.6', color: '#33456B' }}>{s.desc}</p>
               <Link href="/contact" className="inline-flex items-center gap-2 text-[12px] font-bold" style={{ color: '#8C1C2B' }}>
                 Learn More
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

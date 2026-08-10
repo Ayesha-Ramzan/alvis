@@ -147,7 +147,7 @@ export function ProcessTimeline() {
               </span>,
             ]}
           />
-          <p className="mt-6 max-w-lg text-[16px] leading-relaxed" style={{ color: '#4A5878' }}>
+          <p className="mt-6 max-w-lg text-[16px] leading-relaxed" style={{ color: '#33456B' }}>
             You will always know what we are doing, what it costs, and what it
             is supposed to produce.
           </p>
@@ -193,7 +193,7 @@ export function ProcessTimeline() {
                 </span>
                 <span
                   className="rounded-full px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em]"
-                  style={{ background: '#FFFFFF', color: '#4A5878' }}
+                  style={{ background: '#FFFFFF', color: '#33456B' }}
                 >
                   {step.duration}
                 </span>
@@ -205,7 +205,7 @@ export function ProcessTimeline() {
               >
                 {step.title}
               </h3>
-              <p className="text-[14px] leading-relaxed" style={{ color: '#4A5878' }}>
+              <p className="text-[14px] leading-relaxed" style={{ color: '#33456B' }}>
                 {step.desc}
               </p>
             </div>

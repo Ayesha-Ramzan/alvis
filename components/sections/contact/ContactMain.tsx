@@ -133,7 +133,7 @@ export function ContactMain() {
                     href={d.href}
                     {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="transition-colors hover:text-[#8C1C2B]"
-                    style={{ color: '#4A5878' }}
+                    style={{ color: '#33456B' }}
                   >
                     {d.lines.map(l => (
                       <span key={l} className="block text-[13px]" style={{ lineHeight: '1.5' }}>{l}</span>
@@ -180,7 +180,7 @@ export function ContactMain() {
                 </svg>
               </span>
               <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0F1E3D' }}>Message Sent!</h3>
-              <p className="text-[14px]" style={{ color: '#4A5878' }}>
+              <p className="text-[14px]" style={{ color: '#33456B' }}>
                 We&apos;ve received your message and will reply within 24 hours.
               </p>
             </div>

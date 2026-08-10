@@ -20,10 +20,12 @@ import { SplitReveal } from '@/components/animations/SplitReveal'
  * the rows, hiding the very titles the visitor was reading, and because it
  * chased the pointer it swept across the whole section as if it had come loose.
  *
- * It now occupies a reserved column of its own to the left of the rows, so the
+ * It now occupies a reserved column of its own to the right of the rows, so the
  * grid guarantees it can never cover anything. It is sticky within the section
- * so it stays beside whichever row is being read, and it holds the first
- * service at rest rather than sitting empty.
+ * so it stays beside whichever row is being read, and it is only visible while
+ * a row is actually hovered — a panel parked there permanently reads as a fixed
+ * illustration rather than a response to what the pointer is doing. The track
+ * stays reserved either way, so fading it in never shifts the rows.
  *
  * Below `lg` there is no hover to speak of and no room for two columns, so the
  * rows run full width and the panel is dropped entirely.
@@ -44,9 +46,9 @@ const IMAGES: Record<string, string> = {
 export function ServicesShowcase() {
   const [hovered, setHovered] = useState<number | null>(null)
 
-  // At rest the panel shows the first service rather than going blank, which
-  // would leave a hole in the grid the moment the pointer left the rows.
-  const shown = hovered ?? 0
+  // The panel is hidden at rest and only appears under an actual hover. Its
+  // grid track stays reserved regardless, so it fades in place rather than
+  // pushing the rows sideways.
 
   return (
     <section
@@ -99,64 +101,10 @@ export function ServicesShowcase() {
           </Link>
         </div>
 
-        {/* Preview column + rows. The explicit 360px track is what reserves
-            space for the panel; the rows can never run underneath it. */}
-        <div className="lg:grid lg:grid-cols-[360px_1fr] lg:items-start lg:gap-12">
-          {/* Preview panel — sticky inside its own column. */}
-          <aside
-            aria-hidden="true"
-            className="hidden lg:block lg:sticky lg:top-28"
-          >
-            <div
-              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl"
-              style={{
-                border: '1px solid #E3E8F0',
-                background: '#F4F6FA',
-                boxShadow: '0 30px 60px -30px rgba(15,30,61,0.28)',
-              }}
-            >
-              {servicesData.map((service, idx) => (
-                <img
-                  key={service.slug}
-                  src={IMAGES[service.slug]}
-                  alt=""
-                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
-                  style={{
-                    opacity: shown === idx ? 1 : 0,
-                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
-                  }}
-                  loading="lazy"
-                  decoding="async"
-                />
-              ))}
-              {/* Just enough wash to seat the caption; the image itself stays
-                  legible, which is the whole point of showing it. */}
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(7,11,24,0) 45%, rgba(7,11,24,0.88) 100%)',
-                }}
-              />
-              {/* Pinned light: this caption sits on a scrim over photography,
-                  which is dark whatever the page theme is. */}
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <span
-                  className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
-                  style={{ color: '#FF8A99' }}
-                >
-                  {String(shown + 1).padStart(2, '0')}
-                </span>
-                <p
-                  className="mt-1 font-display text-[17px] font-extrabold uppercase leading-tight"
-                  style={{ color: '#FFFFFF' }}
-                >
-                  {servicesData[shown].title}
-                </p>
-              </div>
-            </div>
-          </aside>
-
+        {/* Rows, then the preview column on the right. The explicit 360px
+            track reserves the panel's space whether or not it is showing, so
+            nothing reflows as it fades in and the rows can never run under it. */}
+        <div className="lg:grid lg:grid-cols-[1fr_360px] lg:items-start lg:gap-12">
           {/* Rows */}
           <div style={{ borderTop: '1px solid #E3E8F0' }}>
           {servicesData.map((service, idx) => {
@@ -184,7 +132,7 @@ export function ServicesShowcase() {
                 <div className="relative flex items-center gap-5 py-7 md:gap-10 md:py-9">
                   <span
                     className="w-9 shrink-0 font-mono text-[11px] font-bold tracking-[0.14em] transition-colors duration-300"
-                    style={{ color: active ? 'rgba(255,241,242,0.75)' : '#8494B0' }}
+                    style={{ color: active ? 'rgba(255,241,242,0.75)' : '#5C6E93' }}
                   >
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -202,7 +150,7 @@ export function ServicesShowcase() {
 
                   <p
                     className="hidden max-w-xs text-[13px] leading-relaxed transition-colors duration-300 lg:block"
-                    style={{ color: active ? 'rgba(255,241,242,0.9)' : '#4A5878' }}
+                    style={{ color: active ? 'rgba(255,241,242,0.9)' : '#33456B' }}
                   >
                     {service.shortDesc}
                   </p>
@@ -211,7 +159,7 @@ export function ServicesShowcase() {
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-all duration-[450ms]"
                     style={{
                       border: `1px solid ${active ? 'rgba(255,241,242,0.9)' : '#E3E8F0'}`,
-                      color: active ? '#FFF5F6' : '#4A5878',
+                      color: active ? '#FFF5F6' : '#33456B',
                       transform: active ? 'rotate(45deg)' : 'rotate(0deg)',
                       transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                     }}
@@ -224,7 +172,7 @@ export function ServicesShowcase() {
 
                 {/* Mobile: the preview cannot follow a cursor, so it rides inline. */}
                 <div className="relative -mt-1 pb-7 lg:hidden">
-                  <p className="text-[13px] leading-relaxed" style={{ color: '#4A5878' }}>
+                  <p className="text-[13px] leading-relaxed" style={{ color: '#33456B' }}>
                     {service.shortDesc}
                   </p>
                 </div>
@@ -232,6 +180,65 @@ export function ServicesShowcase() {
               )
             })}
           </div>
+
+          {/* Preview panel — right column, sticky, and only visible while a row
+              is actually hovered. Its space is reserved either way, so fading
+              it in cannot shift the rows beside it. */}
+          <aside
+            aria-hidden="true"
+            className="hidden lg:block lg:sticky lg:top-28"
+          >
+            <div
+              className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl transition-all duration-500"
+              style={{
+                border: '1px solid #E3E8F0',
+                boxShadow: '0 30px 60px -30px rgba(15,30,61,0.28)',
+                opacity: hovered === null ? 0 : 1,
+                transform: hovered === null ? 'translateY(10px)' : 'translateY(0)',
+                transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+            >
+              {servicesData.map((service, idx) => (
+                <img
+                  key={service.slug}
+                  src={IMAGES[service.slug]}
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                  style={{
+                    opacity: hovered === idx ? 1 : 0,
+                    transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+              {/* Just enough wash to seat the caption; the image itself stays
+                  legible, which is the whole point of showing it. */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(180deg, rgba(7,11,24,0) 45%, rgba(7,11,24,0.88) 100%)',
+                }}
+              />
+              {/* Pinned light: this caption sits on a scrim over photography,
+                  which is dark whatever the page theme is. */}
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <span
+                  className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+                  style={{ color: '#FF8A99' }}
+                >
+                  {String((hovered ?? 0) + 1).padStart(2, '0')}
+                </span>
+                <p
+                  className="mt-1 font-display text-[17px] font-extrabold uppercase leading-tight"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  {servicesData[hovered ?? 0].title}
+                </p>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

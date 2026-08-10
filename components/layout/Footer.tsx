@@ -136,7 +136,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <LogoMark />
-            <p className="mt-5 mb-5 text-[13px]" style={{ lineHeight: '1.6', color: '#4A5878' }}>
+            <p className="mt-5 mb-5 text-[13px]" style={{ lineHeight: '1.6', color: '#33456B' }}>
               We help brands grow with creative strategies, smart marketing and measurable results.
             </p>
             <div className="flex items-center gap-4">
@@ -148,7 +148,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   aria-label={s.label}
                   className="flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 hover:border-[#8C1C2B] hover:text-[#8C1C2B]"
-                  style={{ border: '1px solid #E3E8F0', color: '#4A5878' }}
+                  style={{ border: '1px solid #E3E8F0', color: '#33456B' }}
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
                     <path d={s.path} />
@@ -164,7 +164,7 @@ export function Footer() {
             <ul className="space-y-3">
               {quickLinks.map(l => (
                 <li key={l.label}>
-                  <Link href={l.href} className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#4A5878' }}>
+                  <Link href={l.href} className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#33456B' }}>
                     {l.label}
                   </Link>
                 </li>
@@ -178,7 +178,7 @@ export function Footer() {
             <ul className="space-y-3">
               {serviceLinks.map(s => (
                 <li key={s}>
-                  <Link href="/services" className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#4A5878' }}>
+                  <Link href="/services" className="link-underline text-[13px] transition-colors hover:text-[#0F1E3D]" style={{ color: '#33456B' }}>
                     {s}
                   </Link>
                 </li>
@@ -203,7 +203,7 @@ export function Footer() {
                     href={c.href}
                     {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="text-[13px] transition-colors hover:text-[#0F1E3D]"
-                    style={{ lineHeight: '1.5', color: '#4A5878' }}
+                    style={{ lineHeight: '1.5', color: '#33456B' }}
                   >
                     {c.lines.map(line => <span key={line} className="block">{line}</span>)}
                   </a>
@@ -215,7 +215,7 @@ export function Footer() {
           {/* Newsletter */}
           <div className="lg:pl-8 lg:border-l" style={{ borderColor: '#E3E8F0' }}>
             <h4 className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: '#8C1C2B' }}>Newsletter</h4>
-            <p className="text-[13px] mb-5" style={{ lineHeight: '1.6', color: '#4A5878' }}>
+            <p className="text-[13px] mb-5" style={{ lineHeight: '1.6', color: '#33456B' }}>
               Subscribe to get the latest updates and marketing tips.
             </p>
             <NewsletterForm />
@@ -227,14 +227,14 @@ export function Footer() {
           className="pt-6 flex flex-col md:flex-row items-center justify-between gap-3"
           style={{ borderTop: '1px solid #E3E8F0' }}
         >
-          <p className="font-mono text-[11px] tracking-[0.06em]" style={{ color: '#8494B0' }}>
+          <p className="font-mono text-[11px] tracking-[0.06em]" style={{ color: '#5C6E93' }}>
             © {new Date().getFullYear()} ALVIS Marketing Agency. All Rights Reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#8494B0' }}>
+            <Link href="/privacy" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#5C6E93' }}>
               Privacy Policy
             </Link>
-            <Link href="/terms" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#8494B0' }}>
+            <Link href="/terms" className="link-underline font-mono text-[11px] tracking-[0.06em] transition-colors hover:text-[#0F1E3D]" style={{ color: '#5C6E93' }}>
               Terms &amp; Conditions
             </Link>
           </div>

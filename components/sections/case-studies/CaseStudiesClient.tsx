@@ -97,7 +97,7 @@ export function CaseStudiesClient() {
                 style={
                   on
                     ? { background: '#8C1C2B', color: '#fff' }
-                    : { background: '#FFFFFF', color: '#4A5878', border: '1px solid #E3E8F0' }
+                    : { background: '#FFFFFF', color: '#33456B', border: '1px solid #E3E8F0' }
                 }
               >
                 {f}
@@ -133,7 +133,7 @@ export function CaseStudiesClient() {
                   {s.titleLead}<br />
                   <span style={{ color: s.accentColor }}>{s.titleAccent}</span>
                 </h2>
-                <p style={{ fontSize: '14px', lineHeight: '1.65', color: '#4A5878' }}>{s.desc}</p>
+                <p style={{ fontSize: '14px', lineHeight: '1.65', color: '#33456B' }}>{s.desc}</p>
               </div>
 
               <div className="lg:col-span-3 p-8 lg:pl-0 flex flex-col justify-center gap-5">
@@ -146,7 +146,7 @@ export function CaseStudiesClient() {
                     </span>
                     <span>
                       <span className="block font-display font-extrabold text-[17px]" style={{ color: m.color }}>{m.value}</span>
-                      <span className="block text-[11px]" style={{ color: '#8494B0' }}>{m.label}</span>
+                      <span className="block text-[11px]" style={{ color: '#5C6E93' }}>{m.label}</span>
                     </span>
                   </div>
                 ))}
@@ -167,7 +167,7 @@ export function CaseStudiesClient() {
         </div>
 
         {visible.length === 0 && (
-          <p className="text-center py-16 text-[14px]" style={{ color: '#8494B0' }}>
+          <p className="text-center py-16 text-[14px]" style={{ color: '#5C6E93' }}>
             No case studies in this category yet.
           </p>
         )}

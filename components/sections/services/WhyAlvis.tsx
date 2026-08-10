@@ -85,7 +85,7 @@ export function WhyAlvis() {
                 </svg>
               </span>
               <h3 className="font-bold text-[14px] mb-2" style={{ color: '#0F1E3D' }}>{r.title}</h3>
-              <p className="text-[12.5px] mx-auto max-w-[220px]" style={{ lineHeight: '1.6', color: '#4A5878' }}>{r.desc}</p>
+              <p className="text-[12.5px] mx-auto max-w-[220px]" style={{ lineHeight: '1.6', color: '#33456B' }}>{r.desc}</p>
             </div>
           ))}
         </div>

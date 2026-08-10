@@ -83,7 +83,7 @@ export function ImpactNumbers() {
               <div className="font-display font-extrabold mb-1" style={{ fontSize: '38px', letterSpacing: '-0.03em', color: '#0F1E3D' }}>
                 {s.value}
               </div>
-              <div className="text-[13px]" style={{ color: '#8494B0' }}>{s.label}</div>
+              <div className="text-[13px]" style={{ color: '#5C6E93' }}>{s.label}</div>
             </div>
           ))}
         </div>
