@@ -210,13 +210,13 @@ export function HeroCinematic() {
           className="absolute inset-0"
           style={{
             background:
-              // Held darker and further right than before. The copy column runs
-              // to roughly 46% of the viewport, and the plates range from a
-              // near-black boardroom to a bright analytics dashboard — on the
-              // bright one the old ramp had already fallen to 0.18 under the
-              // last third of the headline, and the type started competing
-              // with the screen behind it.
-              'linear-gradient(90deg, rgba(7,11,24,0.95) 0%, rgba(7,11,24,0.88) 30%, rgba(7,11,24,0.66) 52%, rgba(7,11,24,0.24) 78%, rgba(7,11,24,0.4) 100%)',
+              // Measured rather than guessed: the headline runs from x=80 to
+              // x=701 on a 1440 viewport, so the copy column ends at 49%. The
+              // ramp is therefore held near-opaque all the way to 50% and only
+              // falls away after that. Previously it had decayed to about 0.70
+              // by the end of the longest line, which is what left the type
+              // fighting the brighter plates.
+              'linear-gradient(90deg, rgba(7,11,24,0.97) 0%, rgba(7,11,24,0.95) 34%, rgba(7,11,24,0.88) 50%, rgba(7,11,24,0.52) 68%, rgba(7,11,24,0.2) 84%, rgba(7,11,24,0.42) 100%)',
           }}
         />
         <div
@@ -294,17 +294,17 @@ export function HeroCinematic() {
               trigger="mount"
               delay={0.15}
               stagger={0.09}
-              className="font-display font-extrabold uppercase text-display-3xl"
+              className="font-display font-extrabold uppercase text-display-3xl hero-type-shadow"
               lines={[
                 <span key="a" style={{ color: '#F4F1EC' }}>We Don&apos;t Just</span>,
                 <span key="b" style={{ color: '#F4F1EC' }}>Market Brands.</span>,
-                <span key="c" style={{ color: '#C0384C' }}>We Grow Them.</span>,
+                <span key="c" style={{ color: '#D4485F' }}>We Grow Them.</span>,
               ]}
             />
 
             <p
-              className="mt-6 max-w-xl text-[16px] leading-relaxed md:text-[18px]"
-              style={{ color: '#C6CEDF' }}
+              className="mt-6 max-w-xl text-[16px] leading-relaxed md:text-[18px] hero-copy-shadow"
+              style={{ color: '#DFE6F2' }}
             >
               Data-driven strategy, creative that earns attention, and campaigns
               measured against revenue — not impressions.

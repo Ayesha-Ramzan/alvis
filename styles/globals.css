@@ -266,6 +266,19 @@ img, video { max-width: 100%; display: block; }
   .ken-burns    { animation: none; transform: scale(1.02); }
 }
 
+/* ── Type over photography ──────────────────────────────────────────
+   A contrast floor for hero copy, not a decoration. Wide and soft enough to
+   read as separation from the plate rather than as a drop shadow, and it
+   guarantees the type keeps an edge on whichever frame happens to be up —
+   the plates range from a near-black boardroom to a bright dashboard, so a
+   scrim alone cannot be tuned for all of them at once. */
+.hero-type-shadow {
+  text-shadow: 0 2px 30px rgba(7, 11, 24, 0.9), 0 1px 3px rgba(7, 11, 24, 0.55);
+}
+.hero-copy-shadow {
+  text-shadow: 0 1px 18px rgba(7, 11, 24, 0.85);
+}
+
 /* ── Cursor ─────────────────────────────────────────────────────────
    The arrow is white, which the OS cursor cannot be told to be — so it is
    replaced with an SVG of the same familiar arrow shape.
