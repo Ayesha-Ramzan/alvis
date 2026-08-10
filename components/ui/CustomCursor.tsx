@@ -3,169 +3,162 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Dot-and-ring cursor.
+ * Trailing-dot cursor.
  *
- * Three things make it feel like a real product rather than a demo:
+ * The native cursor is left alone — it stays the OS arrow, black and familiar.
+ * The effect is purely additive: a short chain of maroon dots that whips along
+ * behind the pointer and settles the moment it stops.
  *
- *  - The dot tracks instantly and the ring lags. That gap is the whole effect;
- *    with both at the same speed it just looks like a second cursor.
- *  - States are read from a `data-cursor` attribute via **event delegation** on
- *    the document, so links rendered after mount — anything inside a slider,
- *    an accordion, a route change — get the treatment too. The previous
- *    implementation bound listeners to whatever `a, button` existed at mount
- *    and silently missed everything after that, while never unbinding them.
- *  - `mix-blend-mode: difference` means one cursor colour works on the navy
- *    ground, on a bone band, and on top of a photograph.
+ * This replaces an earlier dot-and-ring cursor that hid the native arrow and
+ * swapped in a green ring with a VIEW label. Hiding the system cursor is a real
+ * usability cost — text fields lose their I-beam, the resize handles lose their
+ * arrows — and it only pays off if the replacement is unmistakably better.
  *
- * Suppressed entirely on coarse pointers — hiding the native cursor on a touch
- * device leaves a phantom element and no cursor at all.
+ * How the trail works: each dot chases the dot in front of it rather than the
+ * pointer, so a single lerp per frame produces the whole curved tail for free.
+ * The lead dot chases the pointer. Lower EASE means a longer, lazier whip.
+ *
+ * Sizes and opacity taper toward the tail so the chain reads as one gesture
+ * with direction, not fourteen separate circles.
+ *
+ * Suppressed on coarse pointers (there is no pointer to trail on a touch
+ * screen) and under prefers-reduced-motion.
  */
 
-type CursorState = 'default' | 'link' | 'view' | 'drag'
+// The reference this was taken from used roughly thirty dots, which at speed
+// smears into a solid comma. Nine keeps the individual dots legible as dots.
+const DOT_COUNT = 9
 
-const LABELS: Record<CursorState, string> = {
-  default: '',
-  link: '',
-  view: 'VIEW',
-  drag: 'DRAG',
-}
+const LEAD_SIZE = 9
+const TAIL_SIZE = 3
 
-const RING_SCALE: Record<CursorState, number> = {
-  default: 1,
-  link: 1.9,
-  view: 3.4,
-  drag: 3.4,
-}
+// Ember deep — the darkest crimson in the palette, which is what reads as
+// maroon against both the navy ground and the bone bands.
+const TRAIL_COLOR = '#B7102A'
+
+// Per-frame catch-up. 1 would pin every dot to the pointer; below ~0.2 the tail
+// lags far enough to feel detached from the hand.
+const EASE = 0.3
 
 export function CustomCursor() {
-  const ringRef = useRef<HTMLDivElement>(null)
-  const dotRef = useRef<HTMLDivElement>(null)
-  const labelRef = useRef<HTMLSpanElement>(null)
+  const dotsRef = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const ring = ringRef.current
-    const dot = dotRef.current
-    const label = labelRef.current
-    if (!ring || !dot || !label) return
+    const dots = dotsRef.current.filter(Boolean) as HTMLDivElement[]
+    if (dots.length !== DOT_COUNT) return
 
-    document.body.classList.add('has-custom-cursor')
+    // Parked off-screen so the chain does not whip in from the top-left corner
+    // on the first mousemove.
+    const points = Array.from({ length: DOT_COUNT }, () => ({ x: -120, y: -120 }))
 
-    let cancelled = false
-    let cleanup: (() => void) | undefined
+    let pointerX = -120
+    let pointerY = -120
+    let seeded = false
 
-    import('gsap').then(({ gsap }) => {
-      if (cancelled) return
+    // Interactive elements swell the trail. Tracked as a target the render loop
+    // eases toward, rather than a class swap, so it blends with the motion
+    // already in flight instead of snapping.
+    let swell = 1
+    let swellTarget = 1
 
-      gsap.set([ring, dot], { xPercent: -50, yPercent: -50, opacity: 0 })
+    let raf = 0
 
-      // quickTo reuses a single tween per property rather than allocating one
-      // per mousemove, which is what keeps this at 60fps.
-      const ringX = gsap.quickTo(ring, 'x', { duration: 0.42, ease: 'power3.out' })
-      const ringY = gsap.quickTo(ring, 'y', { duration: 0.42, ease: 'power3.out' })
-      const dotX = gsap.quickTo(dot, 'x', { duration: 0.08, ease: 'power2.out' })
-      const dotY = gsap.quickTo(dot, 'y', { duration: 0.08, ease: 'power2.out' })
+    const onMove = (e: MouseEvent) => {
+      pointerX = e.clientX
+      pointerY = e.clientY
 
-      let visible = false
-      let state: CursorState = 'default'
-
-      const onMove = (e: MouseEvent) => {
-        if (!visible) {
-          visible = true
-          gsap.to([ring, dot], { opacity: 1, duration: 0.3 })
+      // Collapse the chain onto the first known position, otherwise the trail
+      // draws a line across the viewport from wherever it was parked.
+      if (!seeded) {
+        seeded = true
+        for (const p of points) {
+          p.x = pointerX
+          p.y = pointerY
         }
-        ringX(e.clientX)
-        ringY(e.clientY)
-        dotX(e.clientX)
-        dotY(e.clientY)
+        for (const dot of dots) dot.style.opacity = '1'
+      }
+    }
+
+    const onOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      const interactive = target?.closest?.(
+        '[data-cursor], a, button, [role="button"], input, textarea, select',
+      )
+      swellTarget = interactive ? 1.75 : 1
+    }
+
+    const onLeaveWindow = () => {
+      seeded = false
+      for (const dot of dots) dot.style.opacity = '0'
+    }
+
+    const render = () => {
+      swell += (swellTarget - swell) * 0.12
+
+      // Each dot chases the one ahead of it; the lead chases the pointer.
+      let leadX = pointerX
+      let leadY = pointerY
+
+      for (let i = 0; i < DOT_COUNT; i++) {
+        const p = points[i]
+        p.x += (leadX - p.x) * EASE
+        p.y += (leadY - p.y) * EASE
+        leadX = p.x
+        leadY = p.y
+
+        const t = i / (DOT_COUNT - 1)
+        const size = LEAD_SIZE + (TAIL_SIZE - LEAD_SIZE) * t
+        const scaled = size * swell
+
+        // translate3d keeps the whole trail on the compositor.
+        dots[i].style.transform =
+          `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%)`
+        dots[i].style.width = `${scaled}px`
+        dots[i].style.height = `${scaled}px`
       }
 
-      const setState = (next: CursorState) => {
-        if (next === state) return
-        state = next
+      raf = requestAnimationFrame(render)
+    }
 
-        gsap.to(ring, {
-          scale: RING_SCALE[next],
-          borderColor:
-            next === 'default'
-              ? 'var(--color-accent)'
-              : 'rgba(244, 241, 236, 0.9)',
-          backgroundColor:
-            next === 'view' || next === 'drag'
-              ? 'rgba(225, 29, 53, 0.9)'
-              : 'rgba(225, 29, 53, 0)',
-          duration: 0.32,
-          ease: 'expo.out',
-        })
-        gsap.to(dot, { scale: next === 'default' ? 1 : 0, duration: 0.24 })
-
-        label.textContent = LABELS[next]
-        gsap.to(label, { opacity: LABELS[next] ? 1 : 0, duration: 0.22 })
-      }
-
-      // Delegated: resolve the state from whatever is under the pointer right
-      // now, so late-rendered elements need no registration.
-      const onOver = (e: MouseEvent) => {
-        const target = e.target as HTMLElement | null
-        const flagged = target?.closest?.('[data-cursor]') as HTMLElement | null
-        if (flagged) {
-          const value = flagged.dataset.cursor as CursorState
-          setState(value in RING_SCALE ? value : 'link')
-          return
-        }
-        setState(
-          target?.closest?.('a, button, [role="button"], input, textarea, select')
-            ? 'link'
-            : 'default',
-        )
-      }
-
-      const onLeaveWindow = () => {
-        visible = false
-        gsap.to([ring, dot], { opacity: 0, duration: 0.2 })
-      }
-
-      document.addEventListener('mousemove', onMove, { passive: true })
-      document.addEventListener('mouseover', onOver, { passive: true })
-      document.addEventListener('mouseleave', onLeaveWindow)
-
-      cleanup = () => {
-        document.removeEventListener('mousemove', onMove)
-        document.removeEventListener('mouseover', onOver)
-        document.removeEventListener('mouseleave', onLeaveWindow)
-        gsap.killTweensOf([ring, dot, label])
-      }
-    })
+    document.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseover', onOver, { passive: true })
+    document.addEventListener('mouseleave', onLeaveWindow)
+    raf = requestAnimationFrame(render)
 
     return () => {
-      cancelled = true
-      cleanup?.()
-      document.body.classList.remove('has-custom-cursor')
+      cancelAnimationFrame(raf)
+      document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseover', onOver)
+      document.removeEventListener('mouseleave', onLeaveWindow)
     }
   }, [])
 
   return (
-    <>
-      <div
-        ref={ringRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] flex h-9 w-9 items-center justify-center rounded-full border opacity-0 mix-blend-difference"
-        style={{ borderColor: 'var(--color-accent)', willChange: 'transform' }}
-      >
-        <span
-          ref={labelRef}
-          className="font-mono text-[7px] font-bold tracking-[0.14em] opacity-0"
-          style={{ color: '#F4F1EC' }}
+    <div aria-hidden="true">
+      {Array.from({ length: DOT_COUNT }).map((_, i) => (
+        <div
+          key={i}
+          ref={(el) => {
+            dotsRef.current[i] = el
+          }}
+          className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full"
+          style={{
+            width: LEAD_SIZE,
+            height: LEAD_SIZE,
+            background: TRAIL_COLOR,
+            // Front of the chain is solid, tail fades out.
+            opacity: 0,
+            // Kept out of the opacity fade so the seed-in still animates.
+            filter: `opacity(${1 - (i / (DOT_COUNT - 1)) * 0.72})`,
+            transform: 'translate3d(-120px, -120px, 0) translate(-50%, -50%)',
+            transition: 'opacity 0.25s ease',
+            willChange: 'transform, width, height',
+          }}
         />
-      </div>
-      <div
-        ref={dotRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-1.5 w-1.5 rounded-full opacity-0"
-        style={{ background: 'var(--color-accent)', willChange: 'transform' }}
-      />
-    </>
+      ))}
+    </div>
   )
 }

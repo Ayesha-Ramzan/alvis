@@ -250,9 +250,38 @@ img, video { max-width: 100%; display: block; }
   .ken-burns    { animation: none; transform: scale(1.02); }
 }
 
-/* Hide native cursor when custom cursor is active */
-body.has-custom-cursor,
-body.has-custom-cursor * { cursor: none !important; }
+/* ── Cursor ─────────────────────────────────────────────────────────
+   The arrow is white, which the OS cursor cannot be told to be — so it is
+   replaced with an SVG of the same familiar arrow shape. The thin ink outline
+   is what keeps it visible on the bone bands; pure white on #F4F1EC would
+   vanish. Hotspot sits on the tip at 4 2.
+
+   Interactive elements deliberately keep this same arrow rather than the hand
+   pointer, so the cursor never flips back to the OS black one mid-page. The
+   dot trail swelling on hover is what signals interactivity instead.
+
+   Text fields keep the I-beam — knowing where the caret will land matters more
+   than visual consistency there. */
+:root {
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 20 L8.6 15.4 L11.6 21.6 L14.6 20.2 L11.6 14.2 L17.4 14.2 Z' fill='%23FFFFFF' stroke='%230A1024' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto;
+}
+
+body,
+body a,
+body button,
+body [role="button"],
+body select,
+body summary,
+body label { cursor: var(--cursor-arrow); }
+
+body input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]),
+body textarea { cursor: text; }
+
+/* Touch devices never show a cursor, so the custom one is pure payload. */
+@media (hover: none), (pointer: coarse) {
+  body, body a, body button, body [role="button"],
+  body select, body summary, body label { cursor: auto; }
+}
 
 /* ── Glass card (floating stat cards over imagery) ──────────────── */
 .glass-card {
