@@ -26,25 +26,25 @@ const faqs = [
 function QuestionArt() {
   return (
     <svg width="220" height="200" viewBox="0 0 220 200" fill="none" className="w-full max-w-[220px]">
-      <rect x="30" y="18" width="140" height="120" rx="34" fill="#8b5cf6" />
-      <path d="M74 132h34l-14 26z" fill="#8b5cf6" />
+      <rect x="30" y="18" width="140" height="120" rx="34" fill="#E11D35" />
+      <path d="M74 132h34l-14 26z" fill="#E11D35" />
       <path
         d="M100 52c-13 0-22 8-23 19h15c1-4 4-7 8-7 5 0 8 3 8 7 0 6-9 8-12 15-1 3-1 6-1 9h14c0-3 0-5 1-6 3-6 13-9 13-19 0-11-10-18-23-18z"
         fill="#fff"
       />
       <circle cx="100" cy="112" r="7" fill="#fff" />
-      <circle cx="182" cy="150" r="24" fill="#fff" stroke="#efe6fd" strokeWidth="2" />
-      <g fill="#c4b5fd">
+      <circle cx="182" cy="150" r="24" fill="#fff" stroke="rgba(225,29,53,0.12)" strokeWidth="2" />
+      <g fill="#FF6B7A">
         <circle cx="173" cy="150" r="3" />
         <circle cx="182" cy="150" r="3" />
         <circle cx="191" cy="150" r="3" />
       </g>
-      <g fill="#e63946">
+      <g fill="#E11D35">
         <circle cx="16" cy="60" r="3.5" />
         <circle cx="200" cy="40" r="3" />
         <circle cx="24" cy="150" r="2.5" />
       </g>
-      <g fill="#f59e0b">
+      <g fill="#E11D35">
         <circle cx="206" cy="98" r="3" />
         <circle cx="10" cy="110" r="2.5" />
       </g>
@@ -57,14 +57,14 @@ export function ContactFAQ() {
   const faqsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
       <div className="max-w-[1280px] mx-auto">
-        <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#e63946' }}>
+        <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
           FAQ
         </span>
         <h2
           className="font-display font-extrabold mb-10"
-          style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', letterSpacing: '-0.03em', color: '#0d0d0d' }}
+          style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2rem)', letterSpacing: '-0.03em', color: '#F4F1EC' }}
         >
           Frequently Asked Questions
         </h2>
@@ -72,23 +72,23 @@ export function ContactFAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div ref={faqsRef} className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-4 self-start">
             {faqs.map((f, i) => (
-              <div key={f.q} className="bg-white rounded-2xl h-fit" style={{ border: '1px solid #f0dedd' }}>
+              <div key={f.q} className="bg-surface rounded-2xl h-fit" style={{ border: '1px solid #1E2942' }}>
                 <button
                   type="button"
                   onClick={() => setOpen(open === i ? null : i)}
                   aria-expanded={open === i}
                   className="w-full flex items-center justify-between gap-4 text-left px-5 py-4"
                 >
-                  <span className="font-bold text-[14px]" style={{ color: '#0d0d0d' }}>{f.q}</span>
+                  <span className="font-bold text-[14px]" style={{ color: '#F4F1EC' }}>{f.q}</span>
                   <span
                     className="text-[20px] leading-none shrink-0 transition-transform"
-                    style={{ color: '#8f6f6e', transform: open === i ? 'rotate(45deg)' : 'none' }}
+                    style={{ color: '#5D6884', transform: open === i ? 'rotate(45deg)' : 'none' }}
                   >
                     +
                   </span>
                 </button>
                 {open === i && (
-                  <p className="px-5 pb-5 text-[13px]" style={{ lineHeight: '1.65', color: '#5b403f' }}>{f.a}</p>
+                  <p className="px-5 pb-5 text-[13px]" style={{ lineHeight: '1.65', color: '#9AA5BD' }}>{f.a}</p>
                 )}
               </div>
             ))}

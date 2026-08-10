@@ -6,8 +6,8 @@ const experts = [
   {
     title: 'Experienced Team',
     desc: 'Our experts bring years of experience across multiple industries.',
-    chip: '#fde8ea',
-    color: '#e63946',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -18,22 +18,22 @@ const experts = [
   {
     title: 'Data-Driven Strategies',
     desc: 'We rely on data insights to build strategies that deliver real impact.',
-    chip: '#e8f1fd',
-    color: '#3b82f6',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: <path d="M18 20V10M12 20V4M6 20v-6" />,
   },
   {
     title: 'Growth Focused',
     desc: 'We focus on sustainable growth that scales your business.',
-    chip: '#e3f7ec',
-    color: '#16a34a',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />,
   },
   {
     title: 'Dedicated Support',
     desc: 'Our team is always here to support you at every step.',
-    chip: '#eee9fd',
-    color: '#8b5cf6',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
@@ -48,20 +48,20 @@ export function MeetExperts() {
   const expertsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
       <div className="max-w-[1280px] mx-auto">
         <div ref={headerRef} className="text-center mb-12">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#e63946' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
             Meet Our Experts
           </span>
           <h2
             className="font-display font-extrabold"
-            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#0d0d0d' }}
+            style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em', color: '#F4F1EC' }}
           >
             The Minds Behind Our{' '}
-            <span className="relative inline-block" style={{ color: '#e63946' }}>
+            <span className="relative inline-block" style={{ color: '#E11D35' }}>
               Success
-              <span className="absolute left-0 -bottom-1 w-full h-[3px] rounded-full" style={{ background: '#e63946' }} />
+              <span className="absolute left-0 -bottom-1 w-full h-[3px] rounded-full" style={{ background: '#E11D35' }} />
             </span>
           </h2>
         </div>
@@ -70,7 +70,7 @@ export function MeetExperts() {
           {experts.map(e => (
             <div
               key={e.title}
-              className="bg-white rounded-3xl p-8 text-center transition-transform hover:-translate-y-1"
+              className="bg-surface rounded-3xl p-8 text-center transition-transform hover:-translate-y-1"
               style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.12)' }}
             >
               <span
@@ -81,8 +81,8 @@ export function MeetExperts() {
                   {e.icon}
                 </svg>
               </span>
-              <h3 className="font-bold text-[15px] mb-2" style={{ color: '#0d0d0d' }}>{e.title}</h3>
-              <p className="text-[13px]" style={{ lineHeight: '1.6', color: '#5b403f' }}>{e.desc}</p>
+              <h3 className="font-bold text-[15px] mb-2" style={{ color: '#F4F1EC' }}>{e.title}</h3>
+              <p className="text-[13px]" style={{ lineHeight: '1.6', color: '#9AA5BD' }}>{e.desc}</p>
             </div>
           ))}
         </div>

@@ -3,15 +3,33 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { LazyMotion, domAnimation, m, AnimatePresence } from 'framer-motion'
 
-const ROTATING_WORDS = ['Build.', 'Design.', 'Grow.']
-const COUNTER_DURATION = 2500
-const WORD_CYCLE_DURATION = 833 // ~2500 / 3 so each word shows once
+/**
+ * Entry curtain.
+ *
+ * Counts to 100 over an obsidian field, then splits and lifts off the top to
+ * hand over to the hero. The exit is a curtain rather than a fade because the
+ * hero underneath is a full-bleed image — fading a solid panel over a
+ * photograph just looks like the page is loading badly, whereas a wipe reads
+ * as a reveal.
+ *
+ * Shown once per session via `sessionStorage`. Clear `alvis_preloader_shown`
+ * in DevTools to replay it.
+ *
+ * Skipped entirely under `prefers-reduced-motion`: a 2.5-second animated
+ * overlay between the visitor and the content is precisely the kind of
+ * unsolicited motion that setting opts out of, and it holds back the LCP
+ * element for no benefit.
+ */
+
+const ROTATING_WORDS = ['Strategy.', 'Creative.', 'Growth.']
+const COUNTER_DURATION = 2200
+const WORD_CYCLE_DURATION = Math.round(COUNTER_DURATION / ROTATING_WORDS.length)
 
 function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
-  const [count, setCount]                   = useState(0)
+  const [count, setCount] = useState(0)
   const [currentWordIndex, setCurrentWordIndex] = useState(0)
   const startTimeRef = useRef<number | null>(null)
-  const rafRef       = useRef<number | null>(null)
+  const rafRef = useRef<number | null>(null)
 
   useEffect(() => {
     const animate = (ts: number) => {
@@ -22,7 +40,7 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
       if (progress < 1) {
         rafRef.current = requestAnimationFrame(animate)
       } else {
-        setTimeout(onComplete, 350)
+        setTimeout(onComplete, 260)
       }
     }
 
@@ -36,60 +54,71 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setCurrentWordIndex(prev => (prev + 1) % ROTATING_WORDS.length)
+      setCurrentWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length)
     }, WORD_CYCLE_DURATION)
     return () => clearInterval(id)
   }, [])
 
   return (
     <m.div
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.55, ease: 'easeInOut' }}
+      key="preloader"
       className="fixed inset-0 z-[9999] flex flex-col overflow-hidden"
-      style={{ background: '#0a1b3d' }}
+      exit={{ y: '-100%' }}
+      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      style={{ background: '#070B18' }}
     >
-      {/* Subtle radial ambient glow — top-right */}
+      {/* Ember bloom, top right */}
       <div
-        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none"
+        className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px]"
         style={{
-          background: 'radial-gradient(circle, rgba(230,57,70,0.22) 0%, transparent 65%)',
-          filter: 'blur(60px)',
+          background: 'radial-gradient(circle, rgba(225,29,53,0.26) 0%, transparent 66%)',
+          filter: 'blur(70px)',
         }}
       />
+      {/* Ember leak, bottom left — the same seam motif the sections use */}
+      <div className="ember-leak-l bottom-0 h-[30%] opacity-50" />
 
-      {/* Top-left brand */}
       <m.div
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut', delay: 0.1 }}
-        className="absolute top-8 left-8 md:top-12 md:left-12"
+        className="absolute left-8 top-8 md:left-12 md:top-12"
       >
-        <span className="block font-display font-bold text-white text-[15px] tracking-[0.22em] uppercase">
+        <img
+          src="/images/alvis-mark.png"
+          alt=""
+          aria-hidden="true"
+          className="mb-3 h-9 w-auto"
+          decoding="async"
+        />
+        <span
+          className="block font-display text-[14px] font-bold uppercase tracking-[0.24em]"
+          style={{ color: '#F4F1EC' }}
+        >
           Alvis
         </span>
         <span
-          className="block mt-1 text-[10px] tracking-[0.38em] uppercase font-display"
-          style={{ color: 'rgba(255,255,255,0.45)' }}
+          className="mt-1 block font-mono text-[9px] uppercase tracking-[0.36em]"
+          style={{ color: '#5D6884' }}
         >
           Marketing Agency
         </span>
       </m.div>
 
-      {/* Center: rotating words */}
-      <div className="flex-1 flex items-center justify-center select-none">
+      <div className="flex flex-1 select-none items-center justify-center px-6">
         <AnimatePresence mode="wait">
           <m.span
             key={currentWordIndex}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -28 }}
-            transition={{ duration: 0.32, ease: 'easeOut' }}
-            className="font-display font-bold text-white"
+            exit={{ opacity: 0, y: -26 }}
+            transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display font-extrabold uppercase"
             style={{
-              fontSize: 'clamp(3.5rem, 11vw, 8rem)',
-              letterSpacing: '-0.025em',
+              fontSize: 'clamp(2.75rem, 10vw, 7rem)',
+              letterSpacing: '-0.04em',
               lineHeight: 1,
+              color: '#F4F1EC',
             }}
           >
             {ROTATING_WORDS[currentWordIndex]}
@@ -97,35 +126,33 @@ function LoadingOverlay({ onComplete }: { onComplete: () => void }) {
         </AnimatePresence>
       </div>
 
-      {/* Bottom-right: counter */}
-      <div className="absolute bottom-10 right-8 md:bottom-14 md:right-12 select-none">
+      <div className="absolute bottom-10 right-8 select-none md:bottom-14 md:right-12">
         <m.span
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.15 }}
-          className="font-display font-bold tabular-nums"
+          className="font-display font-extrabold tabular-nums"
           style={{
-            fontSize: 'clamp(5rem, 14vw, 10rem)',
-            letterSpacing: '-0.05em',
+            fontSize: 'clamp(4.5rem, 13vw, 9rem)',
+            letterSpacing: '-0.06em',
             lineHeight: 1,
-            color: 'rgba(255,255,255,0.88)',
+            color: 'rgba(244,241,236,0.9)',
           }}
         >
           {String(count).padStart(3, '0')}
         </m.span>
       </div>
 
-      {/* Bottom progress bar */}
       <div
         className="absolute bottom-0 left-0 right-0 h-[2px]"
-        style={{ background: 'rgba(255,255,255,0.06)' }}
+        style={{ background: 'rgba(244,241,236,0.07)' }}
       >
         <m.div
           className="h-full"
           style={{
             transformOrigin: 'left',
-            background: '#e63946',
-            boxShadow: '0 0 14px rgba(230,57,70,0.70)',
+            background: '#E11D35',
+            boxShadow: '0 0 16px rgba(225,29,53,0.75)',
           }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: count / 100 }}
@@ -140,13 +167,18 @@ export function Preloader() {
   const [show, setShow] = useState(false)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (!sessionStorage.getItem('alvis_preloader_shown')) {
       setShow(true)
+      // Hold the page still while the curtain is up, otherwise a stray scroll
+      // lands the visitor mid-page the moment it lifts.
+      document.documentElement.style.overflow = 'hidden'
     }
   }, [])
 
   const handleComplete = useCallback(() => {
     sessionStorage.setItem('alvis_preloader_shown', '1')
+    document.documentElement.style.overflow = ''
     setShow(false)
   }, [])
 

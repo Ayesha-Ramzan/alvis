@@ -7,15 +7,15 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    chip: '#fde8ea',
-    color: '#e63946',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4" />,
   },
   {
     value: companyStats.clientSatisfaction,
     label: 'Client Satisfaction',
-    chip: '#fdf0dd',
-    color: '#f59e0b',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -26,8 +26,8 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    chip: '#e8f1fd',
-    color: '#3b82f6',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -38,8 +38,8 @@ const stats = [
   {
     value: companyStats.teamExperts,
     label: 'Experts in Team',
-    chip: '#eee9fd',
-    color: '#8b5cf6',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -55,23 +55,23 @@ export function ImpactNumbers() {
   const statsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-24" style={{ background: '#fff8f7' }}>
-      <div className="max-w-[1280px] mx-auto rounded-3xl py-16 px-6 md:px-12" style={{ background: '#0a1b3d' }}>
+    <section className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
+      <div className="max-w-[1280px] mx-auto rounded-3xl py-16 px-6 md:px-12" style={{ background: '#0C1223' }}>
         <div ref={headerRef} className="text-center mb-14">
-          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#e63946' }}>
+          <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
             Our Impact
           </span>
           <h2
             className="font-display font-extrabold text-white"
             style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}
           >
-            Our Impact in <span style={{ color: '#e63946' }}>Numbers</span>
+            Our Impact in <span style={{ color: '#E11D35' }}>Numbers</span>
           </h2>
         </div>
 
         <div ref={statsRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {stats.map(s => (
-            <div key={s.label} className="relative bg-white rounded-2xl pt-12 pb-8 px-6 mt-6 text-center">
+            <div key={s.label} className="relative bg-surface rounded-2xl pt-12 pb-8 px-6 mt-6 text-center">
               <span
                 className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full flex items-center justify-center"
                 style={{ background: s.chip, color: s.color, boxShadow: '0 6px 16px -8px rgba(0,0,0,0.25)' }}
@@ -80,10 +80,10 @@ export function ImpactNumbers() {
                   {s.icon}
                 </svg>
               </span>
-              <div className="font-display font-extrabold mb-1" style={{ fontSize: '38px', letterSpacing: '-0.03em', color: '#0d0d0d' }}>
+              <div className="font-display font-extrabold mb-1" style={{ fontSize: '38px', letterSpacing: '-0.03em', color: '#F4F1EC' }}>
                 {s.value}
               </div>
-              <div className="text-[13px]" style={{ color: '#8f6f6e' }}>{s.label}</div>
+              <div className="text-[13px]" style={{ color: '#5D6884' }}>{s.label}</div>
             </div>
           ))}
         </div>

@@ -3,7 +3,8 @@ import { jakartaSans, inter, dmMono } from '@/lib/fonts'
 import { Header }         from '@/components/layout/Header'
 import { Footer }         from '@/components/layout/Footer'
 import { CustomCursor }   from '@/components/ui/CustomCursor'
-import { GSAPProvider }   from '@/components/animations/GSAPProvider'
+import { GrainOverlay }   from '@/components/ui/GrainOverlay'
+import { SmoothScroll }   from '@/components/animations/SmoothScroll'
 import { PageTransition } from '@/components/animations/PageTransition'
 import { Preloader }      from '@/components/ui/Preloader'
 import { VoiceAgent }     from '@/components/ui/VoiceAgent'
@@ -139,7 +140,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
 
-        <GSAPProvider>
+        <SmoothScroll>
           <CustomCursor />
           <Header />
           <main id="main-content">
@@ -149,7 +150,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <VoiceAgent />
-        </GSAPProvider>
+        </SmoothScroll>
+
+        {/* Above the content, below the cursor and the voice widget. */}
+        <GrainOverlay />
       </body>
     </html>
   )

@@ -7,8 +7,8 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    chip: '#e8f1fd',
-    color: '#3b82f6',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <circle cx="12" cy="8" r="5" />
@@ -19,8 +19,8 @@ const stats = [
   {
     value: companyStats.happyClients,
     label: 'Happy Clients',
-    chip: '#fde8ea',
-    color: '#e63946',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <circle cx="12" cy="12" r="10" />
@@ -31,8 +31,8 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    chip: '#e3f5f3',
-    color: '#14a89b',
+    chip: 'rgba(225,29,53,0.12)',
+    color: '#E11D35',
     icon: (
       <>
         <rect x="2" y="7" width="20" height="14" rx="2" />
@@ -46,9 +46,9 @@ export function WhoWeAre() {
   const statsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-24" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
       <div
-        className="max-w-[1280px] mx-auto bg-white rounded-3xl p-6 md:p-8"
+        className="max-w-[1280px] mx-auto bg-surface rounded-3xl p-6 md:p-8"
         style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.12)' }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -62,18 +62,18 @@ export function WhoWeAre() {
           />
 
           <div>
-            <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-4" style={{ color: '#e63946' }}>
+            <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-4" style={{ color: '#E11D35' }}>
               Our Story
             </span>
 
             <h2
               className="font-display font-extrabold mb-5"
-              style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)', lineHeight: '1.15', letterSpacing: '-0.03em', color: '#0d0d0d' }}
+              style={{ fontSize: 'clamp(1.9rem, 3vw, 2.5rem)', lineHeight: '1.15', letterSpacing: '-0.03em', color: '#F4F1EC' }}
             >
-              Who <span style={{ color: '#e63946' }}>We Are</span>
+              Who <span style={{ color: '#E11D35' }}>We Are</span>
             </h2>
 
-            <p className="mb-8" style={{ fontSize: '16px', lineHeight: '1.65', color: '#5b403f' }}>
+            <p className="mb-8" style={{ fontSize: '16px', lineHeight: '1.65', color: '#9AA5BD' }}>
               Alvis is a results-driven digital marketing agency committed to helping businesses grow online.
               We combine creativity, data and technology to build strategies that deliver real, measurable results.
             </p>
@@ -83,7 +83,7 @@ export function WhoWeAre() {
                 <div
                   key={s.label}
                   className="flex items-center gap-3 rounded-2xl p-3"
-                  style={{ background: '#fffbfb', border: '1px solid #f8e0df' }}
+                  style={{ background: '#121A2E', border: '1px solid #1E2942' }}
                 >
                   <span
                     className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
@@ -94,8 +94,8 @@ export function WhoWeAre() {
                     </svg>
                   </span>
                   <span>
-                    <span className="block font-display font-extrabold text-[18px]" style={{ color: '#0d0d0d' }}>{s.value}</span>
-                    <span className="block text-[12px]" style={{ color: '#8f6f6e' }}>{s.label}</span>
+                    <span className="block font-display font-extrabold text-[18px]" style={{ color: '#F4F1EC' }}>{s.value}</span>
+                    <span className="block text-[12px]" style={{ color: '#5D6884' }}>{s.label}</span>
                   </span>
                 </div>
               ))}

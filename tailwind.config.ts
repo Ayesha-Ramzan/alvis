@@ -9,70 +9,81 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // ── Original design tokens (CSS-var based, used by non-home pages) ──
+        // ── Core tokens (CSS-var based) ──────────────────────────────────
+        // Every page reads the theme through these. Repointing the vars in
+        // styles/globals.css :root reskins the whole site in one move — which
+        // is exactly how the Obsidian & Ember migration was done.
         bg:            'var(--color-bg)',
+        'bg-raised':   'var(--color-bg-raised)',
         surface:       'var(--color-surface)',
+        'surface-2':   'var(--color-surface-2)',
         subtle:        'var(--color-subtle)',
         text:          'var(--color-text)',
         'text-muted':  'var(--color-text-muted)',
         'text-faint':  'var(--color-text-faint)',
         accent:        'var(--color-accent)',
         'accent-dark': 'var(--color-accent-dark)',
+        'accent-bright':'var(--color-accent-bright)',
         'accent-soft': 'var(--color-accent-soft)',
+        'accent-glow': 'var(--color-accent-glow)',
         border:        'var(--color-border)',
         'border-dark': 'var(--color-border-dark)',
         success:       'var(--color-success)',
         error:         'var(--color-error)',
 
-        // ── Stitch homepage red theme (hardcoded hex) ──
-        'primary':                   '#b7102a',
+        // ── Bone: the light editorial bands ──────────────────────────────
+        bone:            'var(--color-bone)',
+        'bone-surface':  'var(--color-bone-surface)',
+        'bone-subtle':   'var(--color-bone-subtle)',
+        'bone-border':   'var(--color-bone-border)',
+        ink:             'var(--color-ink)',
+        'ink-muted':     'var(--color-ink-muted)',
+
+        // ── Obsidian & Ember, literal ────────────────────────────────────
+        // Section files that pin exact hex inline (the design is fixed per
+        // section) can also reach these by name.
+        obsidian:       '#070B18',
+        'obsidian-2':   '#0C1223',
+        ember:          '#E11D35',
+        'ember-deep':   '#B7102A',
+        'ember-bright': '#FF3B4E',
+
+        // ── Material-style aliases kept alive for already-ported sections ─
+        'primary':                   'var(--color-accent)',
         'on-primary':                '#ffffff',
-        'primary-container':         '#db313f',
-        'primary-fixed':             '#ffdad8',
-        'primary-fixed-dim':         '#ffb3b1',
-        'on-primary-fixed':          '#410007',
-        'on-primary-fixed-variant':  '#92001c',
-        'secondary':                 '#485f84',
-        'on-secondary':              '#ffffff',
-        'secondary-container':       '#bbd3fd',
-        'secondary-fixed':           '#d5e3ff',
-        'secondary-fixed-dim':       '#b0c7f1',
-        'on-secondary-fixed':        '#001b3c',
-        'on-secondary-fixed-variant':'#30476a',
-        'on-secondary-container':    '#445a7f',
-        'tertiary':                  '#286182',
-        'on-tertiary':               '#ffffff',
-        'tertiary-container':        '#447a9c',
-        'tertiary-fixed':            '#c7e7ff',
-        'tertiary-fixed-dim':        '#98cdf2',
-        'on-tertiary-fixed':         '#001e2e',
-        'on-tertiary-fixed-variant': '#064c6b',
-        'on-tertiary-container':     '#fcfcff',
-        'background':                '#fff8f7',
-        'on-background':             '#271717',
-        'surface-dim':               '#f1d3d2',
-        'surface-bright':            '#fff8f7',
-        'surface-container-lowest':  '#ffffff',
-        'surface-container-low':     '#fff0ef',
-        'surface-container':         '#ffe9e8',
-        'surface-container-high':    '#ffe1e0',
-        'surface-container-highest': '#f9dcda',
-        'surface-variant':           '#f9dcda',
-        'on-surface':                '#271717',
-        'on-surface-variant':        '#5b403f',
-        'outline':                   '#8f6f6e',
-        'outline-variant':           '#e4bebc',
-        'inverse-surface':           '#3e2c2b',
-        'inverse-on-surface':        '#ffedeb',
-        'inverse-primary':           '#ffb3b1',
-        'on-error-container':        '#93000a',
-        'error-container':           '#ffdad6',
-        'surface-tint':              '#bb152c',
+        'primary-container':         'var(--color-accent-dark)',
+        'secondary':                 'var(--color-text)',
+        'on-secondary':              'var(--color-bg)',
+        'tertiary':                  'var(--color-accent-dark)',
+        'background':                'var(--color-bg)',
+        'on-background':             'var(--color-text)',
+        'surface-dim':               '#0A0F1C',
+        'surface-bright':            'var(--color-surface-2)',
+        'surface-container-lowest':  '#05080F',
+        'surface-container-low':     'var(--color-subtle)',
+        'surface-container':         'var(--color-surface)',
+        'surface-container-high':    'var(--color-surface-2)',
+        'surface-container-highest': '#1E2942',
+        'surface-variant':           'var(--color-surface)',
+        'on-surface':                'var(--color-text)',
+        'on-surface-variant':        'var(--color-text-muted)',
+        'outline':                   'var(--color-text-faint)',
+        'outline-variant':           'var(--color-border)',
+        'inverse-surface':           'var(--color-bone)',
+        'inverse-on-surface':        'var(--color-ink)',
+        'inverse-primary':           'var(--color-accent-bright)',
+        'error-container':           'rgba(239,68,68,0.14)',
+        'on-error-container':        '#FCA5A5',
+        'surface-tint':              'var(--color-accent)',
         'data-blue':                 '#00B4FF',
         'soft-teal':                 '#77C1C1',
-        'alvis-red':                 '#e63946',
-        'border-glass':              'rgba(255,255,255,0.2)',
-        'surface-glass':             'rgba(255,255,255,0.7)',
+        'alvis-red':                 'var(--color-accent)',
+        'border-glass':              'rgba(244,241,236,0.10)',
+        'surface-glass':             'rgba(18,26,46,0.62)',
+      },
+      transitionTimingFunction: {
+        expo:  'cubic-bezier(0.16, 1, 0.3, 1)',
+        power: 'cubic-bezier(0.33, 1, 0.68, 1)',
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
@@ -87,6 +98,13 @@ const config: Config = {
         'body-md':     ['var(--font-body)', 'sans-serif'],
       },
       fontSize: {
+        // The hero headline. Uppercase, tight, and big enough to be the only
+        // thing on screen that matters.
+        // Sized so the full hero composition — eyebrow, headline, copy, CTAs
+        // and the slide rail — still fits inside 100svh on a 900px-tall laptop.
+        // Any bigger and the social proof falls below the fold, which is the
+        // one thing the research says must stay in the first viewport.
+        'display-3xl': ['clamp(2.35rem, 5vw, 4.5rem)', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
         'display-2xl': ['clamp(3rem, 8vw, 6rem)',     { lineHeight: '1.0',  letterSpacing: '-0.03em' }],
         'display-xl':  ['clamp(2.5rem, 6vw, 4.5rem)', { lineHeight: '1.05', letterSpacing: '-0.025em' }],
         'display-lg':  ['clamp(2rem, 4vw, 3.5rem)',   { lineHeight: '1.1',  letterSpacing: '-0.02em' }],

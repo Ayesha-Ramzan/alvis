@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
-import { Hero }             from '@/components/sections/home/Hero'
-import { ServicesBento }    from '@/components/sections/home/ServicesBento'
-import { ProcessCascading } from '@/components/sections/home/ProcessCascading'
+import { HeroCinematic }    from '@/components/sections/home/HeroCinematic'
+import { ServicesTicker }   from '@/components/sections/home/ServicesTicker'
+import { ServicesShowcase } from '@/components/sections/home/ServicesShowcase'
+import { Manifesto }        from '@/components/sections/home/Manifesto'
+import { ProcessTimeline }  from '@/components/sections/home/ProcessTimeline'
 import { PortfolioPreview } from '@/components/sections/home/PortfolioPreview'
 import { Testimonials }     from '@/components/sections/home/Testimonials'
 import { StatsCounter }     from '@/components/sections/home/StatsCounter'
@@ -25,9 +27,14 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <ServicesBento />
-      <ProcessCascading />
+      {/* Dark → ember → dark → bone → dark → dark → bone → dark → dark.
+          The bone bands are load-bearing: an unbroken dark slab is exhausting
+          to scroll and reads cheap, however good the palette is. */}
+      <HeroCinematic />
+      <ServicesTicker />
+      <ServicesShowcase />
+      <Manifesto />
+      <ProcessTimeline />
       <PortfolioPreview />
       <Testimonials />
       <StatsCounter />

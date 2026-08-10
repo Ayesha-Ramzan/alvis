@@ -52,9 +52,9 @@ const socials = [
 ]
 
 const inputStyle: React.CSSProperties = {
-  border: '1px solid #f0dedd',
-  color: '#271717',
-  background: '#fffdfc',
+  border: '1px solid #1E2942',
+  color: '#F4F1EC',
+  background: '#121A2E',
 }
 
 function Field({
@@ -73,11 +73,11 @@ function Field({
         id={id}
         type={type}
         placeholder={placeholder}
-        className="w-full rounded-xl px-5 py-4 text-[14px] outline-none transition-colors focus:border-[#e63946]"
-        style={{ ...inputStyle, borderColor: error ? '#e63946' : '#f0dedd' }}
+        className="w-full rounded-xl px-5 py-4 text-[14px] outline-none transition-colors focus:border-[#E11D35]"
+        style={{ ...inputStyle, borderColor: error ? '#E11D35' : '#1E2942' }}
         {...register}
       />
-      {error && <p className="text-[12px] mt-1.5" style={{ color: '#e63946' }}>{error}</p>}
+      {error && <p className="text-[12px] mt-1.5" style={{ color: '#E11D35' }}>{error}</p>}
     </div>
   )
 }
@@ -108,32 +108,32 @@ export function ContactMain() {
   }
 
   return (
-    <section className="px-5 md:px-8 pb-16" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-16" style={{ background: '#070B18' }}>
       <div ref={mainRef} className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
 
         {/* Get In Touch */}
         <div
-          className="lg:col-span-4 bg-white rounded-3xl p-8"
+          className="lg:col-span-4 bg-surface rounded-3xl p-8"
           style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.12)' }}
         >
-          <h2 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0d0d0d' }}>Get In Touch</h2>
-          <span className="block w-10 h-[3px] rounded-full mb-8" style={{ background: '#e63946' }} />
+          <h2 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#F4F1EC' }}>Get In Touch</h2>
+          <span className="block w-10 h-[3px] rounded-full mb-8" style={{ background: '#E11D35' }} />
 
           <ul className="space-y-6 mb-8">
             {details.map(d => (
               <li key={d.title} className="flex items-start gap-4">
-                <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#fde8ea', color: '#e63946' }}>
+                <span className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(225,29,53,0.12)', color: '#E11D35' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     {d.icon}
                   </svg>
                 </span>
                 <span>
-                  <span className="block font-bold text-[14px] mb-1" style={{ color: '#0d0d0d' }}>{d.title}</span>
+                  <span className="block font-bold text-[14px] mb-1" style={{ color: '#F4F1EC' }}>{d.title}</span>
                   <a
                     href={d.href}
                     {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="transition-colors hover:text-[#e63946]"
-                    style={{ color: '#5b403f' }}
+                    className="transition-colors hover:text-[#E11D35]"
+                    style={{ color: '#9AA5BD' }}
                   >
                     {d.lines.map(l => (
                       <span key={l} className="block text-[13px]" style={{ lineHeight: '1.5' }}>{l}</span>
@@ -144,7 +144,7 @@ export function ContactMain() {
             ))}
           </ul>
 
-          <p className="font-bold text-[13px] mb-4" style={{ color: '#0d0d0d' }}>Follow Us</p>
+          <p className="font-bold text-[13px] mb-4" style={{ color: '#F4F1EC' }}>Follow Us</p>
           <div className="flex items-center gap-3">
             {socials.map(s => (
               <a
@@ -154,7 +154,7 @@ export function ContactMain() {
                 rel="noopener noreferrer"
                 aria-label={s.label}
                 className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform hover:-translate-y-0.5"
-                style={{ border: '1px solid #f0dedd', color: s.color }}
+                style={{ border: '1px solid #1E2942', color: s.color }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d={s.path} />
@@ -166,21 +166,21 @@ export function ContactMain() {
 
         {/* Send Us a Message */}
         <div
-          className="lg:col-span-8 bg-white rounded-3xl p-8"
+          className="lg:col-span-8 bg-surface rounded-3xl p-8"
           style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.12)' }}
         >
-          <h2 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0d0d0d' }}>Send Us a Message</h2>
-          <span className="block w-10 h-[3px] rounded-full mb-8" style={{ background: '#e63946' }} />
+          <h2 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#F4F1EC' }}>Send Us a Message</h2>
+          <span className="block w-10 h-[3px] rounded-full mb-8" style={{ background: '#E11D35' }} />
 
           {submitted ? (
             <div className="text-center py-16">
-              <span className="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style={{ background: '#e3f7ec' }}>
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <span className="w-16 h-16 rounded-full mx-auto mb-5 flex items-center justify-center" style={{ background: 'rgba(225,29,53,0.12)' }}>
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E11D35" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </span>
-              <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#0d0d0d' }}>Message Sent!</h3>
-              <p className="text-[14px]" style={{ color: '#5b403f' }}>
+              <h3 className="font-display font-extrabold text-[22px] mb-2" style={{ color: '#F4F1EC' }}>Message Sent!</h3>
+              <p className="text-[14px]" style={{ color: '#9AA5BD' }}>
                 We&apos;ve received your message and will reply within 24 hours.
               </p>
             </div>
@@ -202,18 +202,18 @@ export function ContactMain() {
                   id="message"
                   rows={6}
                   placeholder="Your Message"
-                  className="w-full rounded-xl px-5 py-4 text-[14px] outline-none resize-none transition-colors focus:border-[#e63946]"
-                  style={{ ...inputStyle, borderColor: errors.message ? '#e63946' : '#f0dedd' }}
+                  className="w-full rounded-xl px-5 py-4 text-[14px] outline-none resize-none transition-colors focus:border-[#E11D35]"
+                  style={{ ...inputStyle, borderColor: errors.message ? '#E11D35' : '#1E2942' }}
                   {...register('message')}
                 />
-                {errors.message && <p className="text-[12px] mt-1.5" style={{ color: '#e63946' }}>{errors.message.message}</p>}
+                {errors.message && <p className="text-[12px] mt-1.5" style={{ color: '#E11D35' }}>{errors.message.message}</p>}
               </div>
 
               {/* Honeypot — invisible to users, bots fill it */}
               <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" {...register('_gotcha')} />
 
               {apiError && (
-                <p className="rounded-xl p-4 text-[13px]" style={{ background: '#fde8ea', color: '#b7102a' }}>
+                <p className="rounded-xl p-4 text-[13px]" style={{ background: 'rgba(225,29,53,0.12)', color: '#b7102a' }}>
                   Something went wrong. Please try again or email us at{' '}
                   <a href={`mailto:${contactEmail}`} className="font-bold underline">{contactEmail}</a>.
                 </p>
@@ -223,7 +223,7 @@ export function ContactMain() {
                 type="submit"
                 disabled={isSubmitting}
                 className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-8 pr-2 py-2 transition-transform hover:scale-[1.02] disabled:opacity-60"
-                style={{ background: '#e63946', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
+                style={{ background: '#E11D35', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.45)' }}
               >
                 {isSubmitting ? 'Sending…' : 'Send Message'}
                 <span className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.22)' }}>

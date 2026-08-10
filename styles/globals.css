@@ -2,55 +2,80 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Design tokens ─────────────────────────────────────────────── */
+/* ── Design tokens — "Obsidian & Ember" ────────────────────────────
+   Midnight navy ground + a single crimson chroma, both taken straight
+   from the Alvis logo mark. Everything else is a warm neutral. The
+   restraint is the point: one accent colour is what separates a luxury
+   dark theme from a generic dark template.
+
+   These names are load-bearing. Every `text-accent` / `bg-accent` /
+   `border-border` consumer across all six pages reads them through
+   tailwind.config.ts, so retheming happens here and nowhere else. */
 :root {
-  --color-bg:          #fff8f7;
-  --color-surface:     #FFFFFF;
-  --color-subtle:      #fdeeed;
-  --color-text:        #0D0D0D;
-  --color-text-muted:  #5b403f;
-  --color-text-faint:  #8f6f6e;
-  --color-accent:      #e63946;
-  --color-accent-dark: #b7102a;
-  --color-accent-soft: #fde8ea;
-  --color-border:      #f3dedd;
-  --color-border-dark: #e4bebc;
+  /* Grounds — the dark stack */
+  --color-bg:          #070B18;  /* deep ground */
+  --color-bg-raised:   #0C1223;  /* section alternation */
+  --color-surface:     #121A2E;  /* cards, panels */
+  --color-surface-2:   #182138;  /* hover / raised surface */
+  --color-subtle:      #0F1626;  /* faint inset fill */
+
+  /* Bone — the light editorial bands */
+  --color-bone:        #F4F1EC;
+  --color-bone-surface:#FFFFFF;
+  --color-bone-subtle: #EAE5DD;
+  --color-bone-border: #DED7CC;
+  --color-ink:         #0A1024;  /* text on bone */
+  --color-ink-muted:   #4A5468;
+
+  /* Type on dark */
+  --color-text:        #F4F1EC;
+  --color-text-muted:  #9AA5BD;
+  --color-text-faint:  #5D6884;
+
+  /* Ember — the only chroma */
+  --color-accent:      #E11D35;
+  --color-accent-dark: #B7102A;
+  --color-accent-bright:#FF3B4E;
+  --color-accent-soft: rgba(225, 29, 53, 0.12);
+  --color-accent-glow: rgba(225, 29, 53, 0.18);
+
+  /* Hairlines */
+  --color-border:      #1E2942;
+  --color-border-dark: #2A3654;
+
   --color-success:     #10B981;
   --color-error:       #EF4444;
+
+  /* Motion — one ease, one voice */
+  --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-micro:  200ms;
+  --dur-reveal: 700ms;
+  --dur-hero:   1100ms;
+
   --font-display:      'Plus Jakarta Sans', sans-serif;
   --font-body:         'Inter', sans-serif;
   --font-mono:         'DM Mono', monospace;
 }
 
-/* ── Homepage animations ────────────────────────────────────────── */
-@keyframes hero-float {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-20px); }
-}
+/* ── Logo rail ──────────────────────────────────────────────────── */
+/* Used by the about-page brand rails. The homepage marquee runs on the
+   `.marquee-track` utility further down instead. */
 @keyframes logo-scroll {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
 
-/* ── Process section: absolute zigzag layout (desktop only) ─────── */
-/* Cards and the SVG connector overlay share the same percentage/px
-   coordinate space, so they stay aligned. Mobile keeps normal flow. */
-@media (min-width: 1024px) {
-  .process-steps { height: var(--steps-h); }
-  .process-step {
-    position: absolute;
-    top:   var(--step-top);
-    left:  var(--step-left);
-    width: var(--step-width);
-  }
-}
-
 /* ── Base reset ─────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Lenis drives scrolling itself — native smooth scrolling fights it and
+   produces a double-eased, rubbery feel. It is re-enabled below for the
+   reduced-motion case, where Lenis never mounts. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -71,6 +96,16 @@ body {
   -moz-osx-font-smoothing:  grayscale;
   overflow-x:               hidden;
 }
+
+/* Selection picks up the ember rather than the browser's blue. */
+::selection { background: var(--color-accent); color: #fff; }
+
+/* Scrollbar, dark. Firefox first, then WebKit. */
+* { scrollbar-color: var(--color-border-dark) transparent; }
+::-webkit-scrollbar       { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border-dark); border-radius: 999px; border: 3px solid var(--color-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dark); }
 
 h1, h2, h3, h4, h5, h6 {
   font-family:    var(--font-display);
@@ -96,47 +131,137 @@ img, video { max-width: 100%; display: block; }
   -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   OBSIDIAN & EMBER — the shared texture layer
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Film grain ────────────────────────────────────────────────────
+   A flat dark ground reads as unpainted CSS. A few percent of animated
+   noise over the whole page is the cheapest thing that makes it read as
+   a graded image instead. Fixed, non-interactive, and it sits above the
+   content but below the cursor and the voice widget. */
+.grain {
+  position: fixed;
+  inset: -150%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: var(--grain-src);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  will-change: transform;
+  animation: grain-shift 700ms steps(1) infinite;
+}
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-3%, -2%); }
+  40%  { transform: translate(2%, -4%); }
+  60%  { transform: translate(-1%, 3%); }
+  80%  { transform: translate(3%, 1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Ember light-leaks ─────────────────────────────────────────────
+   Crimson wedges bleeding in from the page edges at section seams.
+   Pure CSS, no assets. Put them on a `position: relative` section with
+   `overflow: hidden`. */
+.ember-leak-l,
+.ember-leak-r {
+  position: absolute;
+  pointer-events: none;
+  width: clamp(180px, 26vw, 420px);
+  height: clamp(120px, 16vw, 260px);
+  background: linear-gradient(115deg, var(--color-accent) 0%, rgba(225, 29, 53, 0) 62%);
+  filter: blur(2px);
+}
+.ember-leak-l { left: 0;  clip-path: polygon(0 0, 100% 0, 0 100%); }
+.ember-leak-r { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%);
+                background: linear-gradient(295deg, var(--color-accent) 0%, rgba(225, 29, 53, 0) 62%); }
+
+/* Soft radial ember bloom — for CTA panels and behind oversized numerals. */
+.ember-bloom {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, transparent 68%);
+  filter: blur(40px);
+}
+
+/* ── Masked reveal ─────────────────────────────────────────────────
+   The house reveal. Content slides up from inside a clipped box rather
+   than fading in — a mask reads as craft, an opacity fade reads as the
+   framework default. Driven by GSAP/IntersectionObserver, but the CSS
+   fallback below guarantees content is visible if neither ever runs. */
+.mask-line { display: block; overflow: hidden; }
+.mask-line > * { display: block; will-change: transform; }
+
+/* ── Marquee ───────────────────────────────────────────────────────
+   Two identical tracks translated -50% give a seamless loop. */
+@keyframes marquee-x {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 40s) linear infinite;
+  animation-direction: var(--marquee-direction, normal);
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image:         linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-hover-pause:hover .marquee-track { animation-play-state: paused; }
+
+/* ── Hairline rules ────────────────────────────────────────────────
+   The services rows and footer columns are separated by these, not by
+   card borders. */
+.rule-t { border-top: 1px solid var(--color-border); }
+.rule-b { border-bottom: 1px solid var(--color-border); }
+
+/* ── Ember underline, drawn left-to-right on hover ────────────────── */
+.link-underline {
+  position: relative;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 380ms var(--ease-expo);
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+/* ── Slide progress bar (hero rail) ────────────────────────────────
+   The fill is width-animated by the slider's own timer so it always
+   matches the real dwell, rather than a hardcoded CSS duration. */
+.slide-bar      { position: relative; height: 2px; background: rgba(244, 241, 236, 0.18); overflow: hidden; }
+.slide-bar-fill { position: absolute; inset: 0 auto 0 0; background: var(--color-accent); width: 0; }
+
+/* ── Ken Burns ─────────────────────────────────────────────────────
+   Applied to hero slide images so the frame is never truly static. */
+@keyframes ken-burns {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(0, -1.2%, 0); }
+}
+.ken-burns { animation: ken-burns var(--kb-duration, 7s) var(--ease-power) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain        { animation: none; }
+  .marquee-track{ animation: none; }
+  .ken-burns    { animation: none; transform: scale(1.02); }
+}
+
 /* Hide native cursor when custom cursor is active */
 body.has-custom-cursor,
 body.has-custom-cursor * { cursor: none !important; }
 
-/* ── Glass card (hero floating cards) ───────────────────────────── */
+/* ── Glass card (floating stat cards over imagery) ──────────────── */
 .glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(18, 26, 46, 0.62);
+  border: 1px solid rgba(244, 241, 236, 0.1);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
-/* ── Portfolio card 3D mockup collage ───────────────────────────── */
-.perspective-container { perspective: 1000px; }
-.tilt-card-primary {
-  transform: rotateY(-15deg) rotateX(5deg) scale(1.05);
-  box-shadow: -20px 20px 60px rgba(0, 74, 198, 0.15);
-}
-.tilt-card-secondary {
-  transform: rotateY(15deg) rotateX(2deg) translateZ(-50px) scale(0.9);
-  box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.05);
-}
-
-/* ── Testimonials masonry grid ──────────────────────────────────── */
-.masonry-grid { column-count: 1; column-gap: 24px; }
-@media (min-width: 768px) { .masonry-grid { column-count: 2; } }
-@media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
-.masonry-item { break-inside: avoid; margin-bottom: 24px; }
-.custom-shadow { box-shadow: 0 10px 40px -10px rgba(37, 99, 235, 0.12); }
-.speech-bubble { position: relative; }
-.speech-bubble::after {
-  content: '';
-  position: absolute;
-  bottom: -15px;
-  left: 40px;
-  width: 0;
-  height: 0;
-  border-left: 15px solid transparent;
-  border-right: 15px solid transparent;
-  border-top: 15px solid #ffffff;
-  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.05));
-}
 
 /* ── Hero CSS animations (no JS dependency) ─────────────────────── */
 @keyframes hero-fade-up {
@@ -155,16 +280,6 @@ body.has-custom-cursor * { cursor: none !important; }
 
 .hero-anim-fade {
   animation: hero-fade-in 0.5s ease-out both;
-}
-
-/* ── Animation visibility fallback ──────────────────────────────── */
-/* If JS animations (Framer Motion / GSAP) fail or stall, this class
-   is added to <html> by layout.tsx after 4s to force all content visible */
-html.anim-fallback * {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: opacity 0.4s ease, transform 0.4s ease !important;
-  animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -222,9 +337,9 @@ img {
 
 :root {
   --va-spring: cubic-bezier(0.32, 0.72, 0, 1);          /* iOS sheet curve */
-  --va-sep: rgba(60, 60, 67, 0.14);                     /* iOS separator */
-  --va-fill: rgba(120, 120, 128, 0.12);                 /* iOS secondary fill */
-  --va-fill-strong: rgba(120, 120, 128, 0.2);
+  --va-sep: rgba(244, 241, 236, 0.12);                  /* hairline separator */
+  --va-fill: rgba(244, 241, 236, 0.08);                 /* secondary fill */
+  --va-fill-strong: rgba(244, 241, 236, 0.16);
 }
 
 /* ---------------------------------------------------------------- launcher */
@@ -232,16 +347,16 @@ img {
   right: clamp(16px, 4vw, 28px);
   bottom: clamp(16px, 4vw, 28px);
   padding: 9px 18px 9px 9px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(12, 18, 35, 0.82);
   -webkit-backdrop-filter: blur(28px) saturate(180%);
   backdrop-filter: blur(28px) saturate(180%);
-  border: 0.5px solid rgba(255, 255, 255, 0.9);
+  border: 0.5px solid rgba(244, 241, 236, 0.16);
   box-shadow:
-    0 12px 32px -8px rgba(28, 20, 20, 0.22),
-    0 2px 8px rgba(28, 20, 20, 0.06);
+    0 16px 40px -10px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.4);
   transition: transform 0.34s var(--va-spring), box-shadow 0.34s var(--va-spring);
 }
-.va-launcher:hover  { transform: scale(1.045); box-shadow: 0 18px 44px -10px rgba(183, 16, 42, 0.32), 0 2px 8px rgba(28,20,20,0.06); }
+.va-launcher:hover  { transform: scale(1.045); box-shadow: 0 20px 48px -10px rgba(225, 29, 53, 0.5), 0 2px 8px rgba(0,0,0,0.4); }
 .va-launcher:active { transform: scale(0.96); }
 
 
@@ -256,21 +371,21 @@ img {
   width: 384px;
   height: min(580px, calc(100vh - 56px));
   border-radius: 30px;
-  background: rgba(252, 250, 250, 0.78);
+  background: rgba(10, 15, 30, 0.88);
   -webkit-backdrop-filter: blur(44px) saturate(190%);
   backdrop-filter: blur(44px) saturate(190%);
-  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  border: 0.5px solid rgba(244, 241, 236, 0.14);
   box-shadow:
-    0 32px 80px -20px rgba(28, 20, 20, 0.3),
-    0 8px 24px -8px rgba(28, 20, 20, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    0 36px 90px -20px rgba(0, 0, 0, 0.8),
+    0 8px 24px -8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(244, 241, 236, 0.08);
   animation: va-panel-in 0.42s var(--va-spring);
 }
 
 /* Fallback for browsers without backdrop-filter — keep it readable, not translucent */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .va-panel    { background: #fdfbfb; }
-  .va-launcher { background: #ffffff; }
+  .va-panel    { background: #0A0F1E; }
+  .va-launcher { background: #0C1223; }
 }
 
 .va-grabber { display: none; }
@@ -283,7 +398,7 @@ img {
 .va-close {
   width: 30px; height: 30px;
   background: var(--va-fill);
-  color: rgba(60, 60, 67, 0.6);
+  color: rgba(244, 241, 236, 0.65);
   transition: background 0.2s ease, transform 0.2s var(--va-spring);
 }
 .va-close:hover  { background: var(--va-fill-strong); }
@@ -291,11 +406,11 @@ img {
 
 /* --------------------------------------------------------------------- orb */
 .va-orb-disc {
-  background: rgba(255, 255, 255, 0.6);
-  border: 0.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(18, 26, 46, 0.72);
+  border: 0.5px solid rgba(244, 241, 236, 0.16);
   box-shadow:
-    0 12px 30px -10px rgba(183, 16, 42, 0.3),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    0 12px 30px -10px rgba(225, 29, 53, 0.45),
+    inset 0 1px 2px rgba(244, 241, 236, 0.12);
 }
 
 /* Soft colour mesh drifting behind the frosted disc. */
@@ -306,9 +421,9 @@ img {
   filter: blur(17px);
   opacity: 0.75;
 }
-.va-blob-a { background: #ff6b76; animation: va-drift-a 9s ease-in-out infinite; }
-.va-blob-b { background: #ffb3a7; animation: va-drift-b 11s ease-in-out infinite; }
-.va-blob-c { background: #f8d3d0; animation: va-drift-c 13s ease-in-out infinite; }
+.va-blob-a { background: #ff2d45; animation: va-drift-a 9s ease-in-out infinite; }
+.va-blob-b { background: #b7102a; animation: va-drift-b 11s ease-in-out infinite; }
+.va-blob-c { background: #ff6b7a; animation: va-drift-c 13s ease-in-out infinite; }
 
 @keyframes va-drift-a {
   0%, 100% { transform: translate(-19px, -15px) scale(1); }
@@ -347,11 +462,11 @@ img {
   border-radius: 999px;
   font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em;
   color: #fff;
-  background: linear-gradient(135deg, #e63946, #b7102a);
-  box-shadow: 0 14px 30px -10px rgba(183, 16, 42, 0.6);
+  background: linear-gradient(135deg, #E11D35, #B7102A);
+  box-shadow: 0 14px 30px -10px rgba(225, 29, 53, 0.7);
   transition: transform 0.3s var(--va-spring), box-shadow 0.3s var(--va-spring);
 }
-.va-cta:hover  { transform: scale(1.035); box-shadow: 0 18px 38px -10px rgba(183, 16, 42, 0.7); }
+.va-cta:hover  { transform: scale(1.035); box-shadow: 0 18px 38px -10px rgba(225, 29, 53, 0.8); }
 .va-cta:active { transform: scale(0.96); }
 .va-cta-chip {
   display: flex; align-items: center; justify-content: center;
@@ -362,16 +477,16 @@ img {
 .va-alert {
   padding: 9px 14px;
   border-radius: 14px;
-  background: rgba(230, 57, 70, 0.1);
-  color: #b7102a;
+  background: rgba(225, 29, 53, 0.14);
+  color: #FF6B7A;
   line-height: 1.5;
 }
 
 /* --------------------------------------------------------- transcript bubbles */
-.va-log { scrollbar-width: thin; scrollbar-color: rgba(60,60,67,0.2) transparent; }
+.va-log { scrollbar-width: thin; scrollbar-color: rgba(244,241,236,0.22) transparent; }
 .va-log::-webkit-scrollbar { width: 4px; }
 .va-log::-webkit-scrollbar-track { background: transparent; }
-.va-log::-webkit-scrollbar-thumb { background: rgba(60,60,67,0.2); border-radius: 999px; }
+.va-log::-webkit-scrollbar-thumb { background: rgba(244,241,236,0.22); border-radius: 999px; }
 
 .va-bubble {
   display: inline-block;
@@ -387,12 +502,12 @@ img {
   to   { opacity: 1; transform: translateY(0)   scale(1); }
 }
 .va-bubble-agent {
-  background: rgba(120, 120, 128, 0.14);
-  color: #0b0b0f;
+  background: rgba(244, 241, 236, 0.1);
+  color: #F4F1EC;
   border-bottom-left-radius: 7px;
 }
 .va-bubble-user {
-  background: linear-gradient(135deg, #e63946, #b7102a);
+  background: linear-gradient(135deg, #E11D35, #B7102A);
   color: #fff;
   border-bottom-right-radius: 7px;
 }
@@ -408,19 +523,19 @@ img {
   width: 52px; height: 52px;
   border-radius: 999px;
   background: var(--va-fill);
-  color: #0b0b0f;
+  color: #F4F1EC;
   transition: transform 0.26s var(--va-spring), background 0.2s ease;
 }
 .va-ctrl:hover:not(:disabled)  { background: var(--va-fill-strong); }
 .va-ctrl:active:not(:disabled) { transform: scale(0.9); }
 .va-ctrl:disabled { opacity: 0.4; }
-.va-ctrl-on { background: rgba(230, 57, 70, 0.14); color: #b7102a; }
+.va-ctrl-on { background: rgba(225, 29, 53, 0.18); color: #FF6B7A; }
 .va-ctrl-end {
-  background: linear-gradient(135deg, #ff4d5a, #b7102a);
+  background: linear-gradient(135deg, #FF3B4E, #B7102A);
   color: #fff;
-  box-shadow: 0 10px 24px -8px rgba(183, 16, 42, 0.65);
+  box-shadow: 0 10px 24px -8px rgba(225, 29, 53, 0.7);
 }
-.va-ctrl-end:hover { background: linear-gradient(135deg, #ff3a49, #a00d24); }
+.va-ctrl-end:hover { background: linear-gradient(135deg, #FF2740, #A00D24); }
 
 /* ------------------------------------------------------- mobile bottom sheet */
 @media (max-width: 640px) {
@@ -440,7 +555,7 @@ img {
     width: 36px; height: 5px;
     margin: 8px auto 0;
     border-radius: 999px;
-    background: rgba(60, 60, 67, 0.22);
+    background: rgba(244, 241, 236, 0.28);
     flex-shrink: 0;
   }
   .va-header { padding-top: 12px; }
@@ -460,10 +575,10 @@ img {
 .va-caller-avatar {
   width: 88px; height: 88px;
   border-radius: 999px;
-  background: linear-gradient(150deg, #ff5c68, #b7102a);
+  background: linear-gradient(150deg, #FF3B4E, #B7102A);
   box-shadow:
-    0 16px 36px -12px rgba(183, 16, 42, 0.6),
-    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    0 16px 36px -12px rgba(225, 29, 53, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35);
   animation: va-caller-pulse 1.9s ease-in-out infinite;
 }
 

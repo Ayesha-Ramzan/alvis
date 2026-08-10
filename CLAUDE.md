@@ -44,13 +44,20 @@ The `deploy.py` script automates the entire production workflow:
   contact email, phone, NAP, Google Maps link, social URLs **and company stats**.
   Never hardcode any of these in a component. `siteUrl` strips a trailing slash from
   `NEXT_PUBLIC_SITE_URL`; use `absoluteUrl('/path')` to build absolute links.
-- **Design tokens:** CSS vars in `styles/globals.css` `:root` (legacy blue) **plus** hardcoded
-  red-theme hex registered directly in `tailwind.config.ts`. See Design system.
-- **Homepage section order** (`app/page.tsx`): Hero → ServicesBento → ProcessCascading →
-  PortfolioPreview → Testimonials → StatsCounter → HomeCTA. `StatsCounter` is the
-  "Why Businesses Choose Alvis" section — the filename predates the redesign.
-  `BlogPreview.tsx` still exists but is **not** rendered on the homepage.
-- **Fonts:** loaded via `next/font/google` in `lib/fonts.ts`, injected as `--font-display/body/mono` vars.
+- **Design tokens:** CSS vars in `styles/globals.css` `:root`, exposed through
+  `tailwind.config.ts`. **This is the only place the theme lives** — repointing those vars
+  reskins every page at once. See Design system.
+- **Homepage section order** (`app/page.tsx`): HeroCinematic → ServicesTicker →
+  ServicesShowcase → Manifesto → ProcessTimeline → PortfolioPreview → Testimonials →
+  StatsCounter → HomeCTA. `StatsCounter` is the "Why Businesses Choose Alvis" band.
+  Each section carries an `id` (`#services`, `#why`, `#process`, `#work`, `#clients`,
+  `#numbers`, `#start`) for anchor links.
+- **Motion stack:** Lenis smooth scroll + GSAP + framer-motion. Shared primitives live in
+  `components/animations/` — `SmoothScroll`, `SplitReveal`, `useMagnetic`, `useParallax`,
+  `Marquee`, `useScrollReveal`, `useCounterAnimation`. See the Motion section below.
+- **Fonts:** **self-hosted** via `next/font/local` in `lib/fonts.ts`, reading woff2 from
+  `public/fonts/`, injected as `--font-display/body/mono` vars. Not `next/font/google` —
+  that fetched at build time and failed the build when Google was unreachable.
 - **Contact API:** `app/api/contact/route.ts` (nodemailer). No other API routes.
   Handles two payloads: the Zod-validated contact form, and `{ type: 'newsletter' }`
   signups. Both send real mail via `lib/mail.ts` — newsletter signups used to be
@@ -79,93 +86,106 @@ The `deploy.py` script automates the entire production workflow:
 
 ## Design system
 
-> **The site is mid-migration to a new red theme.** The homepage is rebuilt and is the
-> reference implementation. Every other page still runs the legacy blue theme and is
-> scheduled to be rebuilt on the red one. When touching any page, check which theme it is
-> on before picking colors — see the migration table below.
+> **"Obsidian & Ember".** Midnight-navy ground, one crimson accent, warm-bone type — both
+> colours taken straight from the Alvis logo mark. The whole site runs this; there is no
+> other theme in source. The homepage is the reference implementation.
 
-### Migration status
-| Area | Theme | Notes |
+The full rationale, milestones and asset notes live in **`UI-REV-PLAN.md`** at the repo root.
+
+### Palette
+| Role | Token | Hex |
 |---|---|---|
-| Homepage (`app/page.tsx` + `components/sections/home/`) | **Red (new)** | Done — use as the reference |
-| `components/layout/Header.tsx` | **Red (new)** | Floating pill navbar |
-| `components/layout/Footer.tsx` | **Red (new)** | Rebuilt as the light 5-column footer from the page designs |
-| about, services, contact, case-studies, blog | **Red (new)** | Rebuilt from `AGENTS/pages/*.jpeg` — see below |
-| `components/layout/MobileMenu.tsx` | **Red (new)** | Panel is `#fff8f7`; active link is red via the `accent` token |
-| blog/case-study **detail** pages (`[slug]`) | **Red (new)** | Retheme only — layout unchanged from the original build |
-| `components/ui/` (Button, Badge, SectionLabel…) | **Red (new)** | Red via the `accent` CSS var; `Button` gained a circular arrow chip |
-| privacy, terms | **Red (new)** | Were blank stubs; now real content via `sections/shared/LegalPage.tsx` |
-| `components/ui/Preloader.tsx` | **Red (new)** | Navy `#0a1b3d` field, red progress bar |
+| Ground (deep) | `bg` | `#070B18` |
+| Ground (raised) | `bg-raised` | `#0C1223` |
+| Surface / card | `surface` | `#121A2E` |
+| Surface hover | `surface-2` | `#182138` |
+| Hairline | `border` | `#1E2942` |
+| Hairline (strong) | `border-dark` | `#2A3654` |
+| **Ember (primary)** | `accent` | `#E11D35` |
+| Ember deep | `accent-dark` | `#B7102A` |
+| Ember bright | `accent-bright` | `#FF3B4E` |
+| Bone (light bands) | `bone` | `#F4F1EC` |
+| Bone surface | `bone-surface` | `#FFFFFF` |
+| Bone hairline | `bone-border` | `#DED7CC` |
+| Ink (text on bone) | `ink` | `#0A1024` |
+| Text on dark | `text` | `#F4F1EC` |
+| Text muted | `text-muted` | `#9AA5BD` |
+| Text faint | `text-faint` | `#5D6884` |
 
-**The whole site is now on the red theme — there is no legacy blue left in source.**
-A grep for `#004ac6|#0b1c30|#434655|#c3c6d7|#eff4ff|#e5eeff|#2563eb|#1d4ed8` over
-`app components lib styles data` returns nothing; keep it that way.
+Tokens are defined once in `styles/globals.css` `:root` and exposed through
+`tailwind.config.ts`. **Retheme there, not in components.** Prefer `bg-surface` /
+`text-muted` / `border-border` over hex; inline hex is acceptable where a section's values
+are fixed by the design, but must come from this table.
 
-### Red theme (current target — hardcoded hex, not CSS vars)
-This is the palette for all new and rebuilt work. Sourced from the Stitch project.
+The Material-style aliases (`primary`, `on-surface`, `surface-container-*`,
+`outline-variant`, …) still resolve — they now point at the tokens above rather than at
+their own hex.
 
-| Role | Hex |
-|---|---|
-| Primary (brand red) | `#b7102a` |
-| Bright red / accent red | `#e63946` |
-| Page background | `#fff8f7` |
-| Card / container surface | `#fdeeed` |
-| Card border | `#f8e0df` |
-| Panel surface (inner, near-white) | `#fffbfb` / `#fffdfc` |
-| Icon-chip background | `#fad6d5` / `#fbdedd` |
-| Heading text | `#1c1414` / `#271717` |
-| Body text | `#5b4948` / `#5b403f` |
-| Muted / meta text | `#8f6f6e` / `#a98d8c` |
-| Outline variant | `#e4bebc` |
-| Secondary (steel blue) | `#485f84` |
-| Tertiary | `#286182` |
-| Data blue (charts) | `#00B4FF` / `#3b82f6` |
-| Soft teal (positive) | `#77C1C1` |
+### Section rhythm
+`dark → ember → dark → bone → dark → dark → bone → dark → dark`
 
-The full Material-style token set (`primary`, `on-surface`, `surface-container-*`,
-`outline-variant`, `alvis-red`, …) is also registered in `tailwind.config.ts`, so
-`bg-surface-container` / `text-on-surface-variant` etc. resolve. New home sections mostly use
-inline `style={{ }}` hex instead, because the values are fixed per the design and inline hex
-keeps a section self-contained.
+The bone bands are load-bearing: an unbroken dark slab is exhausting to scroll and reads
+cheap however good the palette is. Bone carries the manifesto and the testimonials — the
+two sections meant to be read rather than scanned.
 
-### Legacy blue palette (pages not yet rebuilt)
-Still live on services / about / case-studies / contact / blog. Leave it alone until that page
-is rebuilt — do not partially convert a page.
-- Primary blue `#004ac6` · Dark navy `#0b1c30` · Body `#434655`
-- Border `#c3c6d7` · Surface low `#eff4ff` · Surface container `#e5eeff`
+### Texture
+- **Film grain** — `components/ui/GrainOverlay.tsx`, mounted once in `app/layout.tsx`.
+  A fixed `feTurbulence` data-URI at 5% `mix-blend-overlay`. It is what stops the dark
+  ground reading as unpainted CSS; do not remove it.
+- **Ember light-leaks** — `.ember-leak-l` / `.ember-leak-r` in `globals.css`. Crimson
+  wedges at section seams. Needs a `position: relative; overflow: hidden` parent.
+- **Ember bloom** — `.ember-bloom`, a soft radial glow for CTA panels and big numerals.
 
-### CSS-var tokens (`styles/globals.css` `:root` → `tailwind.config.ts`)
-Consumed by `components/ui/` and the detail pages. Still wired up; do not delete.
-**These were re-pointed at the red palette**, which is what flipped every `text-accent` /
-`bg-accent` / `border-border` consumer to the new theme in one move — retheming a legacy
-component is usually a matter of leaving these tokens alone, not hardcoding hex:
-`bg` `#fff8f7`, `surface` `#FFFFFF`, `subtle` `#fdeeed`, `text` `#0D0D0D`,
-`text-muted` `#5b403f`, `text-faint` `#8f6f6e`, `accent` `#e63946`,
-`accent-dark` `#b7102a`, `accent-soft` `#fde8ea`, `border` `#f3dedd`,
-`border-dark` `#e4bebc`.
-
-Dark full-bleed sections use navy `#0a1b3d` — never `bg-text` (near-black), which reads as a
-different theme next to the navy bands on the rebuilt pages.
+### Palette guard
+A grep for the legacy blue `#004ac6|#0b1c30|#434655|#c3c6d7|#eff4ff|#e5eeff|#2563eb|#1d4ed8`
+**or** the old light-red `#fff8f7|#fdeeed|#f8e0df|#e63946|#271717|#5b403f|#8f6f6e|#e4bebc|#0a1b3d`
+over `app components lib styles data` must return nothing. Keep it that way.
 
 ### Fonts
 - `font-display` → Plus Jakarta Sans (headlines)
 - `font-body` → Inter (body)
 - `font-mono` → DM Mono
 
+All three are self-hosted from `public/fonts/` (latin subset; Jakarta and Inter are
+variable fonts, so one file covers each weight range). To refresh, re-download the latin
+`@font-face` woff2 from the Google Fonts CSS API under the same filenames.
+
 ### Type scale (from `tailwind.config.ts`)
-`display-2xl` → `display-xl` → `display-lg` → `display-md` → `body-lg` → `body-md` → `body-sm` → `label`
+`display-3xl` → `display-2xl` → `display-xl` → `display-lg` → `display-md` → `body-lg` →
+`body-md` → `body-sm` → `label`. `display-3xl` is the hero headline, deliberately capped at
+`clamp(2.35rem, 5vw, 4.5rem)` so the whole hero composition still fits `100svh` on a
+900px-tall laptop — any bigger and the client logos fall below the fold.
+
+### Motion
+- One ease everywhere: `cubic-bezier(0.16, 1, 0.3, 1)`. Durations: micro 200ms, reveal
+  700ms, hero 1100ms.
+- **Lenis is driven by the GSAP ticker**, not its own rAF (`autoRaf: false`), and
+  `lenis.on('scroll', ScrollTrigger.update)` keeps scrubbed tweens in sync. Two independent
+  loops desync by a frame and scrubbed elements shimmer. It never mounts under
+  `prefers-reduced-motion`.
+- **ScrollTrigger is for scrubbed effects only** — parallax, the process rail, the
+  manifesto text — where the element is visible throughout and the tween only modulates it.
+  Entrances use IntersectionObserver (`useScrollReveal`), because a card that is invisible
+  until an async-loaded plugin fires is a card that can stay invisible forever.
+- Reveals are mask-based (`.mask-line`, slide up from inside a clipped box), never a bare
+  opacity fade.
 
 ### Never do
 - No `framer-motion` `whileInView` + `initial={{ opacity: 0 }}` on section cards — cards in
-  viewport on mount start invisible and never animate. Already burned by this in ServicesBento.
+  viewport on mount start invisible and never animate. Already burned by this once.
   Use plain `div` + Tailwind CSS hover transitions instead.
-- No Material Symbols icons. Stitch exports use them; always substitute. In red-theme sections
-  use **inline SVG** (24×24 viewBox, `strokeWidth` ~1.8, round cap/join) so icon colour can be
-  driven by the same hex constants as the rest of the section. Lucide React is fine where a
-  component already imports it (e.g. `Menu` in Header).
+- **Content renders visible by default.** Animation may only hide it *after* JS has confirmed
+  it will run. Every reveal in `components/animations/` follows this; keep it that way.
+- No Material Symbols icons. Stitch exports use them; always substitute. Use **inline SVG**
+  (24×24 viewBox, `strokeWidth` ~1.8, round cap/join) so icon colour can be driven by the
+  same constants as the rest of the section. Lucide React is fine where a component already
+  imports it (e.g. `Menu` in Header).
 - No external Stitch image URLs in source. Download to `public/images/` first (see gotchas).
-- Do not partially convert a legacy blue page to red. Rebuild the whole page in one pass,
-  otherwise it ends up with two palettes on screen at once.
+- **One chroma.** Ember is the only colour on the page; everything else is a warm neutral.
+  If a section wants a second colour, the answer is a different tone of navy. The old
+  per-category hues (blue/violet/green/amber) were deliberately collapsed into ember.
+- Do not partially convert a page. Rebuild it in one pass, otherwise it ends up with two
+  palettes on screen at once.
 
 ## Conventions
 - All `components/sections/home/` files are `'use client'` — they use hover state or refs.
@@ -198,7 +218,9 @@ while Stitch needs 2–10 minutes. The call dies mid-flight and the screen is ne
 
 The Stitch MCP server is a plain **stateless JSON-RPC HTTP endpoint**, so call it directly and
 set your own timeout. The API key lives in `~/.claude.json` under
-`projects → /home/krawin/code/alvis → mcpServers → stitch → headers → X-Goog-Api-Key`:
+`projects → /home/kraveil/alvis-project → mcpServers → stitch → env → STITCH_API_KEY`
+(note: the MCP server is registered on the **parent** directory, so its tools are not
+exposed inside this project — the HTTP route below is the only way in from here):
 
 ```
 POST https://stitch.googleapis.com/mcp
@@ -209,6 +231,15 @@ POST https://stitch.googleapis.com/mcp
    "params":{"name":"generate_screen_from_text","arguments":{...}}}
 ```
 No `initialize` handshake or session id is needed. Run it in the background with a 900s timeout.
+
+#### Stitch has no standalone image generator
+Confirmed against `tools/list`: the tools are project/screen/design-system operations only.
+Imagery comes out **embedded in generated screens** — prompt for a page whose content is the
+pictures you want, then harvest the asset URLs from the screen HTML. The CDN accepts a size
+suffix, so append `=w1920-h1080-c` to get a usable resolution instead of the 512px default.
+The URL prefix varies between runs (`/aida-public/` and `/aida/` have both appeared), so
+match on `lh3.googleusercontent.com/aida` rather than the longer form, and pair each URL
+with its `alt` text to name files correctly.
 
 #### One call ≠ one full page
 Gemini caps output length, so a seed generation only ever returns **navbar + hero + footer**
@@ -241,22 +272,29 @@ screen id (**`edit_screens` mints a new screen id every pass**).
 - **`.env.local` is never uploaded by `deploy.py`** (by design — it must not clobber server
   secrets). Any new env var has to be added to `~/alvis/.env.local` by hand or the feature
   500s in production while working fine locally. Bit us with `RETELL_API_KEY`.
-- **`speech-bubble::after`** in `styles/globals.css` is hardcoded `border-top: 15px solid #ffffff`.
-  If the testimonials Card 7 background changes from white, this triangle will be the wrong color.
-- **`ProcessCascading.tsx` zigzag layout is coordinate-coupled.** On `lg+` the four step cards
-  are absolutely positioned via CSS custom properties (`--step-top/left/width`, applied by the
-  `.process-step` rule in `globals.css`), and the dashed connector arrows are an SVG overlay
-  using the *same* percentage x-values (`39%`, `55%`, …). Cards and arrows only line up because
-  both read the constants at the top of the file. If you move a card or rewrite a step
-  description so it wraps to a different number of lines, update the matching `<line>`
-  coordinates too. Below `lg` the absolute positioning is off and the overlay is hidden.
-  Arrowheads come from one `<marker orient="auto">`, so it serves all directions.
-  Note SVG `<line>` accepts `%` for x, but path `d` does **not** — that's why these are lines,
-  not paths.
+- **RETIRED — `ProcessCascading` and `speech-bubble::after`.** Both are gone. The
+  coordinate-coupled zigzag (absolutely-positioned cards whose CSS custom properties had to
+  be hand-synced with hardcoded SVG `<line>` percentages) was replaced by `ProcessTimeline`,
+  whose connector is a single `scaleX`-animated rule with no shared magic numbers. Do not
+  reintroduce a layout where two things must agree on a constant to line up.
+- **Client logos are pre-keyed, not CSS-filtered.** `public/images/homepage/light/` holds
+  bone monotone versions. The originals are a mix of black-on-white and light-on-dark
+  exports, so no single filter works: `brightness(0) invert(1)` turns the white-background
+  files into solid rectangles. Always use the `light/` copies on the dark ground.
+- **Use the horizontal logo lockup in UI.** `public/images/alvis-lockup-light.png` (bone
+  wordmark) and `-dark.png`. The supplied artwork (`alvisLogo.jpg` — despite the name it is
+  an RGBA **PNG** and already has alpha) is a *vertical* stack; at navbar height its
+  wordmark collapses to ~10px of mush. `alvis-mark.png` is the mark alone.
+- **Inner-page illustrations use the `-cut` variants.** `hero-illustration-cut.png` has its
+  light background flood-filled away from the border so it floats on navy. The flood is
+  seeded from the edge, not colour-keyed globally, because a global key eats the white
+  document cards *inside* each illustration.
 - **`tsconfig.tsbuildinfo`** and **`next-env.d.ts`** are in `.gitignore`. If tsc complains about
   missing incremental build info, that's expected — it regenerates on first compile.
-- **Logo:** `public/images/alvisLogo.jpg` is the active logo (JPG, white background). `public/logo.svg`
-  still exists but is only used as the favicon source. Do not reference `logo.svg` for visible UI.
+- **Logo:** `public/images/alvisLogo.jpg` is the *source* artwork — despite the extension it
+  is an RGBA PNG that already carries alpha. Visible UI uses the derived
+  `alvis-lockup-light.png` / `-dark.png` (horizontal) and `alvis-mark.png` (mark only).
+  `public/logo.svg` still exists but is only the favicon source; do not use it in visible UI.
 - **Preloader:** uses `sessionStorage` key `alvis_preloader_shown` to show only once per session.
   Clearing that key in DevTools → Application → sessionStorage replays it.
 - **Dev server serves unstyled HTML after a config change.** Editing `tailwind.config.ts` or
@@ -292,6 +330,13 @@ screen id (**`edit_screens` mints a new screen id every pass**).
   **JSON-encoded strings**, not repeated `field[]` entries. A JSON body returns a bare
   `500 Internal Server Error`. Adding a text source to an existing KB also 500s — create a
   second KB instead; an agent can have several attached.
-- **Google Fonts timeouts in dev are harmless.** `next/font/google` logs `AbortError` /
-  "Failed to download `Plus Jakarta Sans`" and falls back to system fonts on a slow connection.
-  Pages still return 200 and production builds fetch and inline the fonts correctly.
+- **RETIRED — Google Fonts build dependency.** Fonts are now self-hosted via
+  `next/font/local` from `public/fonts/`, so nothing is fetched at build time. Previously
+  `next/font/google` failed the entire build when fonts.googleapis.com was unreachable
+  (Node's fetch can hang on the IPv6 route even where `curl` succeeds).
+- **Lenis and GSAP share one clock.** `SmoothScroll` sets `autoRaf: false` and drives Lenis
+  from `gsap.ticker`, plus `lenis.on('scroll', ScrollTrigger.update)`. If you ever see
+  scrubbed elements shimmering against the page, that wiring has been broken.
+- **The dev server is flaky about CSS after theme edits, more than the note above suggests.**
+  When verifying visually, prefer the real artifact: `npm run build && PORT=3005 npm run serve`.
+  Note `next dev` overwrites `.next`, so rebuild before serving production.

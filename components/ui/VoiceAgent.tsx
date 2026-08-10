@@ -25,13 +25,15 @@ interface Turn {
   content: string
 }
 
-const RED = '#e63946'
-const RED_DEEP = '#b7102a'
+const RED = '#E11D35'
+const RED_DEEP = '#B7102A'
 
-/* iOS label colours — kept as constants so the whole panel stays on one system. */
-const LABEL = '#0b0b0f'
-const LABEL_2 = 'rgba(60,60,67,0.62)'
-const LABEL_3 = 'rgba(60,60,67,0.36)'
+/* Label colours — kept as constants so the whole panel stays on one system.
+   These moved from iOS-light to bone-on-obsidian with the Obsidian & Ember
+   retheme; the panel's structure and call logic are untouched. */
+const LABEL = '#F4F1EC'
+const LABEL_2 = 'rgba(244,241,236,0.64)'
+const LABEL_3 = 'rgba(244,241,236,0.38)'
 
 /* ------------------------------------------------------------------ icons */
 
@@ -91,7 +93,7 @@ function Orb({ level, speaking, phase }: { level: number; speaking: boolean; pha
         className="absolute rounded-full transition-transform duration-150 ease-out"
         style={{
           width: 150, height: 150,
-          background: `radial-gradient(circle, rgba(230,57,70,${speaking ? 0.3 : 0.16}) 0%, rgba(230,57,70,0) 70%)`,
+          background: `radial-gradient(circle, rgba(225,29,53,${speaking ? 0.3 : 0.16}) 0%, rgba(225,29,53,0) 70%)`,
           transform: `scale(${active ? 1 + v * 0.35 : 1})`,
         }}
       />
@@ -99,8 +101,8 @@ function Orb({ level, speaking, phase }: { level: number; speaking: boolean; pha
       {/* connecting pulse */}
       {phase === 'connecting' && (
         <>
-          <span aria-hidden className="va-ring absolute rounded-full" style={{ width: 104, height: 104, border: `1.5px solid rgba(230,57,70,0.5)` }} />
-          <span aria-hidden className="va-ring va-ring-delay absolute rounded-full" style={{ width: 104, height: 104, border: `1.5px solid rgba(230,57,70,0.5)` }} />
+          <span aria-hidden className="va-ring absolute rounded-full" style={{ width: 104, height: 104, border: `1.5px solid rgba(225,29,53,0.5)` }} />
+          <span aria-hidden className="va-ring va-ring-delay absolute rounded-full" style={{ width: 104, height: 104, border: `1.5px solid rgba(225,29,53,0.5)` }} />
         </>
       )}
 
@@ -324,8 +326,8 @@ export function VoiceAgent() {
         >
           {firstVisit && (
             <>
-              <span aria-hidden className="va-ring absolute inset-0 rounded-full" style={{ border: `1.5px solid rgba(230,57,70,0.55)` }} />
-              <span aria-hidden className="va-ring va-ring-delay absolute inset-0 rounded-full" style={{ border: `1.5px solid rgba(230,57,70,0.55)` }} />
+              <span aria-hidden className="va-ring absolute inset-0 rounded-full" style={{ border: `1.5px solid rgba(225,29,53,0.6)` }} />
+              <span aria-hidden className="va-ring va-ring-delay absolute inset-0 rounded-full" style={{ border: `1.5px solid rgba(225,29,53,0.6)` }} />
             </>
           )}
           <span
@@ -334,7 +336,7 @@ export function VoiceAgent() {
               width: 34, height: 34,
               background: `linear-gradient(150deg, ${RED}, ${RED_DEEP})`,
               color: '#fff',
-              boxShadow: '0 4px 12px -3px rgba(230,57,70,0.55)',
+              boxShadow: '0 4px 12px -3px rgba(225,29,53,0.6)',
             }}
           >
             <MicIcon size={17} strokeWidth={2} />
@@ -367,7 +369,7 @@ export function VoiceAgent() {
                   width: 34, height: 34,
                   background: `linear-gradient(150deg, ${RED}, ${RED_DEEP})`,
                   color: '#fff',
-                  boxShadow: '0 4px 12px -3px rgba(230,57,70,0.55)',
+                  boxShadow: '0 4px 12px -3px rgba(225,29,53,0.6)',
                 }}
               >
                 <MicIcon size={16} strokeWidth={2} />
@@ -405,8 +407,8 @@ export function VoiceAgent() {
             {ringing && (
               <div className="flex-1 flex flex-col items-center justify-center text-center px-7">
                 <div className="va-caller relative flex items-center justify-center">
-                  <span aria-hidden className="va-ring absolute rounded-full" style={{ width: 116, height: 116, border: '1.5px solid rgba(230,57,70,0.45)' }} />
-                  <span aria-hidden className="va-ring va-ring-delay absolute rounded-full" style={{ width: 116, height: 116, border: '1.5px solid rgba(230,57,70,0.45)' }} />
+                  <span aria-hidden className="va-ring absolute rounded-full" style={{ width: 116, height: 116, border: '1.5px solid rgba(225,29,53,0.45)' }} />
+                  <span aria-hidden className="va-ring va-ring-delay absolute rounded-full" style={{ width: 116, height: 116, border: '1.5px solid rgba(225,29,53,0.45)' }} />
                   <span className="va-caller-avatar relative flex items-center justify-center">
                     <span className="font-display font-bold text-white" style={{ fontSize: 34, letterSpacing: '-0.02em' }}>A</span>
                   </span>

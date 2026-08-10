@@ -59,26 +59,34 @@ export function MobileMenu({ open, onClose, links, pathname }: MobileMenuProps) 
 
             <Dialog.Content asChild>
               <m.div
-                className="fixed inset-0 z-[70] flex flex-col px-6 py-6"
-                style={{ background: '#fff8f7' }}
+                className="fixed inset-0 z-[70] flex flex-col overflow-hidden px-6 py-6"
+                style={{ background: '#070B18' }}
                 variants={contentVariants}
                 initial="hidden"
                 animate="visible"
                 exit="exit"
               >
-                {/* Close button */}
-                <div className="flex justify-end mb-12">
+                <div className="ember-leak-r bottom-0 h-[28%] opacity-40" aria-hidden="true" />
+
+                <div className="relative mb-12 flex items-center justify-between">
+                  <img
+                    src="/images/alvis-lockup-light.png"
+                    alt="Alvis Marketing Agency"
+                    className="h-8 w-auto"
+                    decoding="async"
+                  />
                   <button
                     onClick={onClose}
                     aria-label="Close menu"
-                    className="p-2 text-text"
+                    className="flex h-11 w-11 items-center justify-center rounded-full text-text"
+                    style={{ border: '1px solid #1E2942' }}
                   >
-                    <X size={24} />
+                    <X size={20} />
                   </button>
                 </div>
 
                 {/* Nav links */}
-                <nav className="flex flex-col gap-2 flex-1">
+                <nav className="relative flex flex-1 flex-col gap-2">
                   {links.map((link, i) => (
                     <m.div
                       key={link.href}
@@ -105,7 +113,7 @@ export function MobileMenu({ open, onClose, links, pathname }: MobileMenuProps) 
                 <m.div
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0, transition: { delay: 0.35, duration: 0.3 } }}
-                  className="pt-8 border-t border-border"
+                  className="relative border-t border-border pt-8"
                 >
                   <Button href="/contact" variant="primary" size="lg" withArrow className="w-full">
                     Let&apos;s Talk

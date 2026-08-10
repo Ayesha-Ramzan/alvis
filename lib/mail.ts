@@ -36,12 +36,12 @@ export async function sendNewsletterSignup(email: string, source = 'website'): P
     subject: `New newsletter subscriber — ${email}`,
     html: `
       <div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f7;">
-        <div style="background: #0a1b3d; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <div style="background: #070B18; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
           <h1 style="color: white; font-size: 22px; margin: 0;">New Newsletter Subscriber</h1>
         </div>
         <div style="background: white; border-radius: 12px; padding: 24px; border: 1px solid #e5e5e3;">
           <p style="margin: 0 0 10px; color: #6b7280; font-size: 14px;">Email</p>
-          <p style="margin: 0 0 20px;"><a href="mailto:${escapeHtml(email)}" style="color: #e63946; font-weight: 600;">${escapeHtml(email)}</a></p>
+          <p style="margin: 0 0 20px;"><a href="mailto:${escapeHtml(email)}" style="color: #E11D35; font-weight: 600;">${escapeHtml(email)}</a></p>
           <p style="margin: 0 0 10px; color: #6b7280; font-size: 14px;">Signed up from</p>
           <p style="margin: 0; color: #0d0d0d;">${escapeHtml(source)}</p>
         </div>
@@ -77,14 +77,14 @@ export async function sendVoiceLeadEmail(lead: {
     subject: `Voice lead: ${lead.name}${lead.company ? ` — ${lead.company}` : ''}`,
     html: `
       <div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f7;">
-        <div style="background: #b7102a; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <div style="background: #B7102A; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
           <h1 style="color: white; font-size: 22px; margin: 0;">New Lead from the Voice Assistant</h1>
         </div>
         <div style="background: white; border-radius: 12px; padding: 24px; border: 1px solid #e5e5e3;">
           <table style="width: 100%; border-collapse: collapse;">
             ${row('Name', lead.name)}
             <tr><td style="padding:8px 0;color:#6b7280;font-size:14px;">Email</td>
-              <td style="padding:8px 0;"><a href="mailto:${escapeHtml(lead.email)}" style="color:#e63946;font-weight:600;">${escapeHtml(lead.email)}</a></td></tr>
+              <td style="padding:8px 0;"><a href="mailto:${escapeHtml(lead.email)}" style="color:#E11D35;font-weight:600;">${escapeHtml(lead.email)}</a></td></tr>
             ${row('Phone', lead.phone)}
             ${row('Company', lead.company)}
             ${row('Interested in', lead.serviceInterest)}
@@ -114,7 +114,7 @@ export async function sendContactEmail(data: ContactFormData): Promise<void> {
     subject: `New Inquiry from ${name} — ${subject}`,
     html: `
       <div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f7;">
-        <div style="background: #0a1b3d; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <div style="background: #070B18; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
           <h1 style="color: white; font-size: 24px; margin: 0;">New Project Inquiry</h1>
         </div>
         <div style="background: white; border-radius: 12px; padding: 24px; border: 1px solid #e5e5e3;">
@@ -125,7 +125,7 @@ export async function sendContactEmail(data: ContactFormData): Promise<void> {
             </tr>
             <tr>
               <td style="padding: 10px 0; color: #6b7280; font-size: 14px;">Email</td>
-              <td style="padding: 10px 0;"><a href="mailto:${escapeHtml(email)}" style="color: #e63946;">${escapeHtml(email)}</a></td>
+              <td style="padding: 10px 0;"><a href="mailto:${escapeHtml(email)}" style="color: #E11D35;">${escapeHtml(email)}</a></td>
             </tr>
             ${phone ? `
             <tr>
@@ -156,7 +156,7 @@ export async function sendContactEmail(data: ContactFormData): Promise<void> {
     subject: `We got your message, ${name.split(' ')[0]}`,
     html: `
       <div style="font-family: Inter, sans-serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f9f7;">
-        <div style="background: #0a1b3d; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+        <div style="background: #070B18; border-radius: 12px; padding: 24px; margin-bottom: 24px;">
           <h1 style="color: white; font-size: 24px; margin: 0;">Thanks for reaching out.</h1>
         </div>
         <div style="background: white; border-radius: 12px; padding: 24px; border: 1px solid #e5e5e3;">
@@ -165,7 +165,7 @@ export async function sendContactEmail(data: ContactFormData): Promise<void> {
             We've received your message and will review it shortly. You can expect a reply from us
             within 24 hours (usually faster).<br><br>
             In the meantime, feel free to explore our work at
-            <a href="${siteUrl}/case-studies" style="color: #e63946;">our case studies</a>.<br><br>
+            <a href="${siteUrl}/case-studies" style="color: #E11D35;">our case studies</a>.<br><br>
             Talk soon,<br>
             <strong>The Alvis Team</strong>
           </p>

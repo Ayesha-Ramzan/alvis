@@ -17,7 +17,7 @@ export function CTABanner({ label, heading, body, primaryCTA, secondaryCTA }: CT
   const headingRef = useScrollReveal<HTMLHeadingElement>()
 
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: '#0a1b3d' }}>
+    <section className="relative py-24 md:py-32 overflow-hidden" style={{ background: '#0C1223' }}>
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

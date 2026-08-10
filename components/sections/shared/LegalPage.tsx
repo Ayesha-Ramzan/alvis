@@ -22,35 +22,35 @@ export function LegalPage({ label, title, updated, intro, sections }: LegalPageP
   const contactRef = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="pt-40 pb-24 px-5 md:px-8" style={{ background: '#fff8f7' }}>
+    <section className="pt-40 pb-24 px-5 md:px-8" style={{ background: '#070B18' }}>
       <div className="max-w-[820px] mx-auto">
-        <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-4" style={{ color: '#e63946' }}>
+        <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-4" style={{ color: '#E11D35' }}>
           {label}
         </span>
 
         <h1
           className="font-display font-extrabold mb-4"
-          style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', lineHeight: '1.1', letterSpacing: '-0.04em', color: '#0d0d0d' }}
+          style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)', lineHeight: '1.1', letterSpacing: '-0.04em', color: '#F4F1EC' }}
         >
           {title}
         </h1>
 
-        <p className="text-[13px] mb-10" style={{ color: '#8f6f6e' }}>Last updated {updated}</p>
+        <p className="text-[13px] mb-10" style={{ color: '#5D6884' }}>Last updated {updated}</p>
 
-        <p className="mb-12" style={{ fontSize: '17px', lineHeight: '1.7', color: '#5b403f' }}>{intro}</p>
+        <p className="mb-12" style={{ fontSize: '17px', lineHeight: '1.7', color: '#9AA5BD' }}>{intro}</p>
 
         <div
           ref={sectionsRef}
-          className="bg-white rounded-3xl p-8 md:p-10 space-y-9"
+          className="bg-surface rounded-3xl p-8 md:p-10 space-y-9"
           style={{ boxShadow: '0 20px 60px -25px rgba(0,0,0,0.12)' }}
         >
           {sections.map(s => (
             <div key={s.heading}>
-              <h2 className="font-display font-extrabold text-[19px] mb-3" style={{ color: '#0d0d0d' }}>
+              <h2 className="font-display font-extrabold text-[19px] mb-3" style={{ color: '#F4F1EC' }}>
                 {s.heading}
               </h2>
               {s.body.map(p => (
-                <p key={p} className="mb-3 last:mb-0" style={{ fontSize: '15px', lineHeight: '1.7', color: '#5b403f' }}>
+                <p key={p} className="mb-3 last:mb-0" style={{ fontSize: '15px', lineHeight: '1.7', color: '#9AA5BD' }}>
                   {p}
                 </p>
               ))}
@@ -58,10 +58,10 @@ export function LegalPage({ label, title, updated, intro, sections }: LegalPageP
           ))}
         </div>
 
-        <div ref={contactRef} className="mt-10 rounded-2xl p-6" style={{ background: '#fdeeed', border: '1px solid #f8e0df' }}>
-          <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#5b403f' }}>
+        <div ref={contactRef} className="mt-10 rounded-2xl p-6" style={{ background: '#0C1223', border: '1px solid #1E2942' }}>
+          <p style={{ fontSize: '14px', lineHeight: '1.7', color: '#9AA5BD' }}>
             Questions about this page? Email us at{' '}
-            <a href={`mailto:${contactEmail}`} className="font-bold" style={{ color: '#e63946' }}>
+            <a href={`mailto:${contactEmail}`} className="font-bold" style={{ color: '#E11D35' }}>
               {contactEmail}
             </a>{' '}
             and we&apos;ll get back to you within 24 hours.

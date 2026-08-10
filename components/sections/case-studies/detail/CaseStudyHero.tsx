@@ -8,7 +8,7 @@ export function CaseStudyHero({ study }: Props) {
   return (
     <section className="min-h-[80vh] relative flex flex-col justify-end pt-36 pb-20 overflow-hidden">
       {/* Cover image behind a navy wash so the headline stays legible */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg,#0a1b3d 0%,#0d2350 60%,#123068 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg,#0C1223 0%,#0C1223 60%,#121A2E 100%)' }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={study.coverImage}
@@ -17,11 +17,14 @@ export function CaseStudyHero({ study }: Props) {
         loading="eager"
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 w-full h-full object-cover opacity-30"
+        className="absolute inset-0 h-full w-full object-cover opacity-[0.14] blur-[2px]"
       />
 
       {/* Dark overlay gradient */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(10,27,61,0.92) 0%, rgba(10,27,61,0.65) 45%, rgba(10,27,61,0.25) 100%)' }} />
+      {/* The cover art is a dense infographic, so it can only ever be texture
+          here — at readable opacity it competes with the headline sitting on
+          top of it. Blurred, dimmed and scrimmed, it reads as brand colour. */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(7,11,24,0.96) 0%, rgba(7,11,24,0.82) 45%, rgba(7,11,24,0.6) 100%)' }} />
 
       <Container className="relative z-10 hero-anim">
         <Badge className="mb-4 bg-white/10 text-white border border-white/20">

@@ -3,6 +3,7 @@
 import { Linkedin, Twitter, Link2 } from 'lucide-react'
 import { Container } from '@/components/ui/Container'
 import { extractToc, renderMarkdown } from '@/lib/markdown'
+import { absoluteUrl } from '@/lib/site'
 import type { BlogPost } from '@/data/blogPosts'
 import { useScrollRevealGroup } from '@/components/animations/useScrollReveal'
 
@@ -12,10 +13,14 @@ export function PostContent({ post }: Props) {
   const toc  = extractToc(post.content)
   const html = renderMarkdown(post.content)
 
+  // Built from the canonical site URL rather than `window.location`. Reading
+  // `window` during render made the server emit an empty `url=` and the client
+  // emit the real one, which is a hydration mismatch on every post page — and
+  // the share links briefly pointed at nothing.
+  const shareUrl = absoluteUrl(`/blog/${post.slug}`)
+
   const copyLink = () => {
-    if (typeof navigator !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href)
-    }
+    navigator.clipboard?.writeText(shareUrl)
   }
 
   const contentRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
@@ -76,7 +81,7 @@ export function PostContent({ post }: Props) {
                 </p>
                 <div className="flex gap-3">
                   <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(shareUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Share on Twitter"
@@ -85,7 +90,7 @@ export function PostContent({ post }: Props) {
                     <Twitter size={15} />
                   </a>
                   <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(typeof window !== 'undefined' ? window.location.href : '')}`}
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Share on LinkedIn"

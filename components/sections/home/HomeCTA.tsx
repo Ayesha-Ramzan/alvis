@@ -1,61 +1,104 @@
 'use client'
 
 import Link from 'next/link'
-import { useScrollReveal } from '@/components/animations/useScrollReveal'
+import { useMagnetic } from '@/components/animations/useMagnetic'
+import { SplitReveal } from '@/components/animations/SplitReveal'
+import { contactEmail, contactPhone, contactPhoneHref } from '@/lib/site'
 
+/**
+ * Closing call to action.
+ *
+ * One decision, stated once, with a magnetic primary button and the phone and
+ * email underneath for people who would rather not fill anything in. The
+ * ember bloom behind the headline makes this read as the end of the page
+ * rather than another section.
+ */
 export function HomeCTA() {
-  const cardRef = useScrollReveal<HTMLDivElement>()
+  const ctaRef = useMagnetic<HTMLAnchorElement>({ strength: 0.38, padding: 90 })
 
   return (
-    <section className="py-[100px] px-5 md:px-8">
+    <section id="start" className="relative overflow-hidden py-28 md:py-40" style={{ background: '#0C1223' }}>
       <div
-        ref={cardRef}
-        className="max-w-[1280px] mx-auto rounded-[48px] overflow-hidden relative border"
-        style={{ background: '#ffe9e8', borderColor: 'rgba(255,255,255,0.5)' }}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2">
-          {/* Left */}
-          <div className="p-12 md:p-20 flex flex-col justify-center">
-            <span className="block mb-6 text-[12px] font-bold tracking-[0.1em] uppercase" style={{ color: '#b7102a' }}>
-              LET&apos;S GROW TOGETHER
-            </span>
-            <h2 className="font-display font-bold mb-8" style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', lineHeight: '1.2', letterSpacing: '-0.02em', color: '#271717' }}>
-              Ready to Take Your Business to the{' '}
-              <span style={{ color: '#b7102a' }}>Next Level?</span>
-            </h2>
-            <p className="mb-12" style={{ fontSize: '18px', lineHeight: '1.6', color: '#5b403f' }}>
-              Book a free consultation call with our experts and let&apos;s discuss how we can grow your business through strategic marketing.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center gap-6">
-              <Link
-                href="/contact"
-                className="w-full sm:w-auto flex items-center justify-center gap-3 text-white text-[12px] font-bold tracking-[0.1em] uppercase pl-10 pr-4 py-4 rounded-full transition-all"
-                style={{ background: '#b7102a' }}
-                onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 20px 40px -10px rgba(183,16,42,0.3)')}
-                onMouseLeave={e => (e.currentTarget.style.boxShadow = 'none')}
-              >
-                Get Free Consultation
-                <span className="p-2 rounded-full flex items-center justify-center" style={{ background: 'rgba(255,255,255,0.2)' }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                  </svg>
-                </span>
-              </Link>
-            </div>
-          </div>
+        className="ember-bloom left-1/2 top-1/2 h-[540px] w-[900px] -translate-x-1/2 -translate-y-1/2"
+        aria-hidden="true"
+      />
+      <div className="ember-leak-l bottom-0 h-[38%] opacity-45" aria-hidden="true" />
+      <div className="ember-leak-r top-0 h-[38%] opacity-45" aria-hidden="true" />
 
-          {/* Right */}
-          <div className="flex items-center justify-center p-12 md:p-20 relative" style={{ background: 'rgba(183,16,42,0.05)' }}>
-            <div className="relative w-full max-w-sm" style={{ animation: 'hero-float 6s ease-in-out infinite' }}>
-              <img
-                src="/images/homepage/cta-illustration.webp"
-                alt="Target illustration"
-                className="w-full h-auto drop-shadow-2xl"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(183,16,42,0.1), transparent)' }}/>
-            </div>
+      <div className="relative mx-auto max-w-[900px] px-5 text-center md:px-8">
+        <span
+          className="mb-8 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.22em]"
+          style={{
+            background: 'rgba(225,29,53,0.12)',
+            border: '1px solid rgba(225,29,53,0.35)',
+            color: '#FF6B7A',
+          }}
+        >
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{ background: '#E11D35', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+          />
+          Taking on new clients
+        </span>
+
+        <SplitReveal
+          as="h2"
+          className="font-display font-extrabold uppercase text-display-2xl"
+          lineClassName="text-center"
+          lines={[
+            <span key="a" style={{ color: '#F4F1EC' }}>Let&apos;s build</span>,
+            <span key="b" style={{ color: '#E11D35' }}>something big.</span>,
+          ]}
+        />
+
+        <p
+          className="mx-auto mt-7 max-w-xl text-[16px] leading-relaxed md:text-[18px]"
+          style={{ color: '#9AA5BD' }}
+        >
+          Tell us the number you need to hit. We will tell you, honestly,
+          whether we can get you there and what it takes.
+        </p>
+
+        <div className="mt-11 flex flex-col items-center gap-8">
+          <Link
+            ref={ctaRef}
+            href="/contact"
+            data-cursor="link"
+            className="group inline-flex items-center gap-3 rounded-full py-2.5 pl-9 pr-2.5 font-display text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
+            style={{
+              background: 'linear-gradient(135deg, #E11D35, #B7102A)',
+              boxShadow: '0 22px 55px -16px rgba(225,29,53,0.8)',
+            }}
+          >
+            Book a Free Consultation
+            <span
+              data-magnetic-child
+              className="flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
+              style={{ background: 'rgba(255,255,255,0.18)' }}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+          </Link>
+
+          <div className="flex flex-col items-center gap-2 sm:flex-row sm:gap-8">
+            <a
+              href={`tel:${contactPhoneHref}`}
+              data-cursor="link"
+              className="link-underline font-mono text-[12px] tracking-[0.1em]"
+              style={{ color: '#9AA5BD' }}
+            >
+              {contactPhone}
+            </a>
+            <a
+              href={`mailto:${contactEmail}`}
+              data-cursor="link"
+              className="link-underline font-mono text-[12px] tracking-[0.1em]"
+              style={{ color: '#9AA5BD' }}
+            >
+              {contactEmail}
+            </a>
           </div>
         </div>
       </div>

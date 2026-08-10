@@ -6,22 +6,22 @@ import { useScrollReveal } from '@/components/animations/useScrollReveal'
 function RocketArt() {
   return (
     <svg width="180" height="170" viewBox="0 0 200 180" fill="none" className="w-full max-w-[180px]">
-      <path d="M100 108c-9 0-16 10-16 20s7 16 16 16 16-6 16-16-7-20-16-20z" fill="#3b82f6" opacity="0.85" />
-      <path d="M100 118c-5 0-9 6-9 12s4 9 9 9 9-3 9-9-4-12-9-12z" fill="#93c5fd" />
+      <path d="M100 108c-9 0-16 10-16 20s7 16 16 16 16-6 16-16-7-20-16-20z" fill="#E11D35" opacity="0.85" />
+      <path d="M100 118c-5 0-9 6-9 12s4 9 9 9 9-3 9-9-4-12-9-12z" fill="#FF6B7A" />
       <path d="M100 8c18 16 28 40 28 66v22H72V74c0-26 10-50 28-66z" fill="#fff" />
-      <path d="M100 8c18 16 28 40 28 66v22h-28V8z" fill="#eef2f7" />
-      <path d="M100 8c8 7 14 17 18 28H82c4-11 10-21 18-28z" fill="#e63946" />
-      <path d="M72 76c-12 6-20 18-22 32l22-8V76z" fill="#e63946" />
-      <path d="M128 76c12 6 20 18 22 32l-22-8V76z" fill="#c81e2f" />
-      <circle cx="100" cy="62" r="13" fill="#0a1b3d" />
-      <circle cx="100" cy="62" r="9" fill="#3b82f6" />
-      <circle cx="96" cy="58" r="3" fill="#bfdbfe" />
+      <path d="M100 8c18 16 28 40 28 66v22h-28V8z" fill="#121A2E" />
+      <path d="M100 8c8 7 14 17 18 28H82c4-11 10-21 18-28z" fill="#E11D35" />
+      <path d="M72 76c-12 6-20 18-22 32l22-8V76z" fill="#E11D35" />
+      <path d="M128 76c12 6 20 18 22 32l-22-8V76z" fill="#B7102A" />
+      <circle cx="100" cy="62" r="13" fill="#0C1223" />
+      <circle cx="100" cy="62" r="9" fill="#E11D35" />
+      <circle cx="96" cy="58" r="3" fill="#FF6B7A" />
       <g fill="#fff">
         <ellipse cx="70" cy="158" rx="30" ry="17" />
         <ellipse cx="104" cy="166" rx="36" ry="14" />
         <ellipse cx="138" cy="156" rx="26" ry="15" />
       </g>
-      <g fill="#e63946">
+      <g fill="#E11D35">
         <circle cx="34" cy="60" r="3" />
         <circle cx="168" cy="44" r="2.5" />
       </g>
@@ -33,11 +33,11 @@ export function CaseStudiesCTA() {
   const cardRef = useScrollReveal<HTMLDivElement>()
 
   return (
-    <section className="px-5 md:px-8 pb-24" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-24" style={{ background: '#070B18' }}>
       <div
         ref={cardRef}
         className="max-w-[1280px] mx-auto rounded-3xl relative overflow-hidden px-6 md:px-12 py-10"
-        style={{ background: '#0a1b3d' }}
+        style={{ background: '#0C1223' }}
       >
         <span
           className="absolute right-0 top-0 h-full w-1/3 pointer-events-none opacity-[0.12]"
@@ -50,7 +50,7 @@ export function CaseStudiesCTA() {
           </div>
 
           <div className="md:col-span-5 text-center md:text-left">
-            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#e63946' }}>
+            <span className="block text-[11px] font-bold uppercase tracking-[0.1em] mb-3" style={{ color: '#E11D35' }}>
               Ready to be our next success story?
             </span>
             <h2
@@ -58,7 +58,7 @@ export function CaseStudiesCTA() {
               style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', lineHeight: '1.2', letterSpacing: '-0.03em' }}
             >
               Let&apos;s Build Something<br />
-              Amazing <span style={{ color: '#e63946' }}>Together</span>!
+              Amazing <span style={{ color: '#E11D35' }}>Together</span>!
             </h2>
           </div>
 
@@ -69,11 +69,11 @@ export function CaseStudiesCTA() {
             <Link
               href="/contact"
               className="flex items-center gap-3 rounded-full text-white text-[13px] font-bold pl-7 pr-2 py-2 transition-transform hover:scale-[1.02]"
-              style={{ background: '#e63946', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.5)' }}
+              style={{ background: '#E11D35', boxShadow: '0 20px 40px -14px rgba(230,57,70,0.5)' }}
             >
               Get Free Consultation
-              <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e63946" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <span className="w-8 h-8 rounded-full bg-surface flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D35" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14m-7-7 7 7-7 7" />
                 </svg>
               </span>

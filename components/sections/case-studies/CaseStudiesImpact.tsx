@@ -7,7 +7,7 @@ const stats = [
   {
     value: companyStats.projectsCompleted,
     label: 'Projects Completed',
-    color: '#f59e0b',
+    color: '#E11D35',
     icon: (
       <>
         <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
@@ -29,7 +29,7 @@ const stats = [
   {
     value: companyStats.yearsExperience,
     label: 'Years of Experience',
-    color: '#f59e0b',
+    color: '#E11D35',
     icon: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
   },
   {
@@ -47,7 +47,7 @@ const stats = [
   {
     value: companyStats.averageRoi,
     label: 'Average ROI Delivered',
-    color: '#a78bfa',
+    color: '#FF6B7A',
     icon: (
       <>
         <circle cx="12" cy="12" r="9" />
@@ -63,14 +63,14 @@ export function CaseStudiesImpact() {
   const statsRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.08 })
 
   return (
-    <section className="px-5 md:px-8 pb-16" style={{ background: '#fff8f7' }}>
-      <div className="max-w-[1280px] mx-auto rounded-3xl py-14 px-6 md:px-10" style={{ background: '#0a1b3d' }}>
+    <section className="px-5 md:px-8 pb-16" style={{ background: '#070B18' }}>
+      <div className="max-w-[1280px] mx-auto rounded-3xl py-14 px-6 md:px-10" style={{ background: '#0C1223' }}>
         <div ref={headerRef} className="text-center mb-12">
           <span className="block text-[12px] font-bold uppercase tracking-[0.1em] mb-3 text-white">
-            Our Impact <span style={{ color: '#e63946' }}>in Numbers</span>
+            Our Impact <span style={{ color: '#E11D35' }}>in Numbers</span>
           </span>
           <h2 className="font-display font-extrabold text-white" style={{ fontSize: 'clamp(1.6rem, 2.6vw, 2.1rem)', letterSpacing: '-0.03em' }}>
-            Delivering <span style={{ color: '#e63946' }}>Impact</span> That Matters
+            Delivering <span style={{ color: '#E11D35' }}>Impact</span> That Matters
           </h2>
         </div>
 

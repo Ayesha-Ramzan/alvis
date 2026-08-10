@@ -1,0 +1,382 @@
+'use client'
+
+import Link from 'next/link'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { SplitReveal } from '@/components/animations/SplitReveal'
+import { useMagnetic } from '@/components/animations/useMagnetic'
+import { Marquee } from '@/components/animations/Marquee'
+
+/**
+ * The cinematic hero.
+ *
+ * The old hero was a text column beside a floating phone PNG — the single
+ * clearest "template" tell on the site. This replaces it with a full-bleed
+ * image slider: five graded plates of the work Alvis actually does, each held
+ * for 6 seconds with a slow Ken Burns push so the frame is never static, and a
+ * crossfade between them rather than a slide (a slide draws the eye to the
+ * motion; a dissolve keeps it on the headline).
+ *
+ * Everything readable sits on a two-axis scrim — a vertical navy gradient plus
+ * a left-weighted horizontal one — so the type has a guaranteed contrast floor
+ * no matter which plate is up. That matters: the plates range from a near-black
+ * boardroom to a bright dashboard, and type that is legible on one would
+ * disappear on the other.
+ */
+
+const SLIDE_MS = 6000
+
+const slides = [
+  {
+    src: '/images/hero/hero-1-studio.jpg',
+    srcSm: '/images/hero/hero-1-studio@sm.jpg',
+    alt: 'The Alvis team working late in the studio, screens showing live campaign dashboards',
+    caption: 'Strategy',
+    detail: 'Built on data, not guesswork',
+  },
+  {
+    src: '/images/hero/hero-2-analytics.jpg',
+    srcSm: '/images/hero/hero-2-analytics@sm.jpg',
+    alt: 'An analytics dashboard showing campaign revenue and conversion growth',
+    caption: 'Performance',
+    detail: 'Every dollar accounted for',
+  },
+  {
+    src: '/images/hero/hero-3-production.jpg',
+    srcSm: '/images/hero/hero-3-production@sm.jpg',
+    alt: 'A video production set with cinema camera and studio lighting',
+    caption: 'Content',
+    detail: 'Made to stop the scroll',
+  },
+  {
+    src: '/images/hero/hero-4-brand.jpg',
+    srcSm: '/images/hero/hero-4-brand@sm.jpg',
+    alt: 'Luxury brand identity collateral laid out on a dark slate desk',
+    caption: 'Brand',
+    detail: 'Identity that earns trust',
+  },
+  {
+    src: '/images/hero/hero-5-growth.jpg',
+    srcSm: '/images/hero/hero-5-growth@sm.jpg',
+    alt: 'A boardroom presentation showing sustained growth charts',
+    caption: 'Growth',
+    detail: 'Results you can measure',
+  },
+]
+
+/**
+ * Bone monotone versions of the client marks, pre-keyed into
+ * `public/images/homepage/light/`. The originals are a mix of black-on-white
+ * and light-on-dark exports, so no single CSS filter could normalise them —
+ * `brightness(0) invert(1)` turned the white-background files into solid
+ * rectangles. They are keyed off-line instead and used as-is here.
+ */
+const logos = [
+  { src: '/images/homepage/light/logo-boulevard.png',    alt: 'Boulevard' },
+  { src: '/images/homepage/light/logo-depop.png',        alt: 'Depop' },
+  { src: '/images/homepage/light/logo-eagleview-1.png',  alt: 'EagleView' },
+  { src: '/images/homepage/light/logo-grailed.png',      alt: 'Grailed' },
+  { src: '/images/homepage/light/logo-images.png',       alt: 'Jobber' },
+  { src: '/images/homepage/light/logo-phorest.png',      alt: 'Phorest' },
+  { src: '/images/homepage/light/logo-retool.png',       alt: 'Retool' },
+  { src: '/images/homepage/light/logo-servicetitan_logo_black_2.png', alt: 'ServiceTitan' },
+  { src: '/images/homepage/light/logo-simpro.png',       alt: 'Simpro' },
+  { src: '/images/homepage/light/logo-quoteiq.png',      alt: 'QuoteIQ' },
+]
+
+export function HeroCinematic() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(false)
+  const fillRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  const primaryRef = useMagnetic<HTMLAnchorElement>({ strength: 0.32 })
+  const secondaryRef = useMagnetic<HTMLAnchorElement>({ strength: 0.24 })
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReduced(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
+  const go = useCallback((index: number) => {
+    setActive(((index % slides.length) + slides.length) % slides.length)
+  }, [])
+
+  // Advance on a timer. Reduced motion parks on the first plate — an
+  // unprompted image change is exactly the kind of motion that setting exists
+  // to suppress, and the slider carries no information the copy does not.
+  useEffect(() => {
+    if (reduced || paused) return
+    const id = window.setTimeout(() => go(active + 1), SLIDE_MS)
+    return () => window.clearTimeout(id)
+  }, [active, paused, reduced, go])
+
+  // The progress bar is driven off the same clock as the slide rather than a
+  // hardcoded CSS duration, so it can never drift out of sync with the image.
+  useEffect(() => {
+    if (reduced) return
+    const fill = fillRefs.current[active]
+    if (!fill) return
+
+    fill.style.transition = 'none'
+    fill.style.width = '0%'
+    // Force a reflow so the reset is committed before the transition starts.
+    void fill.offsetWidth
+    fill.style.transition = `width ${SLIDE_MS}ms linear`
+    fill.style.width = '100%'
+
+    return () => {
+      fill.style.transition = 'none'
+      fill.style.width = '0%'
+    }
+  }, [active, reduced])
+
+  // Preload the next plate so a crossfade never reveals an empty frame.
+  useEffect(() => {
+    const next = new window.Image()
+    next.src = slides[(active + 1) % slides.length].src
+  }, [active])
+
+  return (
+    <header
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
+      style={{ background: '#070B18' }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* ── Slider ───────────────────────────────────────────────── */}
+      <div className="absolute inset-0 -z-10" aria-hidden="true">
+        {slides.map((slide, i) => (
+          <div
+            key={slide.src}
+            className="absolute inset-0 transition-opacity duration-[1400ms]"
+            style={{
+              opacity: i === active ? 1 : 0,
+              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            }}
+          >
+            <picture>
+              <source media="(max-width: 768px)" srcSet={slide.srcSm} />
+              <img
+                src={slide.src}
+                alt=""
+                className={`h-full w-full object-cover ${
+                  i === active && !reduced ? 'ken-burns' : ''
+                }`}
+                style={
+                  {
+                    '--kb-duration': `${SLIDE_MS + 1400}ms`,
+                    transform: reduced ? 'scale(1.02)' : undefined,
+                  } as React.CSSProperties
+                }
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+            </picture>
+          </div>
+        ))}
+
+        {/* Scrim stack. Vertical for the rail and the navbar, horizontal for
+            the copy column, plus a low vignette to hold the eye centre-left. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(7,11,24,0.92) 0%, rgba(7,11,24,0.45) 34%, rgba(7,11,24,0.72) 78%, #070B18 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(7,11,24,0.96) 0%, rgba(7,11,24,0.78) 38%, rgba(7,11,24,0.18) 72%, rgba(7,11,24,0.35) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(120% 90% at 20% 45%, transparent 30%, rgba(7,11,24,0.55) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Ember leak bleeding in from the right, echoing the section seams. */}
+      <div className="ember-leak-r bottom-0 h-[34%] opacity-70" aria-hidden="true" />
+
+      {/* ── Copy ─────────────────────────────────────────────────── */}
+      <div className="relative z-10 flex flex-1 items-center px-5 pb-8 pt-28 md:px-8 md:pt-32">
+        <div className="mx-auto w-full max-w-[1280px]">
+          <div className="max-w-2xl lg:max-w-3xl">
+            <span
+              className="mb-6 inline-flex items-center gap-2.5 rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+              style={{
+                background: 'rgba(225,29,53,0.12)',
+                border: '1px solid rgba(225,29,53,0.35)',
+                color: '#FF6B7A',
+              }}
+            >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ background: '#E11D35', boxShadow: '0 0 10px 2px rgba(225,29,53,0.8)' }}
+              />
+              Digital Marketing That Delivers
+            </span>
+
+            <SplitReveal
+              as="h1"
+              trigger="mount"
+              delay={0.15}
+              stagger={0.09}
+              className="font-display font-extrabold uppercase text-display-3xl"
+              lines={[
+                <span key="a" style={{ color: '#F4F1EC' }}>We Don&apos;t Just</span>,
+                <span key="b" style={{ color: '#F4F1EC' }}>Market Brands.</span>,
+                <span key="c" style={{ color: '#E11D35' }}>We Grow Them.</span>,
+              ]}
+            />
+
+            <p
+              className="mt-6 max-w-xl text-[16px] leading-relaxed md:text-[18px]"
+              style={{ color: '#C6CEDF' }}
+            >
+              Data-driven strategy, creative that earns attention, and campaigns
+              measured against revenue — not impressions.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                ref={primaryRef}
+                href="/contact"
+                data-cursor="link"
+                className="group inline-flex items-center gap-3 rounded-full py-2 pl-8 pr-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-white transition-shadow duration-300"
+                style={{
+                  background: 'linear-gradient(135deg, #E11D35, #B7102A)',
+                  boxShadow: '0 18px 44px -14px rgba(225,29,53,0.7)',
+                }}
+              >
+                Get Free Consultation
+                <span
+                  data-magnetic-child
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
+                  style={{ background: 'rgba(255,255,255,0.18)' }}
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </Link>
+
+              <Link
+                ref={secondaryRef}
+                href="/case-studies"
+                data-cursor="link"
+                className="inline-flex items-center gap-3 rounded-full px-8 py-4 font-display text-[12px] font-bold uppercase tracking-[0.12em] transition-colors duration-300"
+                style={{
+                  border: '1px solid rgba(244,241,236,0.28)',
+                  color: '#F4F1EC',
+                  backdropFilter: 'blur(6px)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#E11D35'
+                  e.currentTarget.style.background = 'rgba(225,29,53,0.1)'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = 'rgba(244,241,236,0.28)'
+                  e.currentTarget.style.background = 'transparent'
+                }}
+              >
+                View Our Work
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="5,3 19,12 5,21" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Bottom rail ──────────────────────────────────────────── */}
+      <div className="relative z-10 px-5 pb-8 md:px-8">
+        <div className="mx-auto w-full max-w-[1280px]">
+          {/* Slide controls. Buttons, not decoration — the slider is
+              keyboard-operable and each control names its plate. */}
+          <div className="mb-6 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex items-end gap-3">
+              <span
+                className="font-mono text-[11px] font-bold tracking-[0.16em]"
+                style={{ color: '#E11D35' }}
+              >
+                {String(active + 1).padStart(2, '0')}
+              </span>
+              <span
+                className="font-mono text-[11px] tracking-[0.16em]"
+                style={{ color: '#5D6884' }}
+              >
+                / {String(slides.length).padStart(2, '0')}
+              </span>
+              <div className="ml-3 leading-tight">
+                <p
+                  className="font-display text-[13px] font-bold uppercase tracking-[0.14em]"
+                  style={{ color: '#F4F1EC' }}
+                >
+                  {slides[active].caption}
+                </p>
+                <p className="text-[12px]" style={{ color: '#9AA5BD' }}>
+                  {slides[active].detail}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              {slides.map((slide, i) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Show ${slide.caption}`}
+                  aria-current={i === active}
+                  className="slide-bar w-12 rounded-full transition-opacity duration-300 sm:w-16"
+                  style={{ opacity: i === active ? 1 : 0.55 }}
+                >
+                  <div
+                    ref={(node) => {
+                      fillRefs.current[i] = node
+                    }}
+                    className="slide-bar-fill rounded-full"
+                    style={i === active && reduced ? { width: '100%' } : undefined}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Social proof, inside the first viewport by design. */}
+          <div className="border-t pt-6" style={{ borderColor: 'rgba(244,241,236,0.1)' }}>
+            <p
+              className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: '#5D6884' }}
+            >
+              Trusted by teams at
+            </p>
+            <Marquee duration={38} className="w-full">
+              {logos.map((logo) => (
+                <img
+                  key={logo.src}
+                  src={logo.src}
+                  alt={logo.alt}
+                  className="mr-16 h-6 w-auto opacity-40 transition-opacity duration-300 hover:opacity-95 md:h-7"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </Marquee>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

@@ -3,25 +3,25 @@
 import { useScrollReveal } from '@/components/animations/useScrollReveal'
 
 const logos = [
-  { src: '/images/homepage/logo-boulevard.png',    alt: 'Boulevard',      cls: 'h-10' },
-  { src: '/images/homepage/logo-depop.png',        alt: 'Depop',          cls: 'h-9' },
-  { src: '/images/homepage/logo-eagleview-1.png',  alt: 'EagleView',       cls: 'h-10' },
-  { src: '/images/homepage/logo-grailed.png',      alt: 'Grailed',        cls: 'h-9' },
-  { src: '/images/homepage/logo-phorest.png',      alt: 'Phorest',        cls: 'h-9' },
-  { src: '/images/homepage/logo-retool.png',       alt: 'Retool',         cls: 'h-9' },
-  { src: '/images/homepage/logo-servicetitan_logo_black_2.png', alt: 'ServiceTitan', cls: 'h-10' },
-  { src: '/images/homepage/logo-simpro.png',       alt: 'Simpro',         cls: 'h-9' },
-  { src: '/images/homepage/logo-quoteiq.png',      alt: 'QuoteIQ',        cls: 'h-9' },
-  { src: '/images/homepage/logo-images.png',       alt: 'Images',         cls: 'h-9' },
+  { src: '/images/homepage/light/logo-boulevard.png',    alt: 'Boulevard',      cls: 'h-10' },
+  { src: '/images/homepage/light/logo-depop.png',        alt: 'Depop',          cls: 'h-9' },
+  { src: '/images/homepage/light/logo-eagleview-1.png',  alt: 'EagleView',       cls: 'h-10' },
+  { src: '/images/homepage/light/logo-grailed.png',      alt: 'Grailed',        cls: 'h-9' },
+  { src: '/images/homepage/light/logo-phorest.png',      alt: 'Phorest',        cls: 'h-9' },
+  { src: '/images/homepage/light/logo-retool.png',       alt: 'Retool',         cls: 'h-9' },
+  { src: '/images/homepage/light/logo-servicetitan_logo_black_2.png', alt: 'ServiceTitan', cls: 'h-10' },
+  { src: '/images/homepage/light/logo-simpro.png',       alt: 'Simpro',         cls: 'h-9' },
+  { src: '/images/homepage/light/logo-quoteiq.png',      alt: 'QuoteIQ',        cls: 'h-9' },
+  { src: '/images/homepage/light/logo-images.png',       alt: 'Images',         cls: 'h-9' },
 ]
 
 export function TrustedBrands() {
   const headerRef = useScrollReveal<HTMLParagraphElement>()
 
   return (
-    <section className="px-5 md:px-8 pb-20" style={{ background: '#fff8f7' }}>
+    <section className="px-5 md:px-8 pb-20" style={{ background: '#070B18' }}>
       <div className="max-w-[1280px] mx-auto">
-        <p ref={headerRef} className="text-center text-[12px] font-bold uppercase tracking-[0.1em] mb-12" style={{ color: '#e63946' }}>
+        <p ref={headerRef} className="text-center text-[12px] font-bold uppercase tracking-[0.1em] mb-12" style={{ color: '#E11D35' }}>
           Trusted by leading brands
         </p>
 

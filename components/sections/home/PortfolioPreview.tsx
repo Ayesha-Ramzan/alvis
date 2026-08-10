@@ -1,148 +1,172 @@
 'use client'
 
 import Link from 'next/link'
-import { useScrollReveal, useScrollRevealGroup } from '@/components/animations/useScrollReveal'
 import { caseStudies } from '@/data/caseStudies'
+import { SplitReveal } from '@/components/animations/SplitReveal'
+import { useScrollRevealGroup } from '@/components/animations/useScrollReveal'
 
-/*
- * Featured work is pulled from `data/caseStudies.ts` by slug rather than
- * hand-written here. This section previously showed three anonymous cards
- * ("E-Commerce Brand +120%") with invented figures, while the case studies page
- * carried 18 named clients with documented results — the weaker version was the
- * one on the homepage. Named clients with real numbers are the stronger proof.
+/**
+ * Selected work.
+ *
+ * Four case studies in an asymmetric grid — two wide, two narrow — because a
+ * uniform 3-up grid of equal rectangles is the visual signature of a template.
+ * Each card is an image that scales inside a fixed frame on hover while the
+ * caption block lifts, so the motion happens *inside* the card rather than the
+ * whole card sliding around.
+ *
+ * The headline result is pulled onto the card itself. A visitor scanning this
+ * section should be able to read "+300% online orders" without opening
+ * anything, because most never will.
  */
+
 const FEATURED = [
-  {
-    slug: 'linens-factory-ecommerce',
-    // Index of the headline metric to pull from that study's `results`
-    headline: 0,
-    strokeColor: '#3b82f6',
-    glowColor: 'rgba(59,130,246,0.5)',
-    path: 'M0,50 Q40,55 80,30 T160,15 T200,5',
-    iconBg: '#3b82f6',
-    border: 'rgba(90,120,220,0.15)',
-    gradient: 'linear-gradient(135deg, #182652, #0c1330, #0a0e22)',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" />
-      </svg>
-    ),
-  },
-  {
-    slug: 'stacklane-saas-growth',
-    headline: 0,
-    strokeColor: '#e63946',
-    glowColor: 'rgba(230,57,70,0.5)',
-    path: 'M0,45 Q30,50 60,25 T120,40 T200,15',
-    iconBg: '#e63946',
-    border: 'rgba(255,90,90,0.2)',
-    gradient: 'linear-gradient(135deg, #7a1620, #4a0e16, #22060c)',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" />
-      </svg>
-    ),
-  },
-  {
-    slug: 'karahi-boys-ajax-expansion',
-    headline: 1,
-    strokeColor: '#3b82f6',
-    glowColor: 'rgba(59,130,246,0.5)',
-    path: 'M0,55 Q50,45 100,50 T200,20',
-    iconBg: '#3b82f6',
-    border: 'rgba(90,120,220,0.15)',
-    gradient: 'linear-gradient(135deg, #182652, #0c1330, #0a0e22)',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 2v7c0 1.1.9 2 2 2h1a2 2 0 0 0 2-2V2M6 2v20M18 8c0 2-1 3-1 3v11" /><path d="M18 2c-1.7 0-3 1.8-3 4s1.3 4 3 4" />
-      </svg>
-    ),
-  },
+  'rici-melion-luxury-fashion',
+  'karahi-boys-ajax-expansion',
+  'stacklane-saas-growth',
+  'osmows-shawarma-expansion',
 ]
 
-const cases = FEATURED.flatMap(f => {
-  const study = caseStudies.find(s => s.slug === f.slug)
-  if (!study) return []
-  const result = study.results[f.headline] ?? study.results[0]
-  return [{
-    ...f,
-    label: study.client,
-    stat: result.value,
-    sub: result.metric,
-    href: `/case-studies/${study.slug}`,
-  }]
-})
-
 export function PortfolioPreview() {
-  const leftRef = useScrollReveal<HTMLDivElement>()
-  const gridRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.1 })
+  const gridRef = useScrollRevealGroup<HTMLDivElement>({ stagger: 0.09, y: 40 })
+
+  // Fall back to the first four so the section is never empty if a slug is
+  // renamed in the data file.
+  const picked = FEATURED.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(
+    (c): c is (typeof caseStudies)[number] => Boolean(c),
+  )
+  const shown = (picked.length === 4 ? picked : caseStudies.slice(0, 4))
 
   return (
-    <section className="py-[100px] px-5 md:px-8">
-      <div
-        className="max-w-[1280px] mx-auto rounded-[28px] p-8 md:p-14 flex flex-col lg:flex-row items-center gap-10 md:gap-16 overflow-hidden relative shadow-2xl"
-        style={{ background: 'linear-gradient(135deg, #0c0f24, #0a0c1c, #090b18)' }}
-      >
-        {/* Left */}
-        <div ref={leftRef} className="lg:w-[320px] text-left z-10">
-          <span className="block mb-4 text-[13px] font-bold tracking-[0.1em] uppercase" style={{ color: '#e63946' }}>
-            Recent Work
-          </span>
-          <h2 className="font-display font-extrabold mb-6" style={{ fontSize: '40px', lineHeight: '1.2', color: '#ffffff' }}>
-            Real Results.<br />
-            Real <span style={{ color: '#e63946' }}>Impact.</span>
-          </h2>
-          <p className="mb-10" style={{ fontSize: '16px', lineHeight: '1.5', color: 'rgba(255,255,255,0.6)' }}>
-            We help businesses grow faster with creative strategies &amp; smart execution.
-          </p>
+    <section id="work" className="relative overflow-hidden py-24 md:py-32" style={{ background: '#070B18' }}>
+      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
+        <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span
+              className="mb-5 block font-mono text-[10px] font-bold uppercase tracking-[0.24em]"
+              style={{ color: '#E11D35' }}
+            >
+              Selected Work
+            </span>
+            <SplitReveal
+              as="h2"
+              className="font-display text-display-lg font-extrabold uppercase"
+              lines={[
+                <span key="a" style={{ color: '#F4F1EC' }}>Proof, not</span>,
+                <span key="b" style={{ color: '#E11D35' }}>promises.</span>,
+              ]}
+            />
+          </div>
+
           <Link
             href="/case-studies"
-            className="inline-flex items-center gap-3 text-white text-[12px] font-bold tracking-[0.1em] uppercase px-8 py-3 rounded-full transition-all"
-            style={{ border: '1px solid rgba(255,255,255,0.2)' }}
-            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255,255,255,0.1)')}
-            onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+            data-cursor="link"
+            className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full py-2 pl-7 pr-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] transition-colors duration-300"
+            style={{ border: '1px solid #1E2942', color: '#F4F1EC' }}
+            onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#E11D35')}
+            onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#1E2942')}
           >
-            View All Case Studies
-            <span className="w-7 h-7 flex items-center justify-center rounded-full" style={{ background: '#ffffff', color: '#0a0e1a' }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
+            All Case Studies
+            <span
+              className="flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45"
+              style={{ background: '#E11D35', color: '#fff' }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17 17 7M9 7h8v8" />
               </svg>
             </span>
           </Link>
         </div>
 
-        {/* Cards */}
-        <div ref={gridRef} className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-5 w-full z-10">
-          {cases.map((c) => (
-            <Link
-              key={c.slug}
-              href={c.href}
-              className="group rounded-[20px] p-6 relative overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:scale-[1.02]"
-              style={{ minHeight: '230px', background: c.gradient, border: `1px solid ${c.border}` }}
-            >
-              <div>
-                <span className="block mb-3 text-[11px] font-bold uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.5)' }}>{c.label}</span>
-                <div className="text-white text-4xl font-extrabold mb-1 leading-tight">{c.stat}</div>
-                <p className="text-[12px]" style={{ color: 'rgba(255,255,255,0.4)' }}>{c.sub}</p>
-              </div>
-              <div className="relative h-16 mt-4">
-                <svg className="w-full h-full" viewBox="0 0 200 60" preserveAspectRatio="none">
-                  <path d={c.path} fill="none" stroke={c.strokeColor} strokeWidth="3" style={{ filter: `drop-shadow(0 0 8px ${c.glowColor})` }}/>
-                </svg>
-                <div className="absolute bottom-0 left-0 w-9 h-9 rounded-full flex items-center justify-center shadow-lg" style={{ background: c.iconBg }}>
-                  {c.icon}
+        <div ref={gridRef} className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          {shown.map((study, idx) => {
+            // 0 and 3 run wide, 1 and 2 narrow — an asymmetric rhythm rather
+            // than four identical tiles.
+            const wide = idx === 0 || idx === 3
+            const headline = study.results[0]
+
+            return (
+              <Link
+                key={study.slug}
+                href={`/case-studies/${study.slug}`}
+                data-cursor="view"
+                className={`group relative flex flex-col overflow-hidden rounded-2xl ${
+                  wide ? 'md:col-span-7' : 'md:col-span-5'
+                }`}
+                style={{ border: '1px solid #1E2942', background: '#0C1223' }}
+              >
+                {/* Fills the grid row rather than holding a fixed aspect: the
+                    wide and narrow cards share a row, so a fixed ratio left the
+                    narrow one short and opened a dead gap beneath its image. */}
+                <div className="relative min-h-[300px] flex-1 overflow-hidden md:min-h-[380px]">
+                  {/* These covers are dense infographic sheets, not portfolio
+                      photography. Shown at full strength four of them together
+                      read as noise and fight the typography, so at rest they
+                      sit back as texture and resolve on hover — which also
+                      gives the card something to reward interaction with. */}
+                  <img
+                    src={study.coverImage}
+                    alt={`${study.client} — ${study.title}`}
+                    className="h-full w-full object-cover object-top opacity-45 transition-all duration-[900ms] group-hover:scale-[1.05] group-hover:opacity-100"
+                    style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {/* Navy wash, lifted on hover so the work comes forward. */}
+                  <div
+                    className="absolute inset-0 transition-opacity duration-[900ms] group-hover:opacity-40"
+                    style={{ background: 'rgba(7,11,24,0.55)' }}
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(180deg, rgba(7,11,24,0.35) 0%, rgba(7,11,24,0.05) 38%, rgba(7,11,24,0.78) 76%, rgba(7,11,24,0.97) 100%)',
+                    }}
+                  />
+
+                  {headline && (
+                    <div className="absolute left-5 top-5 rounded-full px-3.5 py-1.5" style={{ background: 'rgba(225,29,53,0.92)' }}>
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                        {headline.value} {headline.metric}
+                      </span>
+                    </div>
+                  )}
+
+                  <span
+                    className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full transition-all duration-500 group-hover:rotate-45"
+                    style={{
+                      background: 'rgba(7,11,24,0.6)',
+                      border: '1px solid rgba(244,241,236,0.25)',
+                      color: '#F4F1EC',
+                      backdropFilter: 'blur(8px)',
+                    }}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17 17 7M9 7h8v8" />
+                    </svg>
+                  </span>
+
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <p
+                      className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em]"
+                      style={{ color: '#FF6B7A' }}
+                    >
+                      {study.category}
+                    </p>
+                    <h3
+                      className="font-display text-[19px] font-extrabold uppercase leading-tight tracking-tight md:text-[23px]"
+                      style={{ color: '#F4F1EC' }}
+                    >
+                      {study.client}
+                    </h3>
+                    <p className="mt-1.5 text-[13px] leading-snug" style={{ color: '#9AA5BD' }}>
+                      {study.title}
+                    </p>
+                  </div>
                 </div>
-                <span
-                  className="absolute bottom-2 right-0 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0 translate-x-[-6px]"
-                  style={{ color: 'rgba(255,255,255,0.75)' }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            )
+          })}
         </div>
       </div>
     </section>
