@@ -22,7 +22,13 @@ import { Marquee } from '@/components/animations/Marquee'
  * disappear on the other.
  */
 
-const SLIDE_MS = 6000
+// How long each plate is held. Was 6000, which read as the hero being stuck —
+// especially combined with the hover-pause that used to sit on this section.
+const SLIDE_MS = 2500
+
+// The dissolve. Must stay well under SLIDE_MS or a plate never reaches full
+// opacity before the next one starts.
+const FADE_MS = 700
 
 const slides = [
   {
@@ -83,8 +89,13 @@ const logos = [
 ]
 
 export function HeroCinematic() {
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
+  // Both the outgoing and incoming plate are tracked, because a true crossfade
+  // is what produced the visible gap between images: fading one out while
+  // fading the other in leaves both near 50% over a near-black ground, and the
+  // composite dips dark in the middle of every transition. Instead the outgoing
+  // plate is held at full opacity underneath while the incoming one fades in on
+  // top of it, so there is never anything but a solid image on screen.
+  const [[prev, active], setPair] = useState<[number | null, number]>([null, 0])
   const [reduced, setReduced] = useState(false)
   const fillRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -104,17 +115,18 @@ export function HeroCinematic() {
   }, [])
 
   const go = useCallback((index: number) => {
-    setActive(((index % slides.length) + slides.length) % slides.length)
+    const next = ((index % slides.length) + slides.length) % slides.length
+    setPair(([, current]) => (current === next ? [null, current] : [current, next]))
   }, [])
 
   // Advance on a timer. Reduced motion parks on the first plate — an
   // unprompted image change is exactly the kind of motion that setting exists
   // to suppress, and the slider carries no information the copy does not.
   useEffect(() => {
-    if (reduced || paused) return
+    if (reduced) return
     const id = window.setTimeout(() => go(active + 1), SLIDE_MS)
     return () => window.clearTimeout(id)
-  }, [active, paused, reduced, go])
+  }, [active, reduced, go])
 
   // The progress bar is driven off the same clock as the slide rather than a
   // hardcoded CSS duration, so it can never drift out of sync with the image.
@@ -146,18 +158,21 @@ export function HeroCinematic() {
     <header
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
       style={{ background: '#070B18' }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       {/* ── Slider ───────────────────────────────────────────────── */}
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {slides.map((slide, i) => (
           <div
             key={slide.src}
-            className="absolute inset-0 transition-opacity duration-[1400ms]"
+            className="absolute inset-0"
             style={{
-              opacity: i === active ? 1 : 0,
-              transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              // The incoming plate fades in on top; the outgoing one stays
+              // fully opaque beneath it until it is completely covered. Only
+              // the incoming plate animates, so there is no midpoint where two
+              // half-transparent images let the dark ground show through.
+              opacity: i === active || i === prev ? 1 : 0,
+              zIndex: i === active ? 2 : i === prev ? 1 : 0,
+              transition: i === active ? `opacity ${FADE_MS}ms cubic-bezier(0.16, 1, 0.3, 1)` : 'none',
             }}
           >
             <picture>
@@ -170,7 +185,7 @@ export function HeroCinematic() {
                 }`}
                 style={
                   {
-                    '--kb-duration': `${SLIDE_MS + 1400}ms`,
+                    '--kb-duration': `${SLIDE_MS + FADE_MS}ms`,
                     transform: reduced ? 'scale(1.02)' : undefined,
                   } as React.CSSProperties
                 }
