@@ -19,7 +19,7 @@ import { SplitReveal } from '@/components/animations/SplitReveal'
  * client's name is a straightforward misrepresentation.
  */
 
-const ROTATE_MS = 7000
+const ROTATE_MS = 3000
 
 function initials(name: string) {
   return name
@@ -53,8 +53,6 @@ export function Testimonials() {
       id="clients"
       className="relative overflow-hidden py-24 md:py-32"
       style={{ background: '#0F1E3D' }}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
     >
       <div className="relative mx-auto max-w-[1100px] px-5 md:px-8">
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -113,6 +111,8 @@ export function Testimonials() {
           // its surface to paper left white quote text on a white card — the
           // testimonial was completely invisible.
           style={{ background: '#16264A', border: '1px solid #2C3E68' }}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
         >
           <svg
             width="52"

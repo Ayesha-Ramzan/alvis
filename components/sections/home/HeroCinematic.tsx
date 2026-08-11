@@ -22,9 +22,11 @@ import { Marquee } from '@/components/animations/Marquee'
  * disappear on the other.
  */
 
-// How long each plate is held. Was 6000, which read as the hero being stuck —
-// especially combined with the hover-pause that used to sit on this section.
-const SLIDE_MS = 2500
+// How long each plate is held. 2500ms was too fast — a plate barely registers
+// before the next one is up, and it outraces the slow Ken Burns push it's
+// paired with. 6000ms gives each plate room to read and lets that push
+// actually feel slow.
+const SLIDE_MS = 6000
 
 // The dissolve. Must stay well under SLIDE_MS or a plate never reaches full
 // opacity before the next one starts.
@@ -197,31 +199,40 @@ export function HeroCinematic() {
           </div>
         ))}
 
-        {/* Scrim stack. Vertical for the rail and the navbar, horizontal for
-            the copy column, plus a low vignette to hold the eye centre-left. */}
+        {/* Scrim stack. z-index:3 is required on every layer here — the slide
+            images above carry explicit z-index (1/2) for the crossfade, and
+            CSS paints positioned z-index:auto siblings *before* any sibling
+            with a positive z-index regardless of DOM order. Without an
+            explicit index these scrims silently painted underneath the
+            active image and did nothing; the plates only looked "overlaid"
+            where the shipped colours happened to already be dark. */}
         <div
           className="absolute inset-0"
           style={{
+            zIndex: 3,
             background:
               'linear-gradient(180deg, rgba(7,11,24,0.92) 0%, rgba(7,11,24,0.45) 34%, rgba(7,11,24,0.72) 78%, #070B18 100%)',
           }}
         />
+        {/* Left-to-right floor: opaque enough over the copy column that no
+            plate detail (dashboard glare, softbox, neon chart) can compete
+            with the type, falling away toward the right where the image is
+            meant to read. Held flat (not just gradient) on the left third
+            because a gradient alone still let bright hot spots inside that
+            column punch through depending on where they happened to sit in
+            the source photo. */}
         <div
           className="absolute inset-0"
           style={{
+            zIndex: 3,
             background:
-              // Measured rather than guessed: the headline runs from x=80 to
-              // x=701 on a 1440 viewport, so the copy column ends at 49%. The
-              // ramp is therefore held near-opaque all the way to 50% and only
-              // falls away after that. Previously it had decayed to about 0.70
-              // by the end of the longest line, which is what left the type
-              // fighting the brighter plates.
-              'linear-gradient(90deg, rgba(7,11,24,0.97) 0%, rgba(7,11,24,0.95) 34%, rgba(7,11,24,0.88) 50%, rgba(7,11,24,0.52) 68%, rgba(7,11,24,0.2) 84%, rgba(7,11,24,0.42) 100%)',
+              'linear-gradient(90deg, rgba(7,11,24,0.88) 0%, rgba(7,11,24,0.88) 40%, rgba(7,11,24,0.6) 58%, rgba(7,11,24,0.22) 78%, rgba(7,11,24,0.38) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
+            zIndex: 3,
             background:
               'radial-gradient(120% 90% at 20% 45%, transparent 30%, rgba(7,11,24,0.55) 100%)',
           }}
